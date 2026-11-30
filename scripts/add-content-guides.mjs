@@ -30,7 +30,7 @@ const render = (p) => {
   const faqJson = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:p.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
   const articleJson = {'@context':'https://schema.org','@type':'Article',headline:p.h1,description:p.description,inLanguage:p.lang,author:{'@type':'Organization',name:'ScaleaStay'},about:{'@type':'City',name:'Scalea'},mainEntityOfPage:canonical};
   const cards = p.cards.map(([h,t],i)=>`<article class="card"><div class="num">0${i+1}</div><h2>${esc(h)}</h2><p>${esc(t)}</p></article>`).join('');
-  const faqs = p.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  const faqs = p.faq.map(([q,a])=>`<details><summary data-faq-question>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const related = p.related.map(([href,label])=>`<a class="rel" href="${href}">${esc(label)} <span>→</span></a>`).join('');
   const ogImage = p.heroImage.startsWith('/') ? `${ORIGIN}${p.heroImage}` : p.heroImage;
   const beachPhotoCredit = p.pair === 'beaches'

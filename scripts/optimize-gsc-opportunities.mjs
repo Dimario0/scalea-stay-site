@@ -83,7 +83,7 @@ const cards = page.cards.map(([h, t], i) => `
 
 const faqs = page.faq.map(([q, a]) => `
   <details>
-    <summary>${esc(q)}</summary>
+    <summary data-faq-question>${esc(q)}</summary>
     <p>${esc(a)}</p>
   </details>`).join('');
 

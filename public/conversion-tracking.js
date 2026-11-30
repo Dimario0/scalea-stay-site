@@ -1,7 +1,7 @@
 // A click is an outbound action, not a confirmed inquiry or booking.
 (function () {
   if (window.scaleaConversionTracking) return;
-  window.scaleaConversionTracking = true;
+  window.scaleaConversionTracking = { bookingDestination: bookingDestination };
 
   // Standalone guides do not inherit the application's Google tag.
   if (typeof window.gtag !== 'function') {
@@ -25,6 +25,57 @@
       transport_type: 'beacon'
     };
   }
+
+  // Only the owner's property pages lead to booking. Keep dates, guest counts
+  // and other query parameters out of the analytics payload.
+  function bookingDestination(href) {
+    if (!href) return '';
+    var url;
+    try { url = new URL(href, window.location.href); } catch (_) { return ''; }
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.searchParams.has('modal')) return '';
+    if (url.hash && !['#availability', '#availability_target', '#availability-calendar'].includes(url.hash)) return '';
+    var host = url.hostname.replace(/^www\./, '');
+    if (host === 'booking.com' && /^\/hotel\/it\/scalea-stay-near-the-sea-apartments(?:\.[a-z]{2}(?:-[a-z]{2,4})?)?\.html\/?$/.test(url.pathname)) {
+      return 'https://www.booking.com/hotel/it/scalea-stay-near-the-sea-apartments.html';
+    }
+    var airbnbHosts = ['airbnb.com', 'airbnb.it', 'airbnb.de', 'airbnb.cz', 'airbnb.pl', 'airbnb.ru', 'airbnb.co.uk', 'airbnb.co.in'];
+    if (airbnbHosts.includes(host) && /^\/rooms\/1693246998427623240\/?$/.test(url.pathname)) {
+      return 'https://www.airbnb.com/rooms/1693246998427623240';
+    }
+    return '';
+  }
+
+  function trackBookingOrFaq(event) {
+    if (event.defaultPrevented) return;
+    var selector = 'a[href], button[data-faq-question], summary[data-faq-question]';
+    // React can replace the chevron while the click bubbles. The original
+    // event path still contains the FAQ button the guest actually pressed.
+    var control = event.composedPath
+      ? event.composedPath().find(function (node) { return node.matches && node.matches(selector); })
+      : event.target.closest && event.target.closest(selector);
+    if (!control || control.getAttribute('aria-disabled') === 'true') return;
+    if (control.hasAttribute('data-faq-question')) {
+      if (event.type === 'click') {
+        var faq = parameters('faq', 'faq_answer');
+        faq.link_text = control.textContent.trim().slice(0, 100);
+        window.gtag('event', 'faq_question_click', faq);
+      }
+      return;
+    }
+    if (event.altKey || control.hasAttribute('download')) return;
+    var destination = bookingDestination(control.href);
+    if (destination) {
+      var booking = parameters(control.getAttribute('data-analytics-source') || 'booking_link', destination);
+      booking.link_url = destination;
+      window.gtag('event', 'booking_link_click', booking);
+    }
+  }
+  // Bubbling lets navigation handlers cancel a click before it is measured.
+  document.addEventListener('click', trackBookingOrFaq);
+  document.addEventListener('auxclick', function (event) {
+    if (event.button === 1) trackBookingOrFaq(event);
+  });
+
   var formReadyPages = new Set();
   function reportFormReady() {
     var page = window.location.pathname.replace(/\/+$/, '') + '/';

@@ -238,6 +238,7 @@ const FAQ: React.FC<RouteProps> = ({ activeRoute, onRouteChange }) => {
               <div key={`${faq.q}-${idx}`} className="border border-slate-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <button
                   type="button"
+                  data-faq-question=""
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                   aria-expanded={openIndex === idx}
                   aria-controls={`faq-answer-${idx}`}

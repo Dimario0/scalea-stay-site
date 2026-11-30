@@ -171,26 +171,6 @@
         );
       }
     
-      function isBooking(signal) {
-        return (
-          signal.indexOf("booking.com") !== -1 ||
-          signal.indexOf("airbnb") !== -1 ||
-          signal.indexOf("book") !== -1 ||
-          signal.indexOf("booking") !== -1 ||
-          signal.indexOf("reserve") !== -1 ||
-          signal.indexOf("reservation") !== -1 ||
-          signal.indexOf("availability") !== -1 ||
-          signal.indexOf("rezerv") !== -1 ||
-          signal.indexOf("rezervace") !== -1 ||
-          signal.indexOf("rezerw") !== -1 ||
-          signal.indexOf("prenota") !== -1 ||
-          signal.indexOf("disponibil") !== -1 ||
-          signal.indexOf("заброн") !== -1 ||
-          signal.indexOf("бронь") !== -1 ||
-          signal.indexOf("бронир") !== -1
-        );
-      }
-    
       function isContact(signal) {
         return (
           signal.indexOf("mailto:") !== -1 ||
@@ -228,16 +208,9 @@
         var text = getText(clickable);
         var signal = getSignal(clickable) + " " + normalize(href);
     
-        // WhatsApp is measured once by /conversion-tracking.js.
-        if (isWhatsApp(signal)) return;
-
-        if (isBooking(signal)) {
-          sendEvent("booking_button_click", {
-            link_url: href,
-            link_text: text
-          });
-          return;
-        }
+        // These controls have a dedicated event in /conversion-tracking.js.
+        if (isWhatsApp(signal) || clickable.closest("[data-faq-question]") ||
+            window.scaleaConversionTracking?.bookingDestination?.(href)) return;
     
         if (isContact(signal)) {
           sendEvent("contact_click", {

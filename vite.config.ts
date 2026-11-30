@@ -409,7 +409,7 @@ const buildLongStayShell = (language: LanguageCode, includeFaq = true) => {
     <p>${escapeHtml(winter.offer.advance)}</p><p>${escapeHtml(winter.offer.availability)}</p>
     <a href="${winterPath}#winter-stay-inquiry">${escapeHtml(winter.cta)}</a>
     <p><a href="${winterPath}">${escapeHtml(getLongStayRoute(language).rentalLink)} →</a></p>
-    ${includeFaq ? copy.faq.map(({q,a}) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('') : ''}
+    ${includeFaq ? copy.faq.map(({q,a}) => `<details><summary data-faq-question>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('') : ''}
   </div></section>`;
 };
 
@@ -452,7 +452,7 @@ const buildApartmentShell = (language: LanguageCode, includeGallery = false) => 
 
 const buildFaqShell = (language: LanguageCode, items = getFaqItems(language)) => `<section id="faq" style="padding:48px 24px;background:#fff;color:#0f172a"><div style="max-width:960px;margin:auto">
   <h2>${escapeHtml(translate(language, 'faqTitle'))}</h2>
-  ${items.map(({ q, a }) => `<details style="padding:16px 0;border-bottom:1px solid #e2e8f0"><summary style="cursor:pointer;font-weight:700">${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
+  ${items.map(({ q, a }) => `<details style="padding:16px 0;border-bottom:1px solid #e2e8f0"><summary data-faq-question style="cursor:pointer;font-weight:700">${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
 </div></section>`;
 
 const buildFaqSchema = (language: LanguageCode, pagePath = `/${language}/`, items = getFaqItems(language)) => JSON.stringify({

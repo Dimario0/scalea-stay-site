@@ -4,7 +4,8 @@
 
 - `whatsapp_click`: one event per link activation, including React pages, static guides and long-stay pages. Records page, language, placement (`source`) and `tracking_version: 2`. It is an outbound click, not a sent message, unique person, confirmed inquiry or booking.
 - `apartment_link_click`: an internal transition toward apartment information. Use page and source to assess whether guide readers show interest in accommodation. Not a lead.
-- `booking_button_click`: no longer also emitted for WhatsApp CTAs. External booking links can still emit the legacy event. Never add these event categories together as unique leads.
+- `booking_link_click` records activation of a link to the ScaleaStay property on Booking.com or Airbnb. The destination contains the canonical property URL. The event measures the click, and a completed reservation requires separate confirmation.
+- `faq_question_click` records each activation of a marked FAQ question, including closing an answer. Historical `booking_button_click` matched button text and could include questions about booking. Historical totals for the two new categories are unavailable without independent evidence.
 - `ai_concierge_to_whatsapp`: an additional diagnostic for the concierge; overlaps `whatsapp_click` and must not be added to it.
 
 WhatsApp link query text is not included in the new custom event parameters. Contact numbers are unchanged. Main apartment inquiries and standalone guide links prefill a localized message naming scaleastay.com and asking for dates, guests and a quote; the user still edits and sends it manually. This source cue is not proof of a booking. The existing Google tag is reused; standalone generated guides initialize that same tag when missing. This implementation does not verify delivery to GA4 or change property settings.
