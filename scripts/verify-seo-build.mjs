@@ -106,7 +106,7 @@ for (const p of pages) {
       } else {
         const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
         for (const item of faq.mainEntity) {
-          if (!body.includes(`<summary style="cursor:pointer;font-weight:700">${escape(item.name)}</summary>`) || !body.includes(`<p>${escape(item.acceptedAnswer.text)}</p>`)) {
+          if (!body.includes(`<summary data-faq-question style="cursor:pointer;font-weight:700">${escape(item.name)}</summary>`) || !body.includes(`<p>${escape(item.acceptedAnswer.text)}</p>`)) {
             fail(`${p.file}: FAQ schema and initial visible content disagree: ${item.name}`);
           }
         }
