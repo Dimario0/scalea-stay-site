@@ -1,11 +1,13 @@
 import React from 'react';
+import { translate } from '../content/translations';
 import { CONTACT_INFO } from '../constants';
-import { MONTHLY_RATES, RATE_YEAR, getRatesCopy } from '../content/seasonalRates';
+import { getLongStayCopy } from '../content/longStay';
+import { MONTHLY_RATES, RATE_YEAR, getRatesCopy, groupMonthlyRates, formatRatePeriod } from '../content/seasonalRates';
 import { getLongStayRoute } from '../content/longStayRoutes';
 
 const SeasonalRates: React.FC<{ language: string }> = ({ language }) => {
   const copy = getRatesCopy(language);
-  const months = new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' });
+  const periods = groupMonthlyRates(MONTHLY_RATES);
 
   return (
     <section id="prices" aria-labelledby="rates-title" data-rates-year={RATE_YEAR} data-booking-status="closed" className="rates-section scroll-mt-40">
@@ -18,20 +20,19 @@ const SeasonalRates: React.FC<{ language: string }> = ({ language }) => {
           <p>{copy.closedText}</p>
         </div>
         <table className="rates-table">
-          <caption className="sr-only">{copy.title} — {copy.intro}</caption>
+          <caption className="sr-only">{copy.month} · {copy.night}</caption>
           <thead><tr><th scope="col">{copy.month}</th><th scope="col">{copy.night}</th></tr></thead>
           <tbody>
-            {MONTHLY_RATES.map((price, index) => (
-              <tr key={index} data-rate-month={index + 1} data-nightly-rate={price}>
-                <th scope="row">{months.format(new Date(Date.UTC(RATE_YEAR, index, 1)))}</th>
-                <td>€{price}</td>
+            {periods.map(period => (
+              <tr key={period.firstMonth} data-rate-month={period.firstMonth} data-rate-month-end={period.lastMonth} data-nightly-rate={period.price}>
+                <th scope="row">{formatRatePeriod(period, language)}</th>
+                <td>€{period.price}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="rates-includes">{copy.includes}</p>
-        <a className="rates-contact" href={CONTACT_INFO.whatsappLink(copy.contact)} target="_blank" rel="noopener noreferrer" data-analytics-source="rates_2027_question">{copy.contact} <span aria-hidden="true">→</span></a>
-        <p className="rates-winter"><a href={getLongStayRoute(language).path}>{copy.winterNote} →</a></p>
+        <a className="rates-contact" href={CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry)} target="_blank" rel="noopener noreferrer" data-analytics-source="rates_2027_question">{copy.contact} <span aria-hidden="true">→</span></a>
+        <p className="rates-winter"><a href={getLongStayRoute(language).path}>{copy.winterNote} →</a> · <a href="#faq">{translate(language, "navFaq")} →</a></p>
       </div>
     </section>
   );

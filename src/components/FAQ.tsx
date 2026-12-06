@@ -224,7 +224,7 @@ const FAQ: React.FC<RouteProps> = ({ activeRoute, onRouteChange }) => {
 
   return (
     <>
-      <section id="faq" className="py-12 px-4 bg-white scroll-mt-40">
+      <section id="faq" className="py-8 px-4 bg-white scroll-mt-40">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-slate-900 mb-4 break-words hyphens-none">
@@ -233,7 +233,7 @@ const FAQ: React.FC<RouteProps> = ({ activeRoute, onRouteChange }) => {
             <div className="w-12 h-1.5 bg-indigo-600 mx-auto rounded-full" />
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-2">
             {faqs.map((faq, idx) => (
               <div key={`${faq.q}-${idx}`} className="border border-slate-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <button
@@ -242,7 +242,7 @@ const FAQ: React.FC<RouteProps> = ({ activeRoute, onRouteChange }) => {
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                   aria-expanded={openIndex === idx}
                   aria-controls={`faq-answer-${idx}`}
-                  className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-slate-50 transition-colors"
+                  className="w-full flex items-center justify-between p-4 text-left bg-white hover:bg-slate-50 transition-colors"
                 >
                   <span className="font-bold text-slate-900 pr-4">{faq.q}</span>
                   {openIndex === idx
@@ -251,7 +251,7 @@ const FAQ: React.FC<RouteProps> = ({ activeRoute, onRouteChange }) => {
                 </button>
 
                 <div id={`faq-answer-${idx}`} hidden={openIndex !== idx}>
-                  <div className="p-6 pt-0 text-slate-500 leading-relaxed border-t border-slate-50">{faq.a}</div>
+                  <div className="p-4 pt-0 text-slate-600 leading-relaxed border-t border-slate-50">{faq.a}</div>
                 </div>
               </div>
             ))}

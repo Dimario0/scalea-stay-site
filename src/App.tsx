@@ -12,11 +12,9 @@ import { CONTACT_INFO } from './constants';
 import { useSiteData } from './context/SiteContext';
 import { useLanguage } from './context/LanguageContext';
 import AdminPanel from './components/AdminPanel';
-import Advantages from './components/Advantages';
 import LocalGuide from './components/LocalGuide';
 import LocalFacts from './components/LocalFacts';
 import FAQ, { type RouteKey } from './components/FAQ';
-import DirectBookingBenefits from './components/DirectBookingBenefits';
 import JSONLD from './components/JSONLD';
 import FloatingCallButton from './components/FloatingCallButton';
 import CommercialLanding from './components/CommercialLanding';
@@ -30,6 +28,11 @@ const App: React.FC = () => {
   const { data } = useSiteData();
   const { t, language } = useLanguage();
   const [activeRoute, setActiveRoute] = useState<RouteKey>('beach');
+
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({block:'start'}));
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -123,13 +126,8 @@ const App: React.FC = () => {
 
         {__EVENTS_PREVIEW__ && <EventsPreview />}
 
-        <Advantages />
-
-        <LocalFacts />
-
-        <DirectBookingBenefits />
-
         <div id="about" className="scroll-mt-40">
+          <LocalFacts />
           <LocalGuide />
         </div>
 
@@ -141,13 +139,21 @@ const App: React.FC = () => {
 
         <section id="contact" className="mt-auto pt-8 pb-16 bg-slate-950 text-white text-center scroll-mt-40">
           <div className="max-w-4xl mx-auto px-6">
-            <div className="mb-6 inline-block px-6 py-2 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-[0.5em] text-white/40">
-              {t('directBooking')}
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-8 tracking-tighter leading-none uppercase break-words hyphens-none">
-              Scalea <br /> <span className="text-indigo-400 italic text-3xl sm:text-4xl md:text-5xl break-words hyphens-none">{t('waitsForYou')}</span>
-            </h2>
-
+            <h2 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight">{t('navContact')}</h2>
+            <p className="mx-auto max-w-xl mb-5 text-lg leading-relaxed text-slate-200">{getLongStayCopy(language).contactIntro}</p>
+            <a
+              href={CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-source="footer"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-[24px] font-black text-lg transition-all shadow-[0_20px_50px_rgba(79,70,229,0.3)] hover:-translate-y-2 active:scale-95 inline-flex max-w-full items-center gap-3 group mb-4"
+            >
+              <span>{getLongStayCopy(language).contactCta}</span>
+              <svg aria-hidden="true" className="shrink-0 w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <div className="flex justify-center mb-5"><FloatingCallButton /></div>
             <div className="mb-10 text-left max-w-2xl mx-auto bg-white/5 p-6 rounded-[28px] border border-white/10">
               <h3 className="text-lg font-black uppercase tracking-widest mb-6 text-center text-indigo-400 hyphens-none break-words">{t('howToGet')}</h3>
               <div className="grid sm:grid-cols-2 gap-5">
@@ -177,20 +183,7 @@ const App: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 mb-12">
-              <a
-                href={CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry)}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-analytics-source="footer"
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-[24px] font-black text-lg transition-all shadow-[0_20px_50px_rgba(79,70,229,0.3)] hover:-translate-y-2 active:scale-95 flex items-center space-x-4 group"
-              >
-                <span>{getLongStayCopy(language).availabilityCta}</span>
-                <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
               <div className="flex w-full flex-wrap justify-center gap-3 sm:contents">
-                <FloatingCallButton />
                 <AIConcierge />
               </div>
             </div>

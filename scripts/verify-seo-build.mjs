@@ -101,7 +101,7 @@ for (const p of pages) {
     const schemaSource = html.match(/<script id="prerender-faq-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     try {
       const faq = JSON.parse(schemaSource || 'null');
-      if (!faq || faq.inLanguage !== p.lang || faq.mainEntity?.length !== (commercial ? 13 : 12) || faq.url !== `${p.canonical}#faq`) {
+      if (!faq || faq.inLanguage !== p.lang || faq.mainEntity?.length !== (commercial ? 12 : 11) || faq.url !== `${p.canonical}#faq`) {
         fail(`${p.file}: missing or incomplete localized FAQ schema`);
       } else {
         const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');

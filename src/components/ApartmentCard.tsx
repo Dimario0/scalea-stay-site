@@ -5,8 +5,6 @@ import { CONTACT_INFO } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 import { trackEvent } from '../analytics';
 import { getLongStayCopy } from '../content/longStay';
-import { getLongStayRoute } from '../content/longStayRoutes';
-import { ITALIAN_HOME } from '../content/italianHome';
 
 interface Props {
   apartment: Apartment;
@@ -57,8 +55,8 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
   };
 
   return (
-    <div className="group bg-white rounded-[40px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.12)] transition-all duration-700 flex flex-col lg:flex-row border border-slate-100 mb-12">
-      <div className="relative lg:w-3/5 aspect-video lg:aspect-auto overflow-hidden bg-slate-100 max-w-full" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
+    <div className="group bg-white rounded-[40px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.12)] transition-all duration-700 flex flex-col lg:flex-col border border-slate-100 mb-12">
+      <div className="relative w-full aspect-video overflow-hidden bg-slate-100 max-w-full" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
         <div className="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${currentImg * 100}%)` }}>
           {displayImages.map((img, idx) => (
             <img
@@ -92,13 +90,13 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
         </div>
       </div>
 
-      <div className="p-5 sm:p-8 lg:p-12 lg:w-2/5 flex flex-col justify-center">
-        <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-indigo-600 mb-3">{copy.eyebrow}</span>
+      <div className="p-5 sm:p-8 lg:p-8 w-full flex flex-col justify-center">
+        <p data-sleeping-arrangement className="text-slate-800 text-base font-semibold leading-relaxed mb-5">{getLongStayCopy(language).apartmentSummary}</p>
         <h3 className="text-3xl sm:text-4xl font-black tracking-tighter text-slate-900 mb-5 break-words hyphens-none">ScaleaStay</h3>
-        <p className="text-slate-500 text-sm lg:text-base leading-relaxed mb-6 sm:mb-8 break-words hyphens-none">{getLongStayCopy(language).apartmentSummary}</p>
+        
         <p className="text-slate-500 text-xs leading-relaxed mb-6 break-words">Via Giuseppe Saragat 11 · 87029 Scalea (CS), Italia · CIN: IT078138C2VN4E3MCD</p>
 
-        <div className="flex flex-wrap gap-2 mb-10">
+        <div className="flex flex-wrap gap-2 mb-5">
           {[...copy.facts, getLongStayCopy(language).wifi, getLongStayCopy(language).heating].map(fact => (
             <span key={fact} className="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-50 text-slate-500 rounded-lg border border-slate-100 group-hover:border-indigo-100 group-hover:text-indigo-600 transition-colors break-words hyphens-none max-w-full">{fact}</span>
           ))}
@@ -122,10 +120,7 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
         >
           {getLongStayCopy(language).availabilityCta}
         </a>
-        <a href={getLongStayRoute(language).path}
-          className="mt-4 rounded-xl bg-indigo-50 px-4 py-3 text-sm font-bold leading-relaxed text-indigo-700 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-          {language === 'it' ? ITALIAN_HOME.winterLink : getLongStayRoute(language).rentalLink} →
-        </a>
+
       </div>
     </div>
   );
