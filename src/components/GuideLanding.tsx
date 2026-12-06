@@ -310,9 +310,10 @@ const GuideLanding: React.FC = () => {
       <main>
         <section className="bg-slate-950 text-white px-4 py-16 sm:py-20">
           <div className="max-w-5xl mx-auto">
+            <a href={`/${language}/#about`} className="inline-block mb-5 text-indigo-200 underline underline-offset-4">{supportedLanguage === "it" ? "← Torna a Scalea" : "← Wróć do Scalei"}</a>
             <p className="text-indigo-300 text-xs font-black uppercase tracking-[0.25em] mb-5">{page.eyebrow}</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-[0.98] max-w-4xl mb-6">{page.heroTitle}</h1>
-            <p className="text-slate-300 text-lg leading-relaxed max-w-3xl">{page.heroSubtitle}</p>
+            <p className="text-slate-300 text-lg leading-relaxed max-w-3xl">{page.heroSubtitle}</p><a href={page.commercialPath} className="inline-flex mt-6 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">{supportedLanguage === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} →</a>
           </div>
         </section>
 
@@ -466,7 +467,7 @@ const GuideLanding: React.FC = () => {
               <p className="text-indigo-100 text-sm leading-relaxed mb-6">Via Giuseppe Saragat 11 · Scalea · Calabria</p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href={page.commercialPath} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-black text-sm text-indigo-700">
-                  {page.commercialLabel} <ArrowRight className="w-4 h-4" />
+                  {supportedLanguage === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href={whatsappUrl}

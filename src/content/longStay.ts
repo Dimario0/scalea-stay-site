@@ -7,7 +7,7 @@ const nightlyMinimum = Math.min(...MONTHLY_RATES);
 export const LONG_STAY_COPY = {
   ru: {
     wifi: 'Wi‑Fi', heating: 'Газовое отопление', layout: "Апартаменты с одной спальней и террасой",
-    hero: `От ${nightlyMinimum} € за ночь за весь апартамент для 1–4 гостей. В Скалее удобно без машины: до пляжа около 500 м. Напишите даты и число гостей — менеджер уточнит доступность и полную стоимость.`,
+    hero: `От ${nightlyMinimum} € за ночь за весь апартамент · 1–4 гостя · До пляжа около 500 м`,
     heroInquiryCta: "Узнать цену на мои даты в WhatsApp",
     title: 'Останьтесь в Скалее подольше', eyebrow: 'Зима и несезон · длительное проживание',
     intro: "Готовьте дома, отдыхайте на собственной террасе и гуляйте по Скалее. Wi‑Fi и газовое отопление помогут сохранить привычный ритм жизни зимой у моря.",
@@ -19,7 +19,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Узнать цену и свободные даты",
     shortCta: "Узнать цену",
     inquiry: "Здравствуйте! Нашёл апартаменты на scaleastay.com. Интересуют апартаменты ScaleaStay. Даты: __. Количество гостей: __. Подскажите, свободны ли эти даты и сколько будет стоить проживание?",
-    apartmentSummary: "Апартаменты с одной спальней и собственной террасой. Готовьте на оборудованной кухне, отдыхайте после пляжа и выбирайте удобный для вас срок поездки.",
+    contactIntro: "Напишите даты поездки и число гостей. Мы проверим, свободна ли квартира, и назовём цену за весь срок.",
+    contactCta: "Уточнить даты и цену в WhatsApp",
+    apartmentSummary: "В отдельной спальне — двуспальная кровать, в гостиной — раскладной диван на двоих. Есть оборудованная кухня и собственная терраса.",
     speedAnswer: "Wi‑Fi подключён. Если вам нужна определённая скорость для работы или видеозвонков, уточните её у владельца перед бронированием.",
     faq: [
       { q: 'Есть ли в квартире Wi‑Fi?', a: "Да, в апартаментах есть Wi‑Fi." },
@@ -29,7 +31,7 @@ export const LONG_STAY_COPY = {
   },
   en: {
     wifi: 'Wi‑Fi', heating: 'Gas heating', layout: "One-bedroom apartment with a terrace",
-    hero: `From €${nightlyMinimum} per night for the whole apartment, for 1–4 guests. Explore Scalea without a car: the beach is about 500 m away. Send your dates and guest count for availability and a full quote.`,
+    hero: `From €${nightlyMinimum} per night for the whole apartment · 1–4 guests · Beach about 500 m away`,
     heroInquiryCta: "Ask about my dates on WhatsApp",
     title: 'Stay a little longer in Scalea', eyebrow: 'Winter and off-season · longer stays',
     intro: "Cook in the apartment, unwind on your own terrace and explore Scalea on foot. Wi‑Fi and gas heating make it easier to keep your everyday routine by the sea this winter.",
@@ -41,7 +43,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Check dates and price",
     shortCta: "Ask for a price",
     inquiry: "Hello! I found the apartment on scaleastay.com. I am interested in the ScaleaStay apartment. Dates: __. Number of guests: __. Is it available and what would the total stay cost?",
-    apartmentSummary: "A one-bedroom apartment with your own terrace. Prepare meals in the equipped kitchen, unwind after the beach and stay for a short break or a longer visit.",
+    contactIntro: "Send us your travel dates and the number of guests. We’ll check availability and give you the total price for your stay.",
+    contactCta: "Ask about dates and price on WhatsApp",
+    apartmentSummary: "The separate bedroom has a double bed. The living room has a sofa bed for two. You’ll also have an equipped kitchen and a private terrace.",
     speedAnswer: "Wi‑Fi is connected. If you need a particular speed for work or video calls, please check with the owner before booking.",
     faq: [
       { q: 'Does the apartment have Wi‑Fi?', a: "Yes, Wi‑Fi is available in the apartment." },
@@ -51,7 +55,7 @@ export const LONG_STAY_COPY = {
   },
   it: {
     wifi: 'Wi‑Fi', heating: 'Riscaldamento a gas', layout: "Appartamento con una camera da letto e terrazza",
-    hero: `Da ${nightlyMinimum} € a notte per l’intero appartamento, da 1 a 4 ospiti. A Scalea puoi muoverti senza auto: la spiaggia è a circa 500 m. Scrivici le date e il numero di ospiti per conoscere disponibilità e prezzo totale.`,
+    hero: `Da ${nightlyMinimum} € a notte per l’intero appartamento · 1–4 ospiti · Mare a circa 500 m`,
     heroInquiryCta: "Chiedi il prezzo su WhatsApp",
     title: 'Fermati più a lungo a Scalea', eyebrow: 'Inverno e fuori stagione · soggiorni prolungati',
     intro: "Cucina in appartamento, rilassati sulla tua terrazza e scopri Scalea a piedi. Wi‑Fi e riscaldamento a gas ti aiutano a mantenere le tue abitudini anche in inverno, vicino al mare.",
@@ -63,7 +67,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Chiedi disponibilità e prezzo",
     shortCta: "Chiedi un preventivo",
     inquiry: "Buongiorno! Ho trovato l’appartamento su scaleastay.com. Mi interessa l’appartamento ScaleaStay. Date: __. Numero di ospiti: __. È disponibile e qual è il costo del soggiorno?",
-    apartmentSummary: "Un appartamento con una camera da letto e una terrazza tutta per te. Prepara i pasti nella cucina attrezzata, rilassati dopo la spiaggia e scegli tra una breve vacanza e un soggiorno più lungo.",
+    contactIntro: "Scrivici le date del viaggio e il numero di ospiti. Verificheremo la disponibilità e ti diremo il prezzo totale del soggiorno.",
+    contactCta: "Chiedi disponibilità e prezzo su WhatsApp",
+    apartmentSummary: "Nella camera separata c’è un letto matrimoniale. In soggiorno il divano si apre in un letto per due. Hai anche una cucina attrezzata e una terrazza privata.",
     speedAnswer: "Il Wi‑Fi è attivo. Se ti serve una velocità specifica per lavorare o fare videochiamate, chiedi al proprietario prima di prenotare.",
     faq: [
       { q: 'È disponibile il Wi‑Fi in appartamento?', a: "Sì, il Wi‑Fi è disponibile in appartamento." },
@@ -73,7 +79,7 @@ export const LONG_STAY_COPY = {
   },
   de: {
     wifi: 'WLAN', heating: 'Gasheizung', layout: "Ferienwohnung mit einem Schlafzimmer und Terrasse",
-    hero: `Ab ${nightlyMinimum} € pro Nacht für die ganze Wohnung für 1–4 Gäste. In Scalea geht es auch ohne Auto: Der Strand ist etwa 500 m entfernt. Schick uns Reisedaten und Gästezahl für Auskunft zu Verfügbarkeit und Gesamtpreis.`,
+    hero: `Ab ${nightlyMinimum} € pro Nacht für die ganze Wohnung · 1–4 Gäste · Strand ca. 500 m`,
     heroInquiryCta: "Preis per WhatsApp anfragen",
     title: 'Bleiben Sie länger in Scalea', eyebrow: 'Winter und Nebensaison · längere Aufenthalte',
     intro: "Kochen Sie in Ihrer Ferienwohnung, entspannen Sie auf der eigenen Terrasse und erkunden Sie Scalea zu Fuß. WLAN und Gasheizung erleichtern den Alltag am Meer auch im Winter.",
@@ -85,7 +91,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Verfügbarkeit und Preis anfragen",
     shortCta: "Preis anfragen",
     inquiry: "Hallo! Ich habe die Ferienwohnung auf scaleastay.com gefunden. Ich interessiere mich für die Ferienwohnung ScaleaStay. Reisedaten: __. Gästezahl: __. Ist die Wohnung verfügbar und was kostet der Aufenthalt?",
-    apartmentSummary: "Eine Ferienwohnung mit einem Schlafzimmer und eigener Terrasse. Kochen Sie in der ausgestatteten Küche, entspannen Sie nach dem Strandbesuch und bleiben Sie für einen Kurzurlaub oder länger.",
+    contactIntro: "Schicken Sie uns Ihren Reisetermin und die Anzahl der Gäste. Wir prüfen, ob die Wohnung frei ist, und nennen Ihnen den Gesamtpreis für Ihren Aufenthalt.",
+    contactCta: "Verfügbarkeit und Preis per WhatsApp erfragen",
+    apartmentSummary: "Im separaten Schlafzimmer steht ein Doppelbett, im Wohnzimmer ein Schlafsofa für zwei. Zur Wohnung gehören eine ausgestattete Küche und eine eigene Terrasse.",
     speedAnswer: "WLAN ist eingerichtet. Wenn Sie eine bestimmte Geschwindigkeit für Arbeit oder Videoanrufe benötigen, fragen Sie bitte vor der Buchung beim Eigentümer nach.",
     faq: [
       { q: 'Gibt es WLAN in der Wohnung?', a: "Ja, in der Ferienwohnung gibt es WLAN." },
@@ -95,7 +103,7 @@ export const LONG_STAY_COPY = {
   },
   cs: {
     wifi: 'Wi‑Fi', heating: 'Plynové topení', layout: "Apartmán s jednou ložnicí a terasou",
-    hero: `Celý apartmán pro 1–4 osoby od ${nightlyMinimum} € za noc. Ve Scalee se obejdete bez auta: na pláž je to přibližně 500 m. Napište nám termín a počet hostů a ověříme dostupnost i celkovou cenu.`,
+    hero: `Od ${nightlyMinimum} € za noc za celý apartmán · 1–4 hosté · Pláž cca 500 m`,
     heroInquiryCta: "Zjistit cenu přes WhatsApp",
     title: 'Zůstaňte ve Scalee déle', eyebrow: 'Zima a mimo sezónu · delší pobyty',
     intro: "Vařte si v apartmánu, odpočívejte na vlastní terase a objevujte Scaleu pěšky. Wi‑Fi a plynové topení vám pomohou zachovat běžný rytmus u moře i v zimě.",
@@ -107,7 +115,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Ověřit termín a cenu",
     shortCta: "Zjistit cenu",
     inquiry: "Dobrý den! Apartmán jsem našel na scaleastay.com. Mám zájem o apartmán ScaleaStay. Termín: __. Počet hostů: __. Je apartmán volný a kolik by pobyt stál?",
-    apartmentSummary: "Apartmán s jednou ložnicí a vlastní terasou. Připravte si jídlo ve vybavené kuchyni, odpočiňte si po návratu z pláže a přijeďte na krátkou dovolenou i delší pobyt.",
+    contactIntro: "Napište nám termín pobytu a počet hostů. Ověříme, zda je apartmán volný, a sdělíme vám cenu za celý pobyt.",
+    contactCta: "Ověřit termín a cenu přes WhatsApp",
+    apartmentSummary: "V samostatné ložnici je manželská postel a v obývacím pokoji rozkládací pohovka pro dva. K dispozici je vybavená kuchyň a vlastní terasa.",
     speedAnswer: "Wi‑Fi je připojena. Pokud potřebujete konkrétní rychlost pro práci nebo videohovory, ověřte si ji u majitele před rezervací.",
     faq: [
       { q: 'Je v apartmánu Wi‑Fi?', a: "Ano, v apartmánu je Wi‑Fi." },
@@ -117,7 +127,7 @@ export const LONG_STAY_COPY = {
   },
   pl: {
     wifi: 'Wi‑Fi', heating: 'Ogrzewanie gazowe', layout: "Apartament z jedną sypialnią i tarasem",
-    hero: `Cały apartament dla 1–4 osób od ${nightlyMinimum} € za noc. W Scalei można wypocząć bez samochodu: do plaży jest około 500 m. Podaj termin i liczbę gości, a potwierdzimy dostępność i podamy cenę za cały pobyt.`,
+    hero: `Od ${nightlyMinimum} € za noc za cały apartament · 1–4 osoby · Plaża ok. 500 m`,
     heroInquiryCta: "Zapytaj o cenę na WhatsAppie",
     title: 'Zostań w Scalei na dłużej', eyebrow: 'Zima i poza sezonem · dłuższe pobyty',
     intro: "Gotuj w apartamencie, odpoczywaj na własnym tarasie i odkrywaj Scaleę pieszo. Wi‑Fi i ogrzewanie gazowe ułatwiają codzienne życie nad morzem również zimą.",
@@ -129,7 +139,9 @@ export const LONG_STAY_COPY = {
     availabilityCta: "Zapytaj o termin i cenę",
     shortCta: "Zapytaj o cenę",
     inquiry: "Dzień dobry! Apartament znalazłem na scaleastay.com. Interesuje mnie apartament ScaleaStay. Termin: __. Liczba gości: __. Czy apartament jest dostępny i jaki jest koszt pobytu?",
-    apartmentSummary: "Apartament z jedną sypialnią i własnym tarasem. Przygotuj posiłek w wyposażonej kuchni, odpocznij po powrocie z plaży i przyjedź na krótki wyjazd lub dłuższy pobyt.",
+    contactIntro: "Napisz, kiedy chcesz przyjechać i ile osób planuje pobyt. Sprawdzimy, czy apartament jest wolny, i podamy cenę za cały pobyt.",
+    contactCta: "Zapytaj o termin i cenę na WhatsAppie",
+    apartmentSummary: "W osobnej sypialni jest łóżko dwuosobowe, a w salonie rozkładana sofa dla dwóch osób. Do dyspozycji gości są też wyposażona kuchnia i prywatny taras.",
     speedAnswer: "Wi‑Fi jest podłączone. Jeśli potrzebujesz określonej prędkości do pracy lub rozmów wideo, sprawdź ją u właściciela przed rezerwacją.",
     faq: [
       { q: 'Czy w apartamencie jest Wi‑Fi?', a: "Tak, w apartamencie jest Wi‑Fi." },

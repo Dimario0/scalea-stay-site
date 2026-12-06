@@ -4,7 +4,6 @@ import { useSiteData } from '../context/SiteContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getLongStayCopy } from '../content/longStay';
 import { getApartmentPageLink } from '../content/apartment';
-import { ITALIAN_HOME } from '../content/italianHome';
 
 type HeroCopy = {
   badge: string;
@@ -28,7 +27,7 @@ const COPY: Record<string, HeroCopy> = {
   },
   it: {
     badge: 'Scalea • Calabria • Italia',
-    title: ITALIAN_HOME.heading,
+    title: "Casa vacanze al mare a Scalea",
     primaryCta: 'Scopri l’appartamento',
     facts: ['Interspar · 3 min', 'Stazione · 7 min'],
   },
@@ -98,7 +97,6 @@ const Hero: React.FC = () => {
   };
 
   const trustItems = [
-    { icon: '🏖️', label: t('beachDistance') },
     { icon: '🛒', label: copy.facts[0] },
     { icon: '🚆', label: copy.facts[1] }
   ];
@@ -117,17 +115,17 @@ const Hero: React.FC = () => {
       <div className="absolute inset-0 z-[1] bg-black/40 backdrop-blur-[1px]" />
       <div className="absolute inset-0 z-[2] bg-gradient-to-b from-slate-950/70 via-transparent to-slate-950" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-24 md:pt-28 xl:pt-32 [@media(orientation:landscape)_and_(max-height:850px)]:pt-28 [@media(orientation:landscape)_and_(max-height:700px)]:pt-24 [@media(orientation:landscape)_and_(max-height:850px)]:pb-5">
-        <div className="inline-flex items-center space-x-2 mb-6 xl:mb-8 [@media(orientation:landscape)_and_(max-height:850px)]:mb-4 [@media(orientation:landscape)_and_(max-height:700px)]:mb-3 px-5 py-2.5 [@media(orientation:landscape)_and_(max-height:700px)]:py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 animate-fade-in shadow-2xl">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-32 pb-8 md:pt-36 xl:pt-40 [@media(orientation:landscape)_and_(max-height:850px)]:pt-28 [@media(orientation:landscape)_and_(max-height:700px)]:pt-32 [@media(orientation:landscape)_and_(max-height:850px)]:pb-5">
+        <div className="inline-flex items-center space-x-2 mb-4 xl:mb-6 [@media(orientation:landscape)_and_(max-height:850px)]:mb-4 [@media(orientation:landscape)_and_(max-height:700px)]:mb-3 px-5 py-2.5 [@media(orientation:landscape)_and_(max-height:700px)]:py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 animate-fade-in shadow-2xl">
           <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
           <span className="text-white text-[11px] font-black uppercase tracking-[0.3em]">{copy.badge}</span>
         </div>
         
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] 2xl:text-[110px] [@media(orientation:landscape)_and_(max-height:850px)]:text-[72px] [@media(orientation:landscape)_and_(max-height:700px)]:text-[60px] font-[900] text-white leading-[0.95] sm:leading-[0.9] tracking-tighter mb-6 xl:mb-8 [@media(orientation:landscape)_and_(max-height:850px)]:mb-5 [@media(orientation:landscape)_and_(max-height:700px)]:mb-4 animate-fade-in drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)] uppercase break-words hyphens-none">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] 2xl:text-[90px] [@media(orientation:landscape)_and_(max-height:850px)]:text-[72px] [@media(orientation:landscape)_and_(max-height:700px)]:text-[60px] font-[900] text-white leading-[0.95] sm:leading-[0.9] tracking-tighter mb-4 xl:mb-6 [@media(orientation:landscape)_and_(max-height:850px)]:mb-5 [@media(orientation:landscape)_and_(max-height:700px)]:mb-4 animate-fade-in drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)] uppercase break-words hyphens-none">
           {copy.title}
         </h1>
         
-        <p className="text-lg md:text-xl lg:text-2xl [@media(orientation:landscape)_and_(max-height:850px)]:text-xl [@media(orientation:landscape)_and_(max-height:700px)]:text-lg text-white/90 mb-8 xl:mb-10 [@media(orientation:landscape)_and_(max-height:850px)]:mb-5 [@media(orientation:landscape)_and_(max-height:700px)]:mb-4 max-w-3xl mx-auto font-medium leading-relaxed animate-fade-in drop-shadow-lg break-words hyphens-none" style={{ animationDelay: '0.2s' }}>
+        <p className="text-lg md:text-xl lg:text-2xl [@media(orientation:landscape)_and_(max-height:850px)]:text-xl [@media(orientation:landscape)_and_(max-height:700px)]:text-lg text-white/90 mb-6 xl:mb-8 [@media(orientation:landscape)_and_(max-height:850px)]:mb-5 [@media(orientation:landscape)_and_(max-height:700px)]:mb-4 max-w-3xl mx-auto font-medium leading-relaxed animate-fade-in drop-shadow-lg break-words hyphens-none" style={{ animationDelay: '0.2s' }}>
           {getLongStayCopy(language).hero}
         </p>
         
@@ -138,7 +136,7 @@ const Hero: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               data-analytics-source="hero"
-              className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-white border-2 border-white/40 backdrop-blur-md hover:bg-white/10 transition-all flex items-center justify-center space-x-3 group text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base"
+              className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-white bg-indigo-600 border-2 border-indigo-500 hover:bg-indigo-700 shadow-xl transition-all flex items-center justify-center space-x-3 group text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base"
             >
                <svg className="w-6 h-6 [@media(orientation:landscape)_and_(max-height:700px)]:w-5 [@media(orientation:landscape)_and_(max-height:700px)]:h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5"/>
@@ -149,17 +147,17 @@ const Hero: React.FC = () => {
               href={apartmentPageLink?.path || '#apartments'}
               onClick={apartmentPageLink ? undefined : scrollToApartments}
               data-analytics-source={apartmentPageLink ? 'hero_apartment_details' : undefined}
-              className="w-full sm:w-auto bg-white text-slate-950 px-8 sm:px-12 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base transition-all hover:bg-indigo-50 hover:-translate-y-1 shadow-[0_20px_50px_rgba(255,255,255,0.2)] active:scale-95 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="w-full sm:w-auto bg-slate-950/30 border-2 border-white/60 text-white px-8 sm:px-12 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base transition-all hover:bg-white/15 hover:-translate-y-1 active:scale-95 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {apartmentPageLink?.label || copy.primaryCta}
             </a>
           </div>
 
-          <div className="mt-5 xl:mt-8 [@media(orientation:landscape)_and_(max-height:850px)]:mt-3 [@media(orientation:landscape)_and_(max-height:700px)]:mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 [@media(orientation:landscape)_and_(max-height:700px)]:gap-2 w-full max-w-3xl">
+          <div className="mt-5 xl:mt-8 [@media(orientation:landscape)_and_(max-height:850px)]:mt-3 [@media(orientation:landscape)_and_(max-height:700px)]:mt-2 grid grid-cols-2 sm:grid-cols-2 gap-3 [@media(orientation:landscape)_and_(max-height:700px)]:gap-2 w-full max-w-3xl">
             {trustItems.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-slate-950/35 px-4 py-3 [@media(orientation:landscape)_and_(max-height:850px)]:py-2 text-white/90 backdrop-blur-lg shadow-lg"
+                className="flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-slate-950/35 px-2 py-2 [@media(orientation:landscape)_and_(max-height:850px)]:py-2 text-white/90 backdrop-blur-lg shadow-lg"
               >
                 <span className="text-lg" aria-hidden="true">{item.icon}</span>
                 <span className="text-[11px] sm:text-xs [@media(orientation:landscape)_and_(max-height:700px)]:text-[10px] font-black uppercase tracking-[0.12em] leading-tight">

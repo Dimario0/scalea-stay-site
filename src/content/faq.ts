@@ -5,7 +5,6 @@ import { APARTMENT_PAGE_COPY } from './apartmentPage';
 const FAQ_COPY: Record<string, {
   amenitiesSuffix: string;
   availabilityQuestion: string;
-  availabilityAnswer: string;
   shopQuestion: string;
   shopAnswer: string;
   beachQuestion: string;
@@ -15,8 +14,7 @@ const FAQ_COPY: Record<string, {
   ru: {
     familyAnswer: 'Да, апартаменты подходят для семьи и вмещают до 4 гостей. В квартире одна спальня, оборудованная кухня и собственная терраса.',
     amenitiesSuffix: 'Также в квартире есть фен, микроволновая печь и необходимые кухонные принадлежности.',
-    availabilityQuestion: 'Как проверить свободные даты?',
-    availabilityAnswer: "Напишите даты и число гостей в WhatsApp — владелец проверит свободные даты и сообщит стоимость.",
+    availabilityQuestion: "Как проверить даты и забронировать квартиру?",
     shopQuestion: 'Есть ли рядом магазины?',
     shopAnswer: 'Да. Interspar находится примерно в 230 м от ScaleaStay — около 3 минут пешком.',
     beachQuestion: 'Что предусмотрено для отдыха на пляже?',
@@ -25,8 +23,7 @@ const FAQ_COPY: Record<string, {
   en: {
     familyAnswer: 'Yes, the apartment is suitable for families and accommodates up to 4 guests. It has one bedroom, an equipped kitchen and a private terrace.',
     amenitiesSuffix: 'The apartment also includes a hair dryer, microwave and essential kitchen utensils.',
-    availabilityQuestion: 'How can I check available dates?',
-    availabilityAnswer: "Send your dates and number of guests on WhatsApp. The owner will check availability and share the price.",
+    availabilityQuestion: "How do I check dates and book the apartment?",
     shopQuestion: 'Are there shops nearby?',
     shopAnswer: 'Yes. Interspar is about 230 m from ScaleaStay, around a 3-minute walk.',
     beachQuestion: 'What is provided for a day at the beach?',
@@ -35,8 +32,7 @@ const FAQ_COPY: Record<string, {
   it: {
     familyAnswer: 'Sì, l’appartamento è adatto alle famiglie e può ospitare fino a 4 persone. Dispone di una camera da letto, cucina attrezzata e terrazza privata.',
     amenitiesSuffix: 'L’appartamento dispone inoltre di asciugacapelli, forno a microonde e utensili da cucina essenziali.',
-    availabilityQuestion: 'Come posso verificare le date disponibili?',
-    availabilityAnswer: "Invia date e numero di ospiti su WhatsApp: il proprietario verificherà la disponibilità e ti comunicherà il prezzo.",
+    availabilityQuestion: "Come posso verificare le date e prenotare l’appartamento?",
     shopQuestion: 'Ci sono negozi nelle vicinanze?',
     shopAnswer: 'Sì. Interspar si trova a circa 230 m da ScaleaStay, circa 3 minuti a piedi.',
     beachQuestion: 'Cosa è disponibile per una giornata in spiaggia?',
@@ -45,8 +41,7 @@ const FAQ_COPY: Record<string, {
   de: {
     familyAnswer: 'Ja, die Ferienwohnung eignet sich für Familien und bietet Platz für bis zu 4 Gäste. Sie hat ein Schlafzimmer, eine ausgestattete Küche und eine eigene Terrasse.',
     amenitiesSuffix: 'Außerdem gibt es einen Haartrockner, eine Mikrowelle und die wichtigsten Küchenutensilien.',
-    availabilityQuestion: 'Wie kann ich freie Termine prüfen?',
-    availabilityAnswer: "Senden Sie Reisedaten und Gästezahl per WhatsApp. Der Eigentümer prüft die Verfügbarkeit und nennt den Preis.",
+    availabilityQuestion: "Wie frage ich freie Termine an und buche die Wohnung?",
     shopQuestion: 'Gibt es Geschäfte in der Nähe?',
     shopAnswer: 'Ja. Interspar liegt etwa 230 m von ScaleaStay entfernt, rund 3 Gehminuten.',
     beachQuestion: 'Was steht für einen Strandtag zur Verfügung?',
@@ -55,8 +50,7 @@ const FAQ_COPY: Record<string, {
   cs: {
     familyAnswer: 'Ano, apartmán je vhodný pro rodiny a pojme až 4 hosty. Má jednu ložnici, vybavenou kuchyň a vlastní terasu.',
     amenitiesSuffix: 'V apartmánu je také fén, mikrovlnná trouba a základní kuchyňské vybavení.',
-    availabilityQuestion: 'Jak ověřit volné termíny?',
-    availabilityAnswer: "Pošlete termín a počet hostů přes WhatsApp. Majitel ověří dostupnost a sdělí cenu.",
+    availabilityQuestion: "Jak ověřím volný termín a rezervuji si apartmán?",
     shopQuestion: 'Jsou v okolí obchody?',
     shopAnswer: 'Ano. Interspar je přibližně 230 m od ScaleaStay, asi 3 minuty pěšky.',
     beachQuestion: 'Co je k dispozici pro pobyt na pláži?',
@@ -65,8 +59,7 @@ const FAQ_COPY: Record<string, {
   pl: {
     familyAnswer: 'Tak, apartament jest odpowiedni dla rodzin i może pomieścić do 4 gości. Ma jedną sypialnię, wyposażoną kuchnię i prywatny taras.',
     amenitiesSuffix: 'W apartamencie są także suszarka do włosów, kuchenka mikrofalowa i podstawowe wyposażenie kuchenne.',
-    availabilityQuestion: 'Jak sprawdzić wolne terminy?',
-    availabilityAnswer: "Wyślij termin i liczbę gości przez WhatsApp. Właściciel sprawdzi dostępność i poda cenę.",
+    availabilityQuestion: "Jak sprawdzić wolny termin i zarezerwować apartament?",
     shopQuestion: 'Czy w pobliżu są sklepy?',
     shopAnswer: 'Tak. Interspar znajduje się około 230 m od ScaleaStay, czyli około 3 minuty pieszo.',
     beachQuestion: 'Co jest dostępne na dzień na plaży?',
@@ -83,8 +76,7 @@ export const getFaqItems = (language: string) => {
     { q: t('faqQ2'), a: `${t('faqA2')} ${copy.amenitiesSuffix}` },
     { q: t('faqQ3'), a: t('faqA3') },
     { q: t('faqQ4'), a: t('faqA4') },
-    { q: t('faqQ5'), a: t('faqA5') },
-    { q: copy.availabilityQuestion, a: copy.availabilityAnswer },
+    { q: copy.availabilityQuestion, a: t('faqA5') },
     { q: t('faqQ7'), a: copy.familyAnswer },
     { q: copy.shopQuestion, a: copy.shopAnswer },
     { q: copy.beachQuestion, a: copy.beachAnswer },

@@ -272,7 +272,7 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
   };
 
   return (
-    <section id="local-info" className="px-4 py-14 bg-gradient-to-b from-sky-50 via-white to-white scroll-mt-40">
+    <section id="local-info" className="px-4 py-8 bg-gradient-to-b from-sky-50 via-white to-white scroll-mt-40">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-4xl mb-8 sm:mb-10">
           <span className="block text-[10px] sm:text-xs font-black uppercase tracking-[0.35em] text-indigo-600 mb-4">
@@ -288,47 +288,7 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
 
         {copy.guestChoice ? (
           <>
-            <div className="grid lg:grid-cols-2 gap-4 sm:gap-5">
-              <div
-                data-guest-sleeping
-                className="rounded-[28px] border border-indigo-100 bg-white p-5 sm:p-6 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                      <BedDouble className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-xl sm:text-2xl text-slate-900">
-                      {copy.guestChoice.sleepingTitle}
-                    </h3>
-                  </div>
-
-                  <dl className="space-y-3">
-                    <div className="rounded-2xl bg-slate-50/90 border border-slate-100 px-4 py-3.5">
-                      <dt className="text-xs font-black uppercase tracking-wider text-indigo-600">
-                        {copy.guestChoice.bedroomLabel}
-                      </dt>
-                      <dd className="mt-1 text-sm sm:text-base font-bold text-slate-900">
-                        {copy.guestChoice.bedroomValue}
-                      </dd>
-                    </div>
-                    <div className="rounded-2xl bg-slate-50/90 border border-slate-100 px-4 py-3.5">
-                      <dt className="text-xs font-black uppercase tracking-wider text-indigo-600">
-                        {copy.guestChoice.livingRoomLabel}
-                      </dt>
-                      <dd className="mt-1 text-sm sm:text-base font-bold text-slate-900">
-                        {copy.guestChoice.livingRoomValue}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-
-                <p className="mt-4 flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
-                  <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" aria-hidden="true" />
-                  <span>{copy.guestChoice.linenText}</span>
-                </p>
-              </div>
-
+            <div className="grid grid-cols-1 gap-4 sm:gap-5">
               <div
                 data-guest-distances
                 className="rounded-[28px] border border-slate-100 bg-white p-5 sm:p-6 shadow-sm"
@@ -342,7 +302,7 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
                   </h3>
                 </div>
 
-                <dl className="space-y-3">
+                <dl className="grid sm:grid-cols-3 gap-2">
                   {copy.guestChoice.primaryDistances.map((item, idx) => {
                     const Icon = PRIMARY_DISTANCE_ICONS[idx];
                     return (
@@ -373,63 +333,11 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
               </div>
             </div>
 
-            <div
-              data-guest-terms
-              className="mt-5 rounded-[28px] border border-indigo-100 bg-indigo-50/75 p-5 sm:p-6"
-            >
-              <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.28em] text-indigo-700 mb-3.5">
-                {copy.guestChoice.termsTitle}
-              </p>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white px-4 py-3.5 border border-indigo-100/90">
-                  <p className="text-xs font-black uppercase tracking-wide text-slate-900">
-                    {copy.guestChoice.nightlyTermsLabel}
-                  </p>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {copy.guestChoice.nightlyTermsText}
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white px-4 py-3.5 border border-indigo-100/90">
-                  <p className="text-xs font-black uppercase tracking-wide text-slate-900">
-                    {copy.guestChoice.winterTermsLabel}
-                  </p>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {copy.guestChoice.winterTermsText}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3">
-                <a
-                  href={STATION_TO_HOME_WALKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleStationMapOpen}
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-slate-900 px-5 py-3.5 text-sm text-white text-center transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900"
-                >
-                  <TrainFront className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{copy.guestChoice.stationRouteCta}</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-analytics-source="local_facts"
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-indigo-600 px-5 py-3.5 text-sm text-white text-center transition-colors hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{copy.guestChoice.whatsappCta}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-5 rounded-[28px] border border-slate-100 bg-slate-50/70 p-5 sm:p-6">
+            <div className="mt-4 rounded-[24px] border border-slate-100 bg-slate-50/70 p-4">
               <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
                 {copy.extraLabel}
               </p>
-              <div className="grid sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {copy.guestChoice.walkExtras.map((fact, index) => {
                   const Icon = WALK_EXTRA_ICONS[index];
                   return (

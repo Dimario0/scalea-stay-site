@@ -343,12 +343,12 @@ ${guideStayInquiryStyles}${foodGuideReferenceStyles}<script defer src="/stay-inq
     <section class="hero">
       <img class="hero-bg" src="${page.heroImage}" alt="">
       <div class="overlay-1"></div><div class="overlay-2"></div>
-      <div class="wrap hero-body">
+      <div class="wrap hero-body"><p><a class="hero-guide-link" href="/it/#about">← Torna a Scalea</a></p>
         <div class="badge"><span class="dot"></span>${esc(page.eyebrow)}</div>
         <h1>${esc(page.h1)}</h1>
         <p class="lead">${esc(page.intro)}</p>
         <div class="cta-row">
-          <a class="cta primary" href="/it/appartamento-scalea-vicino-mare/">Scopri ScaleaStay</a>
+          <a class="cta primary" href="/it/appartamento-scalea-vicino-mare/">Scopri l’appartamento →</a>
           <a class="cta secondary" href="${whatsapp}" rel="noopener">Verifica le date su WhatsApp</a>
         </div>
         <div class="trust">${chips}</div>

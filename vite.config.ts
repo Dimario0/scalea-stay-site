@@ -10,9 +10,12 @@ import ApartmentGallery from './src/components/ApartmentGallery';
 import MobileStayInquiry from './src/components/MobileStayInquiry';
 import SeasonalRates from './src/components/SeasonalRates';
 import { LocalFactsContent } from './src/components/LocalFacts';
+import { LocalGuideContent } from './src/components/LocalGuide';
+import { STATION_TO_HOME_WALKING_URL } from './src/content/arrival';
 import { APARTMENT_PAGE_COPY } from './src/content/apartmentPage';
 import tailwindcss from '@tailwindcss/vite';
-import { renderNearby } from './src/content/nearbyMarkup';
+import { excursionGuide } from './src/content/excursionGuide';
+import { renderExcursionGuide } from './scripts/render-excursion-guide';
 import { getLongStayCopy, CONFIRMED_AMENITIES } from './src/content/longStay';
 import { ITALIAN_HOME } from './src/content/italianHome';
 import { APARTMENT_COPY, getApartmentPageLink } from './src/content/apartment';
@@ -119,7 +122,7 @@ const PRERENDER_CONTENT: Record<LanguageCode, PrerenderContent> = {
     routesLabel: 'View routes',
   },
   it: {
-    heroTitle: ITALIAN_HOME.heading,
+    heroTitle: "Casa vacanze al mare a Scalea",
     heroSubtitle: ITALIAN_HOME.description,
     apartmentsLabel: 'Scopri l’appartamento',
     routesLabel: 'Scopri i percorsi',
@@ -283,6 +286,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${rootSitemapEntries}
+${buildPairedSitemapEntries(LANGUAGES.map(language => ({language, path: excursionGuide(language).path})), '0.8', '2026-12-06')}
 ${commercialSitemapEntries}
 ${guideSitemapEntries}
 ${buildPairedSitemapEntries(LONG_STAY_PAGES, '0.9', STAY_LASTMOD)}
@@ -437,16 +441,16 @@ const buildApartmentShell = (language: LanguageCode, includeGallery = false) => 
   const facts = [...APARTMENT_COPY[language].facts, copy.wifi, copy.heating];
   return `<section id="apartments" style="padding:48px 24px;background:#fff;color:#0f172a"><div style="max-width:960px;margin:auto">
     <h2>${escapeHtml(translate(language, 'ourApartments'))}</h2>
-    <h3>ScaleaStay</h3><p>${escapeHtml(copy.apartmentSummary)}</p>
+    <h3>ScaleaStay</h3>${!includeGallery ? `<img src="${escapeHtml(APARTMENTS[0].images[0])}" alt="ScaleaStay" loading="lazy" style="max-width:100%;height:auto;border-radius:20px" />` : ""}${!includeGallery ? `<p>${escapeHtml(copy.apartmentSummary)}</p>` : ""}
     <p>Via Giuseppe Saragat 11 · 87029 Scalea (CS), Italia · CIN: IT078138C2VN4E3MCD</p>
     <ul>${facts.map(fact => `<li>${escapeHtml(fact)}</li>`).join('')}</ul>
     ${includeGallery && (language === 'it' || language === 'pl') ? `
-      <div data-sleeping-arrangement><h3>${escapeHtml(APARTMENT_PAGE_COPY[language].sleepingTitle)}</h3><p>${escapeHtml(APARTMENT_PAGE_COPY[language].bedroom)}</p><p>${escapeHtml(APARTMENT_PAGE_COPY[language].livingRoom)}</p></div>
       <div style="background:#020617;padding:24px;border-radius:20px">${renderToStaticMarkup(createElement(ApartmentGallery, { images: APARTMENTS[0].images, language }))}</div>
-    ` : `<img src="${escapeHtml(APARTMENTS[0].images[0])}" alt="${escapeHtml(`ScaleaStay — ${copy.layout}`)}" loading="lazy" style="max-width:100%;height:auto;border-radius:20px" />`}
+      <div data-sleeping-arrangement><h3>${escapeHtml(APARTMENT_PAGE_COPY[language].sleepingTitle)}</h3><p>${escapeHtml(APARTMENT_PAGE_COPY[language].bedroom)}</p><p>${escapeHtml(APARTMENT_PAGE_COPY[language].livingRoom)}</p></div>
+    ` : ""}
     ${apartmentPageLink ? `<p><a href="${apartmentPageLink.path}" data-analytics-source="apartment_card_details" style="display:inline-block;padding:16px 24px;border-radius:20px;background:#4f46e5;color:#fff;font-weight:800;text-decoration:none;">${escapeHtml(apartmentPageLink.label)} <span aria-hidden="true">→</span></a></p>` : ''}
     <p><a href="${escapeHtml(CONTACT_INFO.whatsappLink(copy.inquiry))}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.availabilityCta)}</a></p>
-    <p><a href="${getLongStayRoute(language).path}">${escapeHtml(winterLabel)} →</a></p>
+    ${includeGallery ? `<p><a href="${getLongStayRoute(language).path}">${escapeHtml(winterLabel)} →</a></p>` : ""}
   </div></section>`;
 };
 
@@ -476,7 +480,7 @@ const buildPrerenderShell = (language: LanguageCode, eventsPreview = false) => {
             <p style="max-width:760px;margin:0 auto 40px;color:rgba(255,255,255,.9);font:500 clamp(1rem,2.2vw,1.4rem)/1.55 system-ui,sans-serif;">${escapeHtml(getLongStayCopy(language).hero)}</p>
             <nav aria-label="Primary" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
               <a href="${escapeHtml(CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry))}" data-analytics-source="hero" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:16px 28px;border-radius:22px;background:#4f46e5;color:#fff;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;">${escapeHtml(getLongStayCopy(language).heroInquiryCta)}</a>
-              <a href="${apartmentPageLink?.path || '#apartments'}"${apartmentPageLink ? ' data-analytics-source="hero_apartment_details"' : ''} style="display:inline-block;padding:16px 28px;border-radius:22px;background:#fff;color:#0f172a;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;">${escapeHtml(apartmentPageLink?.label || content.apartmentsLabel)}</a>
+              <a href="${apartmentPageLink?.path || '#apartments'}"${apartmentPageLink ? ' data-analytics-source="hero_apartment_details"' : ''} style="display:inline-block;padding:16px 28px;border-radius:22px;background:transparent;border:2px solid #fff;color:#fff;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;">${escapeHtml(apartmentPageLink?.label || content.apartmentsLabel)}</a>
               <a href="#routes" style="display:inline-block;padding:16px 28px;border:2px solid rgba(255,255,255,.45);border-radius:22px;color:#fff;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;background:rgba(15,23,42,.28);">${escapeHtml(content.routesLabel)}</a>
               <a href="${getLongStayRoute(language).path}" style="display:inline-block;padding:16px 28px;border:2px solid rgba(255,255,255,.45);border-radius:22px;color:#fff;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;background:rgba(15,23,42,.28);">${escapeHtml(getLongStayRoute(language).nav)}</a>
             </nav>
@@ -487,8 +491,14 @@ const buildPrerenderShell = (language: LanguageCode, eventsPreview = false) => {
         ${buildLongStayShell(language, false)}
         ${eventsPreview && language === 'it' ? renderEventsTeaser() : ''}
         ${renderToStaticMarkup(createElement(LocalFactsContent, { language }))}
-        <div id="about">${renderNearby(language)}</div>
+        <div id="about">${renderToStaticMarkup(createElement(LocalGuideContent, { language }))}</div>
         ${buildFaqShell(language)}
+        <section id="routes" style="padding:32px 24px;background:#f8fafc;color:#0f172a"><h2>${escapeHtml(content.routesLabel)}</h2><p>Via Giuseppe Saragat 11 · Scalea</p><p><a href="${escapeHtml(STATION_TO_HOME_WALKING_URL)}" target="_blank" rel="noopener noreferrer">Google Maps · Scalea–Santa Domenica Talao → ScaleaStay</a></p></section>
+        <section id="contact" style="padding:48px 24px;text-align:center">
+          <h2>${escapeHtml(translate(language, 'navContact'))}</h2>
+          <p>${escapeHtml(getLongStayCopy(language).contactIntro)}</p>
+          <a data-analytics-source="footer" href="${escapeHtml(CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry))}" target="_blank" rel="noopener noreferrer">${escapeHtml(getLongStayCopy(language).contactCta)}</a><p><a href="tel:+${CONTACT_INFO.phone}">+${CONTACT_INFO.phone}</a></p><p><a href="#routes">${escapeHtml(content.routesLabel)}</a></p>
+        </section>
       </main>
     </div>`;
 };
@@ -517,10 +527,10 @@ const buildGuidePrerenderShell = (page: GuidePage) => `    <div id="root" data-p
       <main aria-label="ScaleaStay guide" style="min-height:100vh;background:#020617;color:#fff;">
         <article style="min-height:78vh;display:flex;align-items:center;justify-content:center;padding:96px 24px 64px;background:#020617;">
           <div style="width:100%;max-width:960px;margin:0 auto;">
-            <p style="margin:0 0 24px;color:#a5b4fc;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;">ScaleaStay · Guide · Scalea, Calabria</p>
+            <p><a href="/${page.language}/#about" style="color:#c7d2fe">${page.language === "it" ? "← Torna a Scalea" : "← Wróć do Scalei"}</a></p><p style="margin:0 0 24px;color:#a5b4fc;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;">ScaleaStay · Guide · Scalea, Calabria</p>
             <h1 style="margin:0 0 28px;max-width:920px;color:#fff;font:900 clamp(2.5rem,7vw,5.5rem)/.96 system-ui,sans-serif;letter-spacing:-.045em;text-wrap:balance;">${escapeHtml(page.heroTitle)}</h1>
             <p style="max-width:800px;margin:0 0 28px;color:#cbd5e1;font:500 clamp(1rem,2vw,1.3rem)/1.6 system-ui,sans-serif;">${escapeHtml(page.heroSubtitle)}</p>
-            <p style="max-width:820px;margin:0;color:#fff;font:800 1rem/1.7 system-ui,sans-serif;">${escapeHtml(page.summary)}</p>
+            <p style="max-width:820px;margin:0;color:#fff;font:800 1rem/1.7 system-ui,sans-serif;">${escapeHtml(page.summary)}</p><p><a href="${page.language === "it" ? "/it/appartamento-scalea-vicino-mare/" : "/pl/apartament-scalea-blisko-morza/"}" style="color:#c7d2fe">${page.language === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} →</a></p>
           </div>
         </article>
       </main>
@@ -685,6 +695,9 @@ const seoBuildCleanup = (eventsPreview: boolean): Plugin => ({
     writeFileSync(rootIndexPath, localizeHtml(builtHtml, 'ru', false), 'utf8');
 
     LANGUAGES.forEach((language) => {
+      const guideDirectory = outputDirectoryFor(outputDirectory, excursionGuide(language).path);
+      mkdirSync(guideDirectory, { recursive: true });
+      writeFileSync(path.join(guideDirectory, 'index.html'), renderExcursionGuide(language), 'utf8');
       const languageDirectory = path.join(outputDirectory, language);
       mkdirSync(languageDirectory, { recursive: true });
       writeFileSync(path.join(languageDirectory, 'index.html'), localizeHtml(builtHtml, language, true, eventsPreview), 'utf8');
