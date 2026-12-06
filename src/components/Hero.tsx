@@ -134,14 +134,6 @@ const Hero: React.FC = () => {
         <div className="flex flex-col items-center animate-fade-in w-full mx-auto" style={{ animationDelay: '0.4s' }}>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 [@media(orientation:landscape)_and_(max-height:700px)]:gap-4 justify-center items-center w-full max-w-md sm:max-w-none">
             <a 
-              href={apartmentPageLink?.path || '#apartments'}
-              onClick={apartmentPageLink ? undefined : scrollToApartments}
-              data-analytics-source={apartmentPageLink ? 'hero_apartment_details' : undefined}
-              className="w-full sm:w-auto bg-white text-slate-950 px-8 sm:px-12 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base transition-all hover:bg-indigo-50 hover:-translate-y-1 shadow-[0_20px_50px_rgba(255,255,255,0.2)] active:scale-95 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {apartmentPageLink?.label || copy.primaryCta}
-            </a>
-            <a 
               href={CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry)}
               target="_blank"
               rel="noopener noreferrer"
@@ -151,7 +143,15 @@ const Hero: React.FC = () => {
                <svg className="w-6 h-6 [@media(orientation:landscape)_and_(max-height:700px)]:w-5 [@media(orientation:landscape)_and_(max-height:700px)]:h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                  <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5"/>
                </svg>
-               <span>{getLongStayCopy(language).availabilityCta}</span>
+               <span>{getLongStayCopy(language).heroInquiryCta}</span>
+            </a>
+            <a
+              href={apartmentPageLink?.path || '#apartments'}
+              onClick={apartmentPageLink ? undefined : scrollToApartments}
+              data-analytics-source={apartmentPageLink ? 'hero_apartment_details' : undefined}
+              className="w-full sm:w-auto bg-white text-slate-950 px-8 sm:px-12 py-4 sm:py-5 xl:py-6 [@media(orientation:landscape)_and_(max-height:850px)]:py-4 rounded-[28px] font-black text-base sm:text-lg [@media(orientation:landscape)_and_(max-height:700px)]:text-base transition-all hover:bg-indigo-50 hover:-translate-y-1 shadow-[0_20px_50px_rgba(255,255,255,0.2)] active:scale-95 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {apartmentPageLink?.label || copy.primaryCta}
             </a>
           </div>
 

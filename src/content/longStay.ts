@@ -1,10 +1,14 @@
 import { ITALIAN_HOME } from './italianHome';
+import { MONTHLY_RATES } from './seasonalRates';
+
+const nightlyMinimum = Math.min(...MONTHLY_RATES);
 
 // Confirmed apartment amenities. Winter offer terms live in longStayLanding/longStayTranslations.
 export const LONG_STAY_COPY = {
   ru: {
     wifi: 'Wi‑Fi', heating: 'Газовое отопление', layout: "Апартаменты с одной спальней и террасой",
-    hero: "У моря — с домашним комфортом: Wi‑Fi, газовое отопление и собственная терраса.",
+    hero: `От ${nightlyMinimum} € за ночь за весь апартамент для 1–4 гостей. В Скалее удобно без машины: до пляжа около 500 м. Напишите даты и число гостей — менеджер уточнит доступность и полную стоимость.`,
+    heroInquiryCta: "Узнать цену на мои даты в WhatsApp",
     title: 'Останьтесь в Скалее подольше', eyebrow: 'Зима и несезон · длительное проживание',
     intro: "Готовьте дома, отдыхайте на собственной террасе и гуляйте по Скалее. Wi‑Fi и газовое отопление помогут сохранить привычный ритм жизни зимой у моря.",
     location: 'Interspar — около 230 м, вокзал — 550 м, до ближайшего пляжа около 500 м, 5–8 минут пешком. За продуктами и на прогулку можно ходить пешком.',
@@ -25,7 +29,8 @@ export const LONG_STAY_COPY = {
   },
   en: {
     wifi: 'Wi‑Fi', heating: 'Gas heating', layout: "One-bedroom apartment with a terrace",
-    hero: "Feel at home by the sea, with Wi‑Fi, gas heating and your own terrace.",
+    hero: `From €${nightlyMinimum} per night for the whole apartment, for 1–4 guests. Explore Scalea without a car: the beach is about 500 m away. Send your dates and guest count for availability and a full quote.`,
+    heroInquiryCta: "Ask about my dates on WhatsApp",
     title: 'Stay a little longer in Scalea', eyebrow: 'Winter and off-season · longer stays',
     intro: "Cook in the apartment, unwind on your own terrace and explore Scalea on foot. Wi‑Fi and gas heating make it easier to keep your everyday routine by the sea this winter.",
     location: 'Interspar is about 230 m away, the station 550 m and the nearest beach about 500 m. The walk to the beach takes 5–8 minutes.',
@@ -46,7 +51,8 @@ export const LONG_STAY_COPY = {
   },
   it: {
     wifi: 'Wi‑Fi', heating: 'Riscaldamento a gas', layout: "Appartamento con una camera da letto e terrazza",
-    hero: ITALIAN_HOME.description,
+    hero: `Da ${nightlyMinimum} € a notte per l’intero appartamento, da 1 a 4 ospiti. A Scalea puoi muoverti senza auto: la spiaggia è a circa 500 m. Scrivici le date e il numero di ospiti per conoscere disponibilità e prezzo totale.`,
+    heroInquiryCta: "Chiedi il prezzo su WhatsApp",
     title: 'Fermati più a lungo a Scalea', eyebrow: 'Inverno e fuori stagione · soggiorni prolungati',
     intro: "Cucina in appartamento, rilassati sulla tua terrazza e scopri Scalea a piedi. Wi‑Fi e riscaldamento a gas ti aiutano a mantenere le tue abitudini anche in inverno, vicino al mare.",
     location: 'Interspar a circa 230 m, la stazione a 550 m e la spiaggia più vicina a circa 500 m (5–8 minuti a piedi).',
@@ -67,7 +73,8 @@ export const LONG_STAY_COPY = {
   },
   de: {
     wifi: 'WLAN', heating: 'Gasheizung', layout: "Ferienwohnung mit einem Schlafzimmer und Terrasse",
-    hero: "Am Meer wie zu Hause: mit WLAN, Gasheizung und eigener Terrasse.",
+    hero: `Ab ${nightlyMinimum} € pro Nacht für die ganze Wohnung für 1–4 Gäste. In Scalea geht es auch ohne Auto: Der Strand ist etwa 500 m entfernt. Schick uns Reisedaten und Gästezahl für Auskunft zu Verfügbarkeit und Gesamtpreis.`,
+    heroInquiryCta: "Preis per WhatsApp anfragen",
     title: 'Bleiben Sie länger in Scalea', eyebrow: 'Winter und Nebensaison · längere Aufenthalte',
     intro: "Kochen Sie in Ihrer Ferienwohnung, entspannen Sie auf der eigenen Terrasse und erkunden Sie Scalea zu Fuß. WLAN und Gasheizung erleichtern den Alltag am Meer auch im Winter.",
     location: 'Interspar ist etwa 230 m entfernt, der Bahnhof 550 m und der nächste Strand etwa 500 m (5–8 Minuten zu Fuß).',
@@ -88,7 +95,8 @@ export const LONG_STAY_COPY = {
   },
   cs: {
     wifi: 'Wi‑Fi', heating: 'Plynové topení', layout: "Apartmán s jednou ložnicí a terasou",
-    hero: "U moře jako doma: Wi‑Fi, plynové topení a vlastní terasa.",
+    hero: `Celý apartmán pro 1–4 osoby od ${nightlyMinimum} € za noc. Ve Scalee se obejdete bez auta: na pláž je to přibližně 500 m. Napište nám termín a počet hostů a ověříme dostupnost i celkovou cenu.`,
+    heroInquiryCta: "Zjistit cenu přes WhatsApp",
     title: 'Zůstaňte ve Scalee déle', eyebrow: 'Zima a mimo sezónu · delší pobyty',
     intro: "Vařte si v apartmánu, odpočívejte na vlastní terase a objevujte Scaleu pěšky. Wi‑Fi a plynové topení vám pomohou zachovat běžný rytmus u moře i v zimě.",
     location: 'Interspar je přibližně 230 m daleko, nádraží 550 m a nejbližší pláž přibližně 500 m (5–8 minut pěšky).',
@@ -109,7 +117,8 @@ export const LONG_STAY_COPY = {
   },
   pl: {
     wifi: 'Wi‑Fi', heating: 'Ogrzewanie gazowe', layout: "Apartament z jedną sypialnią i tarasem",
-    hero: "Nad morzem jak w domu: Wi‑Fi, ogrzewanie gazowe i własny taras.",
+    hero: `Cały apartament dla 1–4 osób od ${nightlyMinimum} € za noc. W Scalei można wypocząć bez samochodu: do plaży jest około 500 m. Podaj termin i liczbę gości, a potwierdzimy dostępność i podamy cenę za cały pobyt.`,
+    heroInquiryCta: "Zapytaj o cenę na WhatsAppie",
     title: 'Zostań w Scalei na dłużej', eyebrow: 'Zima i poza sezonem · dłuższe pobyty',
     intro: "Gotuj w apartamencie, odpoczywaj na własnym tarasie i odkrywaj Scaleę pieszo. Wi‑Fi i ogrzewanie gazowe ułatwiają codzienne życie nad morzem również zimą.",
     location: 'Interspar jest około 230 m dalej, dworzec 550 m, a do najbliższej plaży jest około 500 m (5–8 minut pieszo).',
