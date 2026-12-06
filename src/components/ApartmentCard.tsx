@@ -86,9 +86,9 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
           ))}
         </div>
 
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 flex justify-between items-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500">
-          <button type="button" onClick={prevImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label="Previous photo">←</button>
-          <button type="button" onClick={nextImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label="Next photo">→</button>
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 flex justify-between items-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity duration-500">
+          <button type="button" onClick={prevImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('previousPhoto')}>←</button>
+          <button type="button" onClick={nextImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('nextPhoto')}>→</button>
         </div>
       </div>
 

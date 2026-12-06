@@ -15,6 +15,7 @@ const BackToTop: React.FC = () => {
       }
     };
 
+    toggleVisibility();
     window.addEventListener('scroll', toggleVisibility);
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
@@ -30,8 +31,8 @@ const BackToTop: React.FC = () => {
     <button
       onClick={scrollToTop}
       aria-label={t('backToTop')}
-      className={`fixed bottom-24 sm:bottom-6 left-6 z-[100] flex items-center space-x-2 px-5 py-3 rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200 shadow-2xl transition-all duration-500 hover:bg-white hover:-translate-y-1 active:scale-95 group ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+      className={`self-center mb-6 sm:mb-0 sm:fixed sm:bottom-6 sm:left-6 sm:z-[100] flex items-center space-x-2 px-5 py-3 rounded-2xl bg-white/80 backdrop-blur-xl border border-slate-200 shadow-2xl transition-all duration-500 hover:bg-white hover:-translate-y-1 active:scale-95 group ${
+        isVisible ? 'opacity-100 translate-y-0' : 'sm:invisible sm:opacity-0 sm:translate-y-10 sm:pointer-events-none'
       }`}
     >
       <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:-translate-y-1">

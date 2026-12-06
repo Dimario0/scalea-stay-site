@@ -189,6 +189,10 @@ const App: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
+              <div className="flex w-full flex-wrap justify-center gap-3 sm:contents">
+                <FloatingCallButton />
+                <AIConcierge />
+              </div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-12 border-t border-white/5 opacity-50 text-[9px] font-black uppercase tracking-widest">
               <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center"><span>🏖️</span><span>{t('beachDistance')}</span></div>
@@ -202,9 +206,7 @@ const App: React.FC = () => {
       </main>
 
       <BackToTop />
-      <AIConcierge />
       <AdminPanel />
-      <FloatingCallButton />
 
       <div className="bg-slate-900 text-white/60 py-4 px-4 text-center border-t border-white/5">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3">

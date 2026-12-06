@@ -4,7 +4,6 @@ import { ChatMessage } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { trackEvent } from '../analytics';
 import { getLongStayCopy } from '../content/longStay';
-import { motion, AnimatePresence } from 'motion/react';
 
 const getLocalResponse = async (input: string, lang: string): Promise<string> => {
   // Simulate network delay
@@ -109,7 +108,10 @@ const AIConcierge: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const chatEndRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const historyRef = useRef<HTMLDivElement>(null);
   const whatsappClickTrackedRef = useRef(false);
 
   const handleConciergeWhatsAppClick = (url: string) => {
@@ -136,23 +138,16 @@ const AIConcierge: React.FC = () => {
     ]);
   }, [language]);
 
-  const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
-    if (isOpen) {
-      const timer = setTimeout(scrollToBottom, 100);
-      return () => clearTimeout(timer);
-    }
+    const history = historyRef.current;
+    if (isOpen && history) history.scrollTop = history.scrollHeight;
   }, [messages, isOpen, isTyping]);
 
-  const toggleChat = () => {
-    const newState = !isOpen;
-    setIsOpen(newState);
-    if (newState) {
-      trackEvent('ai_concierge_open', { page_path: window.location.pathname });
-    }
+  const openChat = () => {
+    dialogRef.current?.showModal();
+    inputRef.current?.focus({ preventScroll: true });
+    setIsOpen(true);
+    trackEvent('ai_concierge_open', { page_path: window.location.pathname });
   };
 
   const handleSend = async () => {
@@ -233,110 +228,106 @@ const AIConcierge: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[110] font-sans">
-      {/* Chat Window */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="bg-white w-[calc(100vw-2rem)] sm:w-[400px] h-[500px] sm:h-[550px] max-h-[80vh] rounded-[40px] shadow-[0_40px_80px_rgba(0,0,0,0.2)] flex flex-col border border-slate-100 overflow-hidden mb-4 transform origin-bottom-right max-w-full"
-          >
-          <div className="p-6 bg-white border-b border-slate-50 flex justify-between items-center shrink-0">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-                ✨
+    <>
+      <dialog
+        id="concierge-chat"
+        ref={dialogRef}
+        aria-labelledby="concierge-heading"
+        onClose={() => {
+          setIsOpen(false);
+          triggerRef.current?.focus({ preventScroll: true });
+        }}
+        className="fixed inset-0 m-auto h-[min(500px,85dvh)] w-[calc(100%_-_2rem)] max-w-[400px] overflow-hidden rounded-3xl border border-slate-100 bg-white text-left shadow-2xl backdrop:bg-slate-950/45 sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(550px,85dvh)] sm:w-[400px] open:flex open:flex-col"
+      >
+        <div className="p-6 bg-white border-b border-slate-50 flex justify-between items-center shrink-0">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+              ✨
+            </div>
+            <div>
+              <p id="concierge-heading" className="text-sm font-black text-slate-900">{t('aiAssistant')}</p>
+              <div className="flex items-center space-x-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{t('online')}</p>
               </div>
-              <div>
-                <p className="text-sm font-black text-slate-900">{t('aiAssistant')}</p>
-                <div className="flex items-center space-x-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{t('online')}</p>
+            </div>
+          </div>
+          <button 
+            onClick={() => dialogRef.current?.close()} 
+            className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-slate-50 transition-colors group"
+            aria-label={t('closeChat')}
+          >
+            <svg className="w-6 h-6 text-slate-400 group-hover:text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div ref={historyRef} className="min-h-0 flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50">
+          {messages.map((m, i) => (
+            <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in`}>
+              <div className={`max-w-[85%] px-5 py-3 rounded-2xl text-sm leading-relaxed ${
+                m.role === 'user' 
+                  ? 'bg-indigo-600 text-white rounded-tr-none shadow-md' 
+                  : 'bg-white text-slate-700 shadow-sm border border-slate-100 rounded-tl-none'
+              }`}>
+                {renderMessageContent(m.content, m.role === 'user')}
+              </div>
+            </div>
+          ))}
+          {isTyping && (
+            <div className="flex justify-start animate-fade-in">
+              <div className="bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-100 rounded-tl-none flex items-center space-x-2">
+                <div className="flex space-x-1">
+                  <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></div>
+                  <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                  <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
                 </div>
               </div>
             </div>
-            <button 
-              onClick={toggleChat} 
-              className="p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-              aria-label="Close chat"
-            >
-              <svg className="w-6 h-6 text-slate-400 group-hover:text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
+          )}
+        </div>
 
-          <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50">
-            {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in`}>
-                <div className={`max-w-[85%] px-5 py-3 rounded-2xl text-sm leading-relaxed ${
-                  m.role === 'user' 
-                    ? 'bg-indigo-600 text-white rounded-tr-none shadow-md' 
-                    : 'bg-white text-slate-700 shadow-sm border border-slate-100 rounded-tl-none'
-                }`}>
-                  {renderMessageContent(m.content, m.role === 'user')}
-                </div>
-              </div>
-            ))}
-            {isTyping && (
-              <div className="flex justify-start animate-fade-in">
-                <div className="bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-100 rounded-tl-none flex items-center space-x-2">
-                  <div className="flex space-x-1">
-                    <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></div>
-                    <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
-                    <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div ref={chatEndRef} />
-          </div>
-
-          <div className="p-4 bg-white border-t border-slate-50 flex space-x-2 shrink-0">
-            <input 
-              type="text" 
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder={t('aiPlaceholder')}
-              className="flex-1 bg-slate-50 border-none rounded-2xl px-5 py-3 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
-            />
-            <button 
-              onClick={handleSend}
-              disabled={isTyping}
-              aria-label="Send message"
-              className="bg-indigo-600 text-white p-3 rounded-2xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 active:scale-90 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-            </button>
-          </div>
-        </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Action Button */}
-      <button 
-        onClick={toggleChat}
-        aria-label={isOpen ? "Close chat" : "Open chat with assistant"}
-        className="bg-indigo-600 text-white w-16 h-16 rounded-[24px] shadow-2xl flex items-center justify-center hover:scale-110 transition-all active:scale-95 group relative overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-gradient-to-tr from-indigo-700 to-indigo-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        {isOpen ? (
-          <svg className="w-8 h-8 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        ) : (
-          <div className="relative z-10 flex flex-col items-center">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        <div className="p-4 bg-white border-t border-slate-50 flex space-x-2 shrink-0">
+          <input 
+            ref={inputRef}
+            aria-label={t('chatMessage')}
+            type="text" 
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+            placeholder={t('aiPlaceholder')}
+            className="min-w-0 flex-1 bg-slate-50 border-none rounded-2xl px-5 py-3 text-base sm:text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+          />
+          <button 
+            onClick={handleSend}
+            disabled={isTyping}
+            aria-label={t('sendMessage')}
+            className="bg-indigo-600 text-white p-3 rounded-2xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 active:scale-90 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
             </svg>
-          </div>
-        )}
+          </button>
+        </div>
+      </dialog>
+
+      <button
+        type="button"
+        ref={triggerRef}
+        onClick={openChat}
+        aria-label={t('openChat')}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls="concierge-chat"
+        className="flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-white/30 px-4 py-2 text-sm font-bold text-white hover:bg-white/10 sm:fixed sm:bottom-6 sm:right-6 sm:z-[110] sm:h-16 sm:w-16 sm:rounded-[24px] sm:border-0 sm:bg-indigo-600 sm:p-0 sm:shadow-2xl sm:hover:bg-indigo-700"
+      >
+        <svg aria-hidden="true" className="h-5 w-5 sm:h-8 sm:w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span className="sm:hidden">{t('openChat')}</span>
       </button>
-    </div>
+    </>
   );
 };
 

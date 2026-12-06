@@ -130,7 +130,7 @@ const Navbar: React.FC = () => {
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`xl:hidden p-3 rounded-xl transition-all ${scrolled ? 'text-slate-900 bg-slate-100' : 'text-white bg-white/10'}`}
-              aria-label="Menu"
+              aria-label={t('menuLabel')}
               aria-expanded={isMobileMenuOpen}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ const Navbar: React.FC = () => {
           </div>
         </div>
 
-        <div className={`xl:hidden mt-4 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
+        <div inert={!isMobileMenuOpen} className={`xl:hidden mt-4 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
           <div className="bg-white/95 backdrop-blur-2xl rounded-[32px] p-6 shadow-2xl border border-white/20 space-y-2 max-h-[70vh] overflow-y-auto">
             {navLinks.map((link) => (
               <a 
