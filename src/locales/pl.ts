@@ -85,6 +85,13 @@ export const PL_TRANSLATIONS: Record<string, string> = {
   reviews: 'Opinie gości',
   contactUs: 'Skontaktuj się z nami',
 
+  menuLabel: 'Menu',
+  previousPhoto: 'Poprzednie zdjęcie',
+  nextPhoto: 'Następne zdjęcie',
+  openChat: 'Otwórz czat',
+  closeChat: 'Zamknij czat',
+  chatMessage: 'Wiadomość',
+  sendMessage: 'Wyślij wiadomość',
   aiAssistant: 'Asystent ScaleaStay',
   aiPlaceholder: 'Zapytaj o Scaleę...',
   aiGreeting: "Dzień dobry! Pomogę w pytaniach o apartament, Wi‑Fi, ogrzewanie, plażę i pobliskie sklepy. W sprawie terminów i cen wskażę kontakt do właściciela na WhatsAppie.",

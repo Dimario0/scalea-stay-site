@@ -19,10 +19,10 @@ const FloatingCallButton: React.FC = () => {
           page_path: window.location.pathname
         });
       }}
-      className="fixed bottom-24 right-6 z-[100] sm:hidden bg-indigo-600 text-white p-4 rounded-full shadow-2xl border border-white/10 flex items-center space-x-2 animate-bounce-slow"
+      className="sm:hidden inline-flex min-h-11 items-center gap-2 rounded-2xl border border-white/30 px-4 py-2 text-white hover:bg-white/10"
     >
       <Phone className="w-5 h-5" />
-      <span className="text-[10px] font-black uppercase tracking-widest pr-1">{t('callUs')}</span>
+      <span className="text-sm font-bold">{t('callUs')}</span>
     </a>
   );
 };
