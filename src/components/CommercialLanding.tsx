@@ -14,7 +14,8 @@ import StayInquiry from './StayInquiry';
 import ApartmentGallery from './ApartmentGallery';
 import MobileStayInquiry from './MobileStayInquiry';
 import SeasonalRates from './SeasonalRates';
-import { APARTMENT_PAGE_COPY } from '../content/apartmentPage';
+import ApartmentWalkingLinks from './ApartmentWalkingLinks';
+import { APARTMENT_PAGE_COPY, IT_SEASIDE_INTRO } from '../content/apartmentPage';
 
 type LandingFact = {
   label: string;
@@ -45,8 +46,8 @@ type LandingCopy = {
 const COPY: Record<'it' | 'pl', LandingCopy> = {
   it: {
     eyebrow: 'Scalea • Calabria • Riviera dei Cedri',
-    title: 'Appartamento a Scalea vicino al mare',
-    subtitle: 'ScaleaStay è un appartamento moderno in una zona comoda di Scalea: spiaggia, Interspar, stazione e centro sono raggiungibili a piedi.',
+    title: IT_SEASIDE_INTRO.title,
+    subtitle: IT_SEASIDE_INTRO.sleeping,
     cta: 'Indica le tue date',
     homeLabel: 'Appartamenti a Scalea',
     apartmentTitle: 'Una base comoda per la vacanza in Calabria',
@@ -55,7 +56,7 @@ const COPY: Record<'it' | 'pl', LandingCopy> = {
     facts: [
       { label: 'Spiaggia', value: 'Circa 500 m · 5–8 min' },
       { label: 'Interspar', value: '230 m · circa 3 min' },
-      { label: 'Stazione di Scalea', value: '550 m · circa 7 min' },
+      { label: 'Stazione di Scalea', value: 'Circa 500 m · 7 min' },
       { label: 'Centro storico', value: '950 m · circa 13 min' },
     ],
     locationTitle: 'Mare e servizi quotidiani a pochi minuti',
@@ -204,6 +205,7 @@ const CommercialLanding: React.FC = () => {
               <p className="text-indigo-300 text-xs font-black uppercase tracking-[0.28em] mb-5">{copy.eyebrow}</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-[0.98] mb-6 hyphens-none">{copy.title}</h1>
               <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-8">{copy.subtitle}</p>
+              {supportedLanguage === 'it' && <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mb-6">{IT_SEASIDE_INTRO.walking}</p>}
               <a
                 href="#apartment-stay-inquiry"
                 data-analytics-source="commercial_landing_hero"
@@ -211,6 +213,7 @@ const CommercialLanding: React.FC = () => {
               >
                 <MessageCircle className="w-5 h-5" /> {copy.cta}
               </a>
+              {supportedLanguage === 'it' && <ApartmentWalkingLinks />}
             </div>
 
             <ApartmentGallery key={supportedLanguage} images={apartment?.images || []} language={supportedLanguage} />
@@ -289,7 +292,7 @@ const CommercialLanding: React.FC = () => {
           </div>
         </section>
 
-        <LongStay />
+        <LongStay showLocation={supportedLanguage !== 'it'} />
 
         <section className="px-4 py-16 bg-slate-950 text-white">
           <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-10 items-center">

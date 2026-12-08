@@ -12,7 +12,8 @@ import SeasonalRates from './src/components/SeasonalRates';
 import { LocalFactsContent } from './src/components/LocalFacts';
 import { LocalGuideContent } from './src/components/LocalGuide';
 import { STATION_TO_HOME_WALKING_URL } from './src/content/arrival';
-import { APARTMENT_PAGE_COPY } from './src/content/apartmentPage';
+import ApartmentWalkingLinks from './src/components/ApartmentWalkingLinks';
+import { APARTMENT_PAGE_COPY, IT_SEASIDE_INTRO } from './src/content/apartmentPage';
 import tailwindcss from '@tailwindcss/vite';
 import { excursionGuide } from './src/content/excursionGuide';
 import { renderExcursionGuide } from './scripts/render-excursion-guide';
@@ -153,8 +154,8 @@ const COMMERCIAL_PAGES: CommercialPage[] = [
     path: '/it/appartamento-scalea-vicino-mare/',
     title: 'Appartamento a Scalea vicino al mare | ScaleaStay',
     description: 'Appartamento a Scalea fino a 4 ospiti: spiaggia a circa 500 m, 5–8 minuti a piedi, Wi-Fi, cucina, terrazza e parcheggio. Chiedi disponibilità e prezzo su WhatsApp.',
-    heroTitle: 'Appartamento a Scalea vicino al mare',
-    heroSubtitle: 'ScaleaStay è un appartamento moderno in una zona comoda di Scalea: spiaggia, Interspar, stazione e centro sono raggiungibili a piedi.',
+    heroTitle: IT_SEASIDE_INTRO.title,
+    heroSubtitle: IT_SEASIDE_INTRO.sleeping,
     cta: 'Verifica le date su WhatsApp',
   },
   {
@@ -401,13 +402,13 @@ const buildPairHeadAlternates = <T extends { language: LanguageCode; path: strin
   `    <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${pages[0].path}" />`,
 ].join('\n');
 
-const buildLongStayShell = (language: LanguageCode, includeFaq = true) => {
+const buildLongStayShell = (language: LanguageCode, includeFaq = true, showLocation = true) => {
   const copy = getLongStayCopy(language);
   const winter = getLongStayLanding(language);
   const winterPath = getLongStayRoute(language).path;
   return `<section id="long-stay" style="padding:48px 24px;background:#eef2ff;color:#0f172a"><div style="max-width:960px;margin:auto">
     <p>${escapeHtml(copy.eyebrow)}</p><h2>${escapeHtml(copy.title)}</h2>
-    <p>${escapeHtml(copy.intro)}</p><p>${escapeHtml(copy.layout)}</p><p>${escapeHtml(copy.location)}</p>
+    <p>${escapeHtml(copy.intro)}</p><p>${escapeHtml(copy.layout)}</p>${showLocation ? `<p>${escapeHtml(copy.location)}</p>` : ''}
     <p style="font-size:2rem;font-weight:900;color:#4338ca">${escapeHtml(winter.offer.price)}</p>
     <p><strong>${escapeHtml(winter.offer.period)}</strong></p><p>${escapeHtml(winter.offer.utilities)}</p>
     <p>${escapeHtml(winter.offer.advance)}</p><p>${escapeHtml(winter.offer.availability)}</p>
@@ -510,14 +511,15 @@ const buildCommercialPrerenderShell = (page: CommercialPage) => `    <div id="ro
             <p style="margin:0 0 24px;color:#a5b4fc;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;">ScaleaStay · Scalea · Calabria</p>
             <h1 style="margin:0 auto 28px;max-width:920px;color:#fff;font:900 clamp(2.5rem,7vw,5.5rem)/.96 system-ui,sans-serif;letter-spacing:-.045em;text-wrap:balance;">${escapeHtml(page.heroTitle)}</h1>
             <p style="max-width:760px;margin:0 auto 34px;color:#cbd5e1;font:500 clamp(1rem,2vw,1.3rem)/1.6 system-ui,sans-serif;">${escapeHtml(page.heroSubtitle)}</p>
-            <p style="margin:0 auto 32px;color:#fff;font:800 1rem/1.6 system-ui,sans-serif;">${escapeHtml(getLongStayCopy(page.language).location)}</p>
+            <p style="margin:0 auto 32px;color:#fff;font:800 1rem/1.6 system-ui,sans-serif;">${escapeHtml(page.language === 'it' ? IT_SEASIDE_INTRO.walking : getLongStayCopy(page.language).location)}</p>
             <a href="#apartment-stay-inquiry" style="display:inline-block;padding:16px 26px;border-radius:18px;background:#4f46e5;color:#fff;font:800 1rem/1.2 system-ui,sans-serif;text-decoration:none;">${page.language === 'it' ? 'Indica le tue date' : 'Podaj swój termin'}</a>
+            ${page.language === 'it' ? renderToStaticMarkup(createElement(ApartmentWalkingLinks)) : ''}
           </div>
         </section>
         ${buildApartmentShell(page.language, true)}
         ${renderToStaticMarkup(createElement(SeasonalRates, { language: page.language }))}
         ${renderToStaticMarkup(createElement(StayInquiry, { language: page.language, whatsappUrl: CONTACT_INFO.whatsappLink(getLongStayCopy(page.language).inquiry) }))}
-        ${buildLongStayShell(page.language, false)}
+        ${buildLongStayShell(page.language, false, page.language !== 'it')}
         ${buildFaqShell(page.language, getCommercialFaqItems(page.language))}
       </main>
       ${renderToStaticMarkup(createElement(MobileStayInquiry, { language: page.language }))}

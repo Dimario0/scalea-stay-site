@@ -5,7 +5,7 @@ import { getLongStayRoute } from '../content/longStayRoutes';
 import { getLongStayCopy } from '../content/longStay';
 import { getLongStayLanding } from '../content/longStayTranslations';
 
-const LongStay: React.FC = () => {
+const LongStay: React.FC<{ showLocation?: boolean }> = ({ showLocation = true }) => {
   const { language } = useLanguage();
   const copy = getLongStayCopy(language);
   const winter = getLongStayLanding(language);
@@ -23,7 +23,7 @@ const LongStay: React.FC = () => {
           <p className="text-indigo-700 text-xs font-bold uppercase tracking-widest mb-4">{copy.eyebrow}</p>
           <h2 id="long-stay-title" className="text-3xl sm:text-4xl font-black tracking-tight mb-5">{copy.title}</h2>
           <p className="text-slate-700 leading-relaxed mb-4">{copy.intro}</p>
-          <p className="text-slate-600 text-sm leading-relaxed">{copy.location}</p>
+          {showLocation && <p className="text-slate-600 text-sm leading-relaxed">{copy.location}</p>}
         </div>
         <div className="bg-white border border-indigo-100 rounded-3xl p-5 sm:p-8 shadow-sm">
           <p className="text-3xl sm:text-4xl font-black tracking-tight text-indigo-700 mb-3">{winter.offer.price}</p>
