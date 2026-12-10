@@ -9,10 +9,14 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', 'G-6CLH40VT41');
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41';
-    document.head.appendChild(tag);
+    // Test collection on previews and local builds: keep events in dataLayer only.
+    var host = window.location.hostname || new URL(window.location.href).hostname;
+    if (/^(www\.)?scaleastay\.com$/.test(host)) {
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41';
+      document.head.appendChild(tag);
+    }
   }
 
   function parameters(source, destination) {

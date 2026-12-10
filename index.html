@@ -5,10 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Test collection: previews and local builds keep events in dataLayer only,
+      // so checks there never reach the production GA4 property.
+      window.scaleaAnalyticsTestCollection = !/^(www\.)?scaleastay\.com$/.test(window.location.hostname);
+      if (!window.scaleaAnalyticsTestCollection) {
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41';
+        document.head.appendChild(gtagScript);
+      }
       gtag('js', new Date());
       gtag('config', 'G-6CLH40VT41');
     </script>
@@ -229,31 +237,38 @@
         }
       }, true);
     
+      // React replaces the static #root markup after window.load on direct
+      // visits, so the observed section must follow whatever node is rendered.
       var apartmentsSeen = false;
+      var apartmentsObserver = null;
+      var apartmentsMutationObserver = null;
+      var observedApartments = [];
+      var apartmentsSyncQueued = false;
 
       function candidateApartmentsSections() {
-        var selectors = [
-          "[data-analytics='apartments-section']",
-          "[id*='apartment']"
-        ];
-
         var nodes = [];
 
-        selectors.forEach(function (selector) {
-          document.querySelectorAll(selector).forEach(function (node) {
-            if (nodes.indexOf(node) === -1) {
-              nodes.push(node);
-            }
-          });
+        document.querySelectorAll("[data-analytics='apartments-section'], #apartments").forEach(function (node) {
+          if (nodes.indexOf(node) === -1) {
+            nodes.push(node);
+          }
         });
 
         return nodes;
+      }
+
+      function stopApartmentsTracking() {
+        if (apartmentsObserver) apartmentsObserver.disconnect();
+        if (apartmentsMutationObserver) apartmentsMutationObserver.disconnect();
+        window.removeEventListener("scroll", checkApartmentsSection);
+        observedApartments = [];
       }
 
       function sendApartmentsView(node) {
         if (apartmentsSeen) return;
 
         apartmentsSeen = true;
+        stopApartmentsTracking();
 
         sendEvent("apartments_section_view", {
           section: "apartments",
@@ -274,9 +289,11 @@
         var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
         for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i].isConnected === false) continue;
           var rect = nodes[i].getBoundingClientRect();
 
           if (
+            rect.height > 0 &&
             rect.top < viewportHeight &&
             rect.bottom > 0
           ) {
@@ -286,39 +303,54 @@
         }
       }
 
+      // Observe every rendered apartments section and drop nodes React removed.
+      function syncApartmentsObserver() {
+        apartmentsSyncQueued = false;
+        if (apartmentsSeen || !apartmentsObserver) return;
+
+        observedApartments = observedApartments.filter(function (node) {
+          if (node.isConnected !== false) return true;
+          apartmentsObserver.unobserve(node);
+          return false;
+        });
+
+        candidateApartmentsSections().forEach(function (node) {
+          if (node.isConnected === false || observedApartments.indexOf(node) !== -1) return;
+          observedApartments.push(node);
+          apartmentsObserver.observe(node);
+        });
+      }
+
+      function queueApartmentsSync() {
+        if (apartmentsSeen || apartmentsSyncQueued) return;
+        apartmentsSyncQueued = true;
+        setTimeout(syncApartmentsObserver, 50);
+      }
+
       function setupApartmentsObserver() {
-        var nodes = candidateApartmentsSections();
-        if (!nodes.length) return;
-
         if ("IntersectionObserver" in window) {
-          var observer = new IntersectionObserver(function (entries) {
+          apartmentsObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (apartmentsSeen) return;
-
-              if (entry.isIntersecting) {
-                sendApartmentsView(entry.target);
-                observer.disconnect();
-              }
+              if (apartmentsSeen || !entry.isIntersecting || entry.target.isConnected === false) return;
+              sendApartmentsView(entry.target);
             });
           }, {
             threshold: 0.1
           });
 
-          nodes.forEach(function (node) {
-            observer.observe(node);
-          });
+          syncApartmentsObserver();
+
+          if ("MutationObserver" in window && document.documentElement) {
+            apartmentsMutationObserver = new MutationObserver(queueApartmentsSync);
+            apartmentsMutationObserver.observe(document.documentElement, { childList: true, subtree: true });
+          }
         } else {
           checkApartmentsSection();
           window.addEventListener("scroll", checkApartmentsSection, { passive: true });
         }
       }
 
-      window.addEventListener("load", function () {
-        setupApartmentsObserver();
-        setTimeout(checkApartmentsSection, 1500);
-      });
-
-      setTimeout(checkApartmentsSection, 3000);
+      setupApartmentsObserver();
     })();
     </script>
 
