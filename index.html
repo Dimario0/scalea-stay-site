@@ -5,10 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Test collection: previews and local builds keep events in dataLayer only,
+      // so checks there never reach the production GA4 property.
+      window.scaleaAnalyticsTestCollection = !/^(www\.)?scaleastay\.com$/.test(window.location.hostname);
+      if (!window.scaleaAnalyticsTestCollection) {
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41';
+        document.head.appendChild(gtagScript);
+      }
       gtag('js', new Date());
       gtag('config', 'G-6CLH40VT41');
     </script>

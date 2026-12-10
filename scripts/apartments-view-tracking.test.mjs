@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
 const legacy = html.match(/<!-- ScaleaStay GA4 event tracking[\s\S]*?<script>([\s\S]*?)<\/script>/)[1];
+const headTag = html.match(/<!-- Google tag \(gtag\.js\) -->\s*<script>([\s\S]*?)<\/script>/)[1];
 
 function section(name) {
   return { name, isConnected: true, getBoundingClientRect: () => ({ top: 2000, bottom: 2600, height: 600 }) };
@@ -124,4 +125,19 @@ test('fallback without IntersectionObserver ignores detached sections', () => {
   detached.getBoundingClientRect = () => ({ top: 10, bottom: 600, height: 590 });
   const h = harness([detached], { withObserver: false });
   assert.equal(h.events('apartments_section_view').length, 0);
+});
+
+test('test collection: Google tag loads only on scaleastay.com', () => {
+  for (const [hostname, loads] of [['scaleastay.com', true], ['www.scaleastay.com', true],
+    ['deploy-preview-41--scaleastay.netlify.app', false], ['localhost', false]]) {
+    const appended = [];
+    const document = { head: { appendChild: (node) => appended.push(node) }, createElement: () => ({}) };
+    const window = { location: { hostname }, document, Date };
+    window.window = window;
+    const context = vm.createContext(window);
+    vm.runInContext(headTag, context);
+    assert.equal(appended.length, loads ? 1 : 0, hostname);
+    assert.equal(window.scaleaAnalyticsTestCollection, !loads, hostname);
+    assert.equal(window.dataLayer.length, 2, 'gtag js + config still recorded in dataLayer');
+  }
 });
