@@ -195,7 +195,7 @@ const JSONLD: React.FC = () => {
           {
             '@type': 'PropertyValue',
             name: 'Nearest railway station',
-            value: 'Scalea–Santa Domenica Talao; approximately 550 m / 7 minutes on foot',
+            value: 'Scalea–Santa Domenica Talao; 550 m / 7 minutes on foot',
           },
           {
             '@type': 'PropertyValue',

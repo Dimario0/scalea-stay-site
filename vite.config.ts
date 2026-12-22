@@ -179,7 +179,7 @@ const GUIDE_PAGES: GuidePage[] = [
     description: 'Come raggiungere Scalea dall’aeroporto di Lamezia Terme: Airlink fino a Lamezia Terme Centrale, treno per Scalea e ultimo tratto verso ScaleaStay.',
     heroTitle: 'Come arrivare dall’aeroporto di Lamezia Terme a Scalea',
     heroSubtitle: 'Un percorso pratico con i mezzi pubblici: Lamezia Airlink fino alla stazione centrale, treno per Scalea–Santa Domenica Talao e ultimo tratto fino a ScaleaStay.',
-    summary: 'Lamezia Airlink → Lamezia Terme Centrale → treno per Scalea–Santa Domenica Talao → circa 550 m / 7 min a piedi fino a ScaleaStay.',
+    summary: 'Lamezia Airlink → Lamezia Terme Centrale → treno per Scalea–Santa Domenica Talao → 550 m / 7 min a piedi fino a ScaleaStay.',
   },
   {
     language: 'pl',
@@ -189,7 +189,7 @@ const GUIDE_PAGES: GuidePage[] = [
     description: 'Jak dojechać z lotniska Lamezia Terme do Scalei: Airlink do Lamezia Terme Centrale, pociąg do Scalea i ostatni odcinek do ScaleaStay.',
     heroTitle: 'Jak dojechać z lotniska Lamezia Terme do Scalei',
     heroSubtitle: 'Praktyczna trasa transportem publicznym: Lamezia Airlink do stacji Lamezia Terme Centrale, dalej pociąg do Scalea–Santa Domenica Talao i ostatni odcinek do ScaleaStay.',
-    summary: 'Lamezia Airlink → Lamezia Terme Centrale → pociąg do Scalea–Santa Domenica Talao → około 550 m / 7 min pieszo do ScaleaStay.',
+    summary: 'Lamezia Airlink → Lamezia Terme Centrale → pociąg do Scalea–Santa Domenica Talao → 550 m / 7 min pieszo do ScaleaStay.',
   },
   {
     language: 'it',
@@ -383,8 +383,8 @@ const buildGuideSchema = (page: GuidePage) => {
           position: 3,
           name: 'Scalea station → ScaleaStay',
           text: page.language === 'it'
-            ? 'Dalla stazione il percorso verificato fino a ScaleaStay è di circa 550 m, normalmente circa 7 minuti a piedi.'
-            : 'Ze stacji sprawdzona trasa do ScaleaStay ma około 550 m, zwykle około 7 minut pieszo.',
+            ? 'Dalla stazione il percorso verificato fino a ScaleaStay è di 550 m (7 minuti a piedi).'
+            : 'Ze stacji sprawdzona trasa do ScaleaStay ma 550 m (7 minut pieszo).',
         },
       ],
     });

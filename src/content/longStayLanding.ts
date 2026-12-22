@@ -24,7 +24,7 @@ export const LONG_STAY_LANDING = {
   nearby: [
     { name: 'Spiaggia più vicina', distance: 'Circa 500 m', text: '5–8 minuti a piedi passando davanti al municipio.' },
     { name: 'Interspar', distance: '230 m', text: 'Circa 3 minuti a piedi per la spesa quotidiana.' },
-    { name: 'Stazione ferroviaria', distance: '550 m', text: 'Circa 7 minuti a piedi dalla stazione di Scalea–Santa Domenica Talao.' },
+    { name: 'Stazione ferroviaria', distance: '550 m', text: '7 minuti a piedi dalla stazione di Scalea–Santa Domenica Talao.' },
   ],
   faq: [
     { q: 'Qual è il soggiorno minimo per l’offerta invernale?', a: 'L’offerta è valida da novembre a marzo per soggiorni di almeno un mese, previa conferma delle date disponibili.' },
