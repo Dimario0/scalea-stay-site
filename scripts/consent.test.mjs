@@ -92,3 +92,14 @@ for (const [lang, terms] of Object.entries(weatherTerms)) {
       ['Open-Meteo', ...terms].every(term => text.includes(term))));
   });
 }
+
+for (const lang of ['ru', 'en', 'it', 'de', 'cs', 'pl']) {
+  test('Static privacy policy shows the CIN and direct contacts · ' + lang, () => {
+    const paragraphs = [...renderPolicy(lang).matchAll(/<p>(.*?)<\/p>/gs)].map(match => match[1]);
+    assert.ok(paragraphs.some(text => text.includes('(CIN)') && text.includes('IT078138C2VN4E3MCD')));
+    const contact = paragraphs.find(text => text.includes('+420 774 620 060'));
+    assert.ok(contact, 'Missing visible phone number');
+    assert.ok(contact.includes('<a href="tel:+420774620060">+420 774 620 060</a>'));
+    assert.ok(contact.includes('<a href="https://wa.me/420774620060">WhatsApp</a>'));
+  });
+}
