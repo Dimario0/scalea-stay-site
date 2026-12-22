@@ -56,7 +56,7 @@ const COPY: Record<'it' | 'pl', LandingCopy> = {
     facts: [
       { label: 'Spiaggia', value: 'Circa 500 m · 5–8 min' },
       { label: 'Interspar', value: '230 m · circa 3 min' },
-      { label: 'Stazione di Scalea', value: 'Circa 500 m · 7 min' },
+      { label: 'Stazione di Scalea', value: 'Circa 550 m · 7 min' },
       { label: 'Centro storico', value: '950 m · circa 13 min' },
     ],
     locationTitle: 'Mare e servizi quotidiani a pochi minuti',
