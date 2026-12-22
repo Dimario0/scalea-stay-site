@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { APARTMENT_IMAGES, migrateApartmentImages } from '../src/content/apartmentImages.mjs';
+import { migrateApartmentImages } from '../src/content/apartmentImages.mjs';
 
 const legacyImages = [
   'https://i.postimg.cc/rmgf10N5/IMG_0338.jpg',
@@ -12,8 +12,19 @@ const legacyImages = [
   'https://i.postimg.cc/ZRjw8Bx7/IMG_0358.jpg',
 ];
 
+// Match the historical URLs even if the default gallery is reordered.
+const legacyTargets = [
+  '/images/scaleastay-living-kitchen.jpg',
+  '/images/scaleastay-living-room.jpg',
+  '/images/scaleastay-bedroom-ready.jpg',
+  '/images/scaleastay-bathroom.jpg',
+  '/images/scaleastay-terrace-seating.jpg',
+  '/images/scaleastay-bathroom-details.jpg',
+  '/images/scaleastay-kitchen-details.jpg',
+];
+
 test('saved gallery defaults migrate to the seven local originals', () => {
-  assert.deepEqual(migrateApartmentImages(legacyImages), APARTMENT_IMAGES);
+  assert.deepEqual(migrateApartmentImages(legacyImages), legacyTargets);
 });
 
 test('already migrated galleries stay unchanged on subsequent loads', () => {
@@ -28,8 +39,8 @@ test('custom photos, order and an extra photo survive without mutating saved dat
   ]);
   const original = [...saved];
   assert.deepEqual(migrateApartmentImages(saved), [
-    APARTMENT_IMAGES[6], '/images/custom-owner-photo.jpg', APARTMENT_IMAGES[0],
-    ...APARTMENT_IMAGES.slice(1, 6), 'https://example.com/eighth-owner-photo.jpg',
+    legacyTargets[6], '/images/custom-owner-photo.jpg', legacyTargets[0],
+    ...legacyTargets.slice(1, 6), 'https://example.com/eighth-owner-photo.jpg',
   ]);
   assert.deepEqual(saved, original);
 });

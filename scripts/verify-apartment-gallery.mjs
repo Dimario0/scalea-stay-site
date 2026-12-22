@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { expectedPhotos } from './expected-apartment-photos.mjs';
 import { APARTMENT_IMAGES } from '../src/content/apartmentImages.mjs';
 
 assert.equal(APARTMENT_IMAGES.length, 7, 'Keep all seven original apartment photos');
@@ -22,7 +23,9 @@ for (const route of ['it/appartamento-scalea-vicino-mare', 'pl/apartament-scalea
   const gallery = html.match(/<details\b[^>]*id="apartment-photo-gallery"[^>]*>[\s\S]*?<\/details>/)?.[0];
   assert(gallery, `${route}: full gallery must be available before JavaScript starts`);
   for (const photo of APARTMENT_IMAGES) {
-    assert(gallery.includes(`href="${photo}"`) && gallery.includes(`src="${photo}"`), `${route}: missing original photo link ${photo}`);
+    const [caption, alt] = expectedPhotos[photo][route.slice(0, 2)];
+    const link = gallery.split('<a ').find(part => part.startsWith(`href="${photo}"`))?.split('</a>')[0];
+    assert(link?.includes(`: ${caption}"`) && link.includes(`src="${photo}" alt="${alt}"`), `${route}: wrong caption or alt for ${photo}`);
   }
   const sleeping = html.match(/data-sleeping-arrangement[^>]*>[\s\S]*?<p>([^<]+)<\/p>\s*<p>([^<]+)<\/p>/);
   assert(sleeping, `${route}: missing bedroom and living-room sleeping descriptions`);
@@ -43,6 +46,6 @@ for (const language of ['ru', 'en', 'it', 'de', 'cs', 'pl']) {
   const html = readFileSync(new URL(`../dist/${language}/index.html`, import.meta.url), 'utf8');
   const cover = html.match(/<figure><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption>/);
   assert.equal(cover?.[1], APARTMENT_IMAGES[0], `${language}: missing cover image`);
-  assert.notEqual(cover[2], cover[3], `${language}: cover alt must describe more than the caption`);
+  assert.deepEqual([cover[3], cover[2]], expectedPhotos[cover[1]][language], `${language}: wrong caption or alt for ${cover[1]}`);
 }
 console.log('Verified localized cover descriptions in six languages');
