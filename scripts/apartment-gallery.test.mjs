@@ -49,3 +49,56 @@ test('only known original URLs migrate', () => {
   const unknown = ['toString', '__proto__', 'https://i.postimg.cc/other/custom.jpg'];
   assert.deepEqual(migrateApartmentImages(unknown), unknown);
 });
+
+test('SiteProvider upgrades saved galleries before writing the new site data', async t => {
+  const { createServer } = await import('vite');
+  const { createElement } = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const vite = await createServer({
+    configFile: false, envFile: false,
+    server: { middlewareMode: true, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  });
+  t.after(() => vite.close());
+  const { SiteProvider, useSiteData } = await vite.ssrLoadModule('/src/context/SiteContext.tsx');
+  const { SITE_DATA_VERSION, APARTMENTS } = await vite.ssrLoadModule('/src/constants.tsx');
+  const storage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  let saved;
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true, value: { getItem: key => key === 'scalea_site_data' ? saved : null },
+  });
+  t.after(() => {
+    if (storage) Object.defineProperty(globalThis, 'localStorage', storage);
+    else delete globalThis.localStorage;
+  });
+
+  function load(version, images, id = '1') {
+    saved = JSON.stringify({ version, apartments: [{ id, images, price: 'old' }] });
+    let result;
+    function ReadData() {
+      result = useSiteData().data;
+      return null;
+    }
+    renderToStaticMarkup(createElement(SiteProvider, null, createElement(ReadData)));
+    return result;
+  }
+
+  const order = [4, 1, 2, 3, 0, 5, 6];
+  const old = order.map(i => legacyImages[i]);
+  const expected = order.map(i => legacyTargets[i]);
+  for (const version of [9, null, undefined, SITE_DATA_VERSION]) {
+    const data = load(version, old);
+    assert.equal(data.version, SITE_DATA_VERSION);
+    assert.deepEqual(data.apartments[0].images, expected, 'version ' + version);
+    if (version !== SITE_DATA_VERSION) assert.equal(data.apartments[0].price, APARTMENTS[0].price);
+  }
+  const custom = expected.with(2, '/images/custom.jpg');
+  assert.deepEqual(load(9, custom).apartments[0].images, custom);
+  assert.deepEqual(load(9, [null, ...old, ' ', '/images/extra.jpg']).apartments[0].images,
+    [...expected, '/images/extra.jpg']);
+  assert.deepEqual(load(9, old.slice(0, 2)).apartments[0].images, expected.slice(0, 2));
+  assert.deepEqual(load(9, custom, 'other').apartments[0].images, APARTMENTS[0].images);
+  for (const invalid of [[], null, 'invalid', [42], [' ']]) {
+    assert.deepEqual(load(9, invalid).apartments[0].images, APARTMENTS[0].images);
+  }
+});

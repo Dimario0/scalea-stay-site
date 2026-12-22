@@ -63,11 +63,6 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
           parsed.siteImages.guideImages = SITE_IMAGES.guideImages;
         }
         
-        // If version is missing or older, we might want to sync some critical changes
-        // But we must be careful not to overwrite user's manual changes.
-        // For now, if version is older, we'll just update the version number and 
-        // let the user know they can reset if they want the new defaults.
-        // OR, we can specifically sync the images if that's what we just updated.
         if (!parsed.version || parsed.version < SITE_DATA_VERSION) {
           // Force sync critical data if version changes
           parsed.siteImages.aboutImages = SITE_IMAGES.aboutImages;
@@ -75,17 +70,16 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
           parsed.siteImages.heroBackground = SITE_IMAGES.heroBackground;
           parsed.contactInfo = CONTACT_INFO;
           
-          // Sync apartments if they were using old defaults
-          if (parsed.apartments && parsed.apartments.length === APARTMENTS.length) {
-            parsed.apartments = parsed.apartments.map((apt, i) => ({
-              ...APARTMENTS[i],
-              // Preserve user-edited images if they are not the defaults
-              images: apt.images.length === APARTMENTS[i].images.length ? APARTMENTS[i].images : apt.images
-            }));
-          } else {
-            parsed.apartments = APARTMENTS;
-          }
-          
+          // Refresh apartment details, keeping saved photo order for each matching ID.
+          // normalizeApartments below converts legacy URLs in that order.
+          const savedApartments = Array.isArray(parsed.apartments) ? parsed.apartments : [];
+          parsed.apartments = APARTMENTS.map(apartment => {
+            const images = savedApartments.find(saved => saved?.id === apartment.id)?.images;
+            if (!Array.isArray(images)) return apartment;
+            const photos = images.filter(src => typeof src === 'string' && src.trim());
+            return photos.length ? { ...apartment, images: photos } : apartment;
+          });
+
           parsed.version = SITE_DATA_VERSION;
         }
 
