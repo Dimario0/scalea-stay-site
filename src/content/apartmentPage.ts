@@ -5,7 +5,7 @@ export type ApartmentPageLanguage = 'it' | 'pl';
 export const IT_SEASIDE_INTRO = {
   title: 'Appartamento al mare a Scalea per quattro persone',
   sleeping: 'In camera c’è un letto matrimoniale e in soggiorno un divano letto per due.',
-  walking: 'Dal portone al civico 11 di via Giuseppe Saragat, la spiaggia è a circa 500 m seguendo il nostro percorso a piedi (5–8 minuti). Se arrivi in treno, la stazione è a circa 500 m da casa. Per la spesa, il supermercato Interspar è a circa 230 m.',
+  walking: 'Dal portone al civico 11 di via Giuseppe Saragat, la spiaggia è a circa 500 m seguendo il nostro percorso a piedi (5–8 minuti). Se arrivi in treno, la stazione è a circa 550 m da casa. Per la spesa, il supermercato Interspar è a circa 230 m.',
 };
 
 export const APARTMENT_PAGE_COPY = {
