@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { renderPolicy } from './privacy.mjs';
+
 const code = readFileSync('public/consent.js', 'utf8');
 
 function page(hostname, value, blocked = false) {
@@ -74,3 +76,19 @@ test('stored consent, other tabs and cached navigation', () => {
   assert.equal(p.reloads(), 1);
   assert.equal(p.window['ga-disable-G-6CLH40VT41'], true);
 });
+
+const weatherTerms = {
+  ru: ['прогноза погоды', 'IP-адрес'],
+  en: ['weather forecast', 'IP address'],
+  it: ['previsioni del tempo', 'indirizzo IP'],
+  de: ['Wettervorhersage', 'IP-Adresse'],
+  cs: ['předpovědi počasí', 'IP adresu'],
+  pl: ['prognozy pogody', 'adres IP'],
+};
+for (const [lang, terms] of Object.entries(weatherTerms)) {
+  test('Privacy policy discloses Open-Meteo and IP sharing · ' + lang, () => {
+    const paragraphs = [...renderPolicy(lang).matchAll(/<p>(.*?)<\/p>/gs)];
+    assert.ok(paragraphs.some(([, text]) =>
+      ['Open-Meteo', ...terms].every(term => text.includes(term))));
+  });
+}

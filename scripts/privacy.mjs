@@ -64,12 +64,18 @@ const locales = {
 };
 
 export function writePolicies() {
-  const links = Object.keys(locales).map(lang =>
-    `<a href="/${lang}/privacy/" lang="${lang}" hreflang="${lang}">${lang.toUpperCase()}</a>`).join(' ');
-  for (const [lang, t] of Object.entries(locales)) {
+  for (const lang of Object.keys(locales)) {
     const dir = `dist/${lang}/privacy`;
     mkdirSync(dir, { recursive: true });
-    writeFileSync(dir + '/index.html', `<!doctype html>
+    writeFileSync(dir + '/index.html', renderPolicy(lang));
+  }
+}
+
+export function renderPolicy(lang) {
+  const t = locales[lang];
+  const links = Object.keys(locales).map(lang =>
+    `<a href="/${lang}/privacy/" lang="${lang}" hreflang="${lang}">${lang.toUpperCase()}</a>`).join(' ');
+  return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t.title} | ScaleaStay</title>
@@ -84,8 +90,7 @@ h1{font:700 clamp(1.65rem,6vw,2.4rem)/1.15 Georgia}
 <body><main><a href="/${lang}/">ScaleaStay · ${t.home}</a><nav>${links}</nav>
 <h1>${t.title}</h1>
 <p>${t.storage}</p><p>${t.analytics}</p><p>${t.change}</p><p>${t.external}</p>
-</main></body></html>`);
-  }
+</main></body></html>`;
 }
 
 // Include the static policy link even without JS. SPA language switches use the same labels.
