@@ -115,6 +115,20 @@ for (const p of pages) {
     try {
       const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => { const j = JSON.parse(m[1]); return j['@graph'] || [j]; });
       const apartment = graphs.find(j => j['@id'] === `${SITE_ORIGIN}/#scaleastay-apartment`);
+      const stationWalk = /550 [mм].{0,16}7[- ]/;
+      const station = apartment?.additionalProperty?.find(item => item.name === 'Scalea–Santa Domenica Talao');
+      if (!stationWalk.test(station?.value)) fail(`${p.file}: missing station walk in accommodation schema`);
+      for (const tag of ['name="description"', 'property="og:description"', 'property="twitter:description"']) {
+        const description = html.match(new RegExp(`<meta ${tag} content="([^"]*)"`, 'i'))?.[1];
+        if (!stationWalk.test(description)) fail(`${p.file}: missing station walk in ${tag}`);
+      }
+      if (home && !stationWalk.test(html.match(/<section id="routes"[^>]*>(.*?)<\/section>/s)?.[1])) {
+        fail(`${p.file}: station walk missing from routes`);
+      }
+      if (commercial && !stationWalk.test(graphs.find(g => g['@type'] === 'FAQPage')?.mainEntity
+        ?.find(item => item.acceptedAnswer.text.includes('Scalea–Santa Domenica Talao'))?.acceptedAnswer.text)) {
+        fail(`${p.file}: station walk missing from train FAQ`);
+      }
       if (apartment?.numberOfBedrooms !== 1 || apartment?.occupancy?.value !== 4 || apartment?.identifier !== 'IT078138C2VN4E3MCD' || apartment?.address?.streetAddress !== 'Via Giuseppe Saragat 11') {
         fail(`${p.file}: incomplete confirmed accommodation schema`);
       }

@@ -91,7 +91,7 @@ const COMMERCIAL_TRAVEL_FAQ = {
   ],
   pl: [
     { q: 'Jak daleko jest do plaży?', a: 'Najbliższa plaża znajduje się około 500 m od apartamentu — zwykle 5–8 minut pieszo. ScaleaStay mieści się przy Via Giuseppe Saragat 11 w Scalei.' },
-    { q: 'Czy można przyjechać pociągiem?', a: 'Tak. Dworzec Scalea–Santa Domenica Talao jest około 550 m od apartamentu, mniej więcej 7 minut pieszo.' },
+    { q: 'Czy można przyjechać pociągiem?', a: 'Tak. Od apartamentu do dworca Scalea–Santa Domenica Talao jest 550 m (7 minut pieszo).' },
   ],
 };
 
