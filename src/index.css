@@ -139,3 +139,11 @@
   #home .relative.z-10 > div:first-child{margin-bottom:14px;padding:8px 12px}
   #home a{padding-block:12px;min-height:48px}
 }
+
+/* Keep the expanded menu above the fixed chat and back-to-top buttons. */
+@media (width < 80rem) {
+  .site-navbar:has([aria-controls="mobile-primary-menu"][aria-expanded="true"]) { z-index: 120; }
+}
+@media (max-width: 359px) {
+  .site-nav-actions > div > button > svg:first-child { display: none; }
+}

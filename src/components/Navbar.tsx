@@ -77,8 +77,8 @@ const Navbar: React.FC = () => {
 
   return (
     <nav className="site-navbar fixed top-0 left-0 right-0 z-50 pointer-events-none">
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 pt-6 transition-all duration-700 pointer-events-none ${scrolled ? 'translate-y-0' : 'translate-y-2'}`}>
-        <div className={`site-nav-shell pointer-events-auto flex flex-nowrap xl:flex-wrap items-center justify-between gap-2 sm:gap-4 px-2 sm:px-6 md:px-10 py-3 sm:py-4 rounded-[32px] md:rounded-[40px] transition-all duration-500 border ${
+      <div className={`flex max-h-[calc(100dvh-1rem-env(safe-area-inset-bottom))] flex-col max-w-7xl mx-auto px-4 sm:px-6 pt-6 transition-transform duration-700 pointer-events-none ${scrolled ? 'translate-y-0' : 'translate-y-2'}`}>
+        <div className={`site-nav-shell shrink-0 pointer-events-auto flex flex-nowrap xl:flex-wrap items-center justify-between gap-2 sm:gap-4 px-2 sm:px-6 md:px-10 py-3 sm:py-4 rounded-[32px] md:rounded-[40px] transition-colors duration-500 border ${
           scrolled 
           ? "bg-white border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.18)]" 
           : "bg-black/30 backdrop-blur-md border-white/10"
@@ -87,7 +87,7 @@ const Navbar: React.FC = () => {
             className="flex items-center space-x-2 sm:space-x-4 cursor-pointer group shrink-0" 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
-            <div className="w-10 h-10 md:w-12 md:h-12 bg-indigo-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition-all duration-500">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-indigo-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition-transform duration-500">
               <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5"/>
               </svg>
@@ -158,8 +158,8 @@ const Navbar: React.FC = () => {
           </div>
         </div>
 
-        <div id="mobile-primary-menu" inert={!isMobileMenuOpen} className={`site-mobile-menu xl:hidden mt-3 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
-          <div className="bg-white rounded-[24px] p-3 shadow-2xl border border-slate-200 space-y-1 max-h-[calc(100dvh-130px)] overflow-y-auto">
+        <div id="mobile-primary-menu" inert={!isMobileMenuOpen} className={`site-mobile-menu flex min-h-0 flex-col xl:hidden mt-3 transition-[opacity,translate] duration-500 ${isMobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
+          <div className="bg-white rounded-[24px] p-3 shadow-2xl border border-slate-200 space-y-1 overflow-y-auto overscroll-contain">
             {navLinks.map((link) => (
               <a 
                 key={link.id}

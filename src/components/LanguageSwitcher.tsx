@@ -25,7 +25,7 @@ export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled })
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 px-3 py-2 rounded-xl transition-all text-[11px] font-bold uppercase tracking-wider border ${
+        className={`flex items-center gap-2 px-3 py-2 rounded-xl transition-colors text-[11px] font-bold uppercase tracking-wider border ${
           scrolled 
           ? 'bg-slate-100/80 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white' 
           : 'bg-white/10 border-white/20 text-white hover:bg-white/20'

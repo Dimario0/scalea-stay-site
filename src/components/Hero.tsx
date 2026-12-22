@@ -115,7 +115,7 @@ const Hero: React.FC = () => {
       <div className="absolute inset-0 z-[1] bg-black/40 backdrop-blur-[1px]" />
       <div className="absolute inset-0 z-[2] bg-gradient-to-b from-slate-950/70 via-transparent to-slate-950" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-32 pb-8 md:pt-36 xl:pt-40 [@media(orientation:landscape)_and_(max-height:850px)]:pt-28 [@media(orientation:landscape)_and_(max-height:700px)]:pt-32 [@media(orientation:landscape)_and_(max-height:850px)]:pb-5">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-32 pb-8 md:pt-36 xl:pt-48 [@media(orientation:landscape)_and_(max-height:850px)]:pb-5">
         <div className="inline-flex items-center space-x-2 mb-4 xl:mb-6 [@media(orientation:landscape)_and_(max-height:850px)]:mb-4 [@media(orientation:landscape)_and_(max-height:700px)]:mb-3 px-5 py-2.5 [@media(orientation:landscape)_and_(max-height:700px)]:py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 animate-fade-in shadow-2xl">
           <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
           <span className="text-white text-[11px] font-black uppercase tracking-[0.3em]">{copy.badge}</span>
