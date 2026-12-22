@@ -10,11 +10,30 @@ export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled })
   const { language, setLanguage, currentLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  // AnimatePresence keeps the closing menu mounted. Ignore clicks until it reopens.
+  const closing = useRef(false);
+
+  const closeMenu = () => {
+    closing.current = true;
+    setIsOpen(false);
+  };
+
+  const chooseLanguage = (code: string) => {
+    if (closing.current) return;
+    closeMenu();
+    if (code === language) return;
+    trackEvent('language_switch', {
+      from_language: language,
+      to_language: code,
+      page_path: window.location.pathname
+    });
+    setLanguage(code);
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+        closeMenu();
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -24,7 +43,10 @@ export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled })
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          closing.current = isOpen;
+          setIsOpen(!isOpen);
+        }}
         className={`flex items-center gap-2 px-3 py-2 rounded-xl transition-colors text-[11px] font-bold uppercase tracking-wider border ${
           scrolled 
           ? 'bg-slate-100/80 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white' 
@@ -53,17 +75,7 @@ export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled })
               {LANGUAGES.map((lang) => (
                 <button
                   key={lang.code}
-                  onClick={() => {
-                    trackEvent('language_switch', {
-                      from_language: language,
-                      to_language: lang.code,
-                      page_path: window.location.pathname
-                    });
-                    setTimeout(() => {
-                      setLanguage(lang.code);
-                      setIsOpen(false);
-                    }, 150);
-                  }}
+                  onClick={() => chooseLanguage(lang.code)}
                   className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition-colors ${
                     language === lang.code ? 'text-indigo-600 font-semibold bg-indigo-50/50' : 'text-slate-700'
                   }`}
