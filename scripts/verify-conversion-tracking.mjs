@@ -7,6 +7,12 @@ function verify(dir) {
     if (entry.isDirectory()) verify(file);
     else if (file.endsWith('.html')) {
       const html = readFileSync(file, 'utf8');
+      const consent = html.match(/src="\/consent.js"/g) || [];
+      if (consent.length !== 1 || html.includes('googletagmanager.com') ||
+          html.indexOf('/consent.js') > html.indexOf('/conversion-tracking.js') ||
+          (html.match(/<a data-privacy href="\/[a-z]{2}\/privacy\/"/g) || []).length !== 2) {
+        throw new Error(`${file}: missing consent controls or unmanaged loader`);
+      }
       const count = (html.match(/src="\/conversion-tracking\.js"/g) || []).length;
       if (count !== 1) throw new Error(`${file}: expected one conversion tracker, got ${count}`);
       if (html.includes('data-stay-inquiry')) {

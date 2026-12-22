@@ -60,14 +60,12 @@ test('existing tag: one WhatsApp event per click, even after repeated initializa
   h.click('https://wa.me/420774620060');
   assert.equal(h.calls.length, 2, 'separate intentional clicks must remain measurable');
 });
-test('standalone guide initializes Google tag once and queues clicks', () => {
+test('standalone guide without consent neither loads Google nor queues clicks', () => {
   const h = harness(false);
   vm.runInContext(code, h.context);
   h.click('https://api.whatsapp.com/send?phone=420774620060');
-  assert.equal(h.scripts.length, 1);
-  const queued = h.window.dataLayer.map(x => Array.from(x));
-  assert.equal(queued.filter(x => x[0] === 'config').length, 1);
-  assert.equal(queued.filter(x => x[1] === 'whatsapp_click').length, 1);
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.window.dataLayer, undefined);
 });
 test('all supported WhatsApp hosts are measured once', () => {
   for (const host of ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com']) {

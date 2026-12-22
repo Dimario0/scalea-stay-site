@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
+const code = readFileSync('public/consent.js', 'utf8');
+
+function page(hostname, value, blocked = false) {
+  const events = {}, loads = [], nodes = {};
+  let reloads = 0;
+  const localStorage = {
+    getItem() { if (blocked) throw Error(); return value; },
+    setItem(key, next) { if (blocked) throw Error(); value = next; },
+    removeItem() { value = null; },
+  };
+  const window = { addEventListener(name, fn) { events[name] = fn; } };
+  const document = {
+    documentElement: { lang: 'ru' }, cookie: '',
+    head: { appendChild(script) { loads.push(script.src); } },
+    createElement: () => ({ remove() {} }),
+    getElementById(id) { return nodes[id] ??= { hidden: true, textContent: '{"ru":{}}',
+      showModal() { this.open = true; }, close() { this.open = false; } }; },
+    querySelectorAll: () => [],
+  };
+  const context = vm.createContext({ window, document, localStorage,
+    location: { hostname, pathname: '/ru/', reload: () => reloads++ },
+    MutationObserver: class { observe() {} },
+  });
+  vm.runInContext(code, context);
+  return { window, loads, events, localStorage, nodes, reloads: () => reloads,
+    click: action => nodes['privacy-' + action].onclick(),
+    runAgain: () => vm.runInContext(code, context) };
+}
+
+test('only explicit consent on a production host can load GA, once', () => {
+  for (const host of ['scaleastay.com', 'www.scaleastay.com', 'localhost', 'scaleastay.com.example', 'preview.netlify.app']) {
+    const p = page(host, 'invalid');
+    p.window.gtag?.('event', 'before');
+    assert.equal(p.loads.length, 0);
+    assert.equal(p.window.dataLayer, undefined);
+    p.click('reject');
+    assert.equal(p.localStorage.getItem(), 'no');
+    assert.equal(p.loads.length, 0);
+    p.click('settings');
+    p.click('accept');
+    p.runAgain();
+    p.click('settings');
+    p.click('accept');
+    assert.equal(p.loads.length, ['scaleastay.com','www.scaleastay.com'].includes(host) ? 1 : 0);
+    assert.deepEqual(Array.from(p.window.dataLayer, row => row[0]), ['js','config']);
+    p.window.gtag('event','after');
+    assert.equal(p.window.dataLayer.length, 3);
+    p.click('settings');
+    p.click('reject');
+    p.window.gtag('event','late');
+    assert.equal(p.window.dataLayer.length, 0);
+    assert.equal(p.window['ga-disable-G-6CLH40VT41'], true);
+    assert.equal(p.reloads(), 1);
+    assert.equal(page(host, p.localStorage.getItem()).loads.length, 0);
+  }
+});
+test('blocked storage fails closed', () => {
+  const p = page('scaleastay.com', 'yes', true);
+  p.click('accept');
+  assert.equal(p.loads.length, 0);
+  assert.equal(p.window.dataLayer, undefined);
+});
+test('stored consent, other tabs and cached navigation', () => {
+  const p = page('scaleastay.com', 'yes');
+  assert.equal(p.loads.length, 1);
+  p.events.pageshow({persisted: true});
+  assert.equal(p.loads.length, 1);
+  p.localStorage.removeItem();
+  p.events.storage({key: null});
+  assert.equal(p.reloads(), 1);
+  assert.equal(p.window['ga-disable-G-6CLH40VT41'], true);
+});

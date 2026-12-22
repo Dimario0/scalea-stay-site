@@ -3,22 +3,6 @@
   if (window.scaleaConversionTracking) return;
   window.scaleaConversionTracking = { bookingDestination: bookingDestination };
 
-  // Standalone guides do not inherit the application's Google tag.
-  if (typeof window.gtag !== 'function') {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-6CLH40VT41');
-    // Test collection on previews and local builds: keep events in dataLayer only.
-    var host = window.location.hostname || new URL(window.location.href).hostname;
-    if (/^(www\.)?scaleastay\.com$/.test(host)) {
-      var tag = document.createElement('script');
-      tag.async = true;
-      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-6CLH40VT41';
-      document.head.appendChild(tag);
-    }
-  }
-
   function parameters(source, destination) {
     return {
       source: source,
@@ -62,7 +46,7 @@
       if (event.type === 'click') {
         var faq = parameters('faq', 'faq_answer');
         faq.link_text = control.textContent.trim().slice(0, 100);
-        window.gtag('event', 'faq_question_click', faq);
+        window.gtag?.('event', 'faq_question_click', faq);
       }
       return;
     }
@@ -71,7 +55,7 @@
     if (destination) {
       var booking = parameters(control.getAttribute('data-analytics-source') || 'booking_link', destination);
       booking.link_url = destination;
-      window.gtag('event', 'booking_link_click', booking);
+      window.gtag?.('event', 'booking_link_click', booking);
     }
   }
   // Bubbling lets navigation handlers cancel a click before it is measured.
@@ -86,7 +70,7 @@
     var form = document.querySelector('form[data-stay-inquiry][data-stay-inquiry-tracking="1"]');
     if (formReadyPages.has(page) || !form) return;
     formReadyPages.add(page);
-    window.gtag('event', 'guide_stay_inquiry_ready', parameters(form.getAttribute('data-analytics-source') || 'guide_stay_inquiry', 'form'));
+    window.gtag?.('event', 'guide_stay_inquiry_ready', parameters(form.getAttribute('data-analytics-source') || 'guide_stay_inquiry', 'form'));
   }
   document.addEventListener('scaleastay:stay-inquiry-ready', reportFormReady);
   reportFormReady();
@@ -99,8 +83,8 @@
     var source = form.getAttribute('data-analytics-source') || 'guide_stay_inquiry';
     if (!['guide_stay_inquiry', 'apartment_stay_inquiry', 'winter_stay_inquiry'].includes(source)) return;
     var params = parameters(source, 'whatsapp');
-    window.gtag('event', 'whatsapp_click', params);
-    window.gtag('event', 'guide_stay_inquiry_whatsapp_click', params);
+    window.gtag?.('event', 'whatsapp_click', params);
+    window.gtag?.('event', 'guide_stay_inquiry_whatsapp_click', params);
   });
 
   document.addEventListener('click', function (event) {
@@ -119,6 +103,6 @@
     var source = link.getAttribute('data-analytics-source') || link.getAttribute('data-source') ||
       (section && (section.id || section.tagName.toLowerCase())) || 'page';
     var params = parameters(source, whatsapp ? 'whatsapp' : url.pathname + url.hash);
-    window.gtag('event', whatsapp ? 'whatsapp_click' : 'apartment_link_click', params);
+    window.gtag?.('event', whatsapp ? 'whatsapp_click' : 'apartment_link_click', params);
   }, true);
 })();

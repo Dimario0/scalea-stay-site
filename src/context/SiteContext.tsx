@@ -1,3 +1,4 @@
+import { siteStorage } from './storage';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { APARTMENTS, SITE_IMAGES, CONTACT_INFO, SITE_DATA_VERSION } from '../constants';
@@ -38,7 +39,7 @@ const SiteContext = createContext<SiteContextType | undefined>(undefined);
 
 export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [data, setData] = useState<SiteData>(() => {
-    const saved = localStorage.getItem('scalea_site_data');
+    const saved = siteStorage.getItem('scalea_site_data');
     const initialData: SiteData = {
       version: SITE_DATA_VERSION,
       siteImages: SITE_IMAGES,
@@ -93,7 +94,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   useEffect(() => {
-    localStorage.setItem('scalea_site_data', JSON.stringify(data));
+    siteStorage.setItem('scalea_site_data', JSON.stringify(data));
   }, [data]);
 
   const updateImage = (key: keyof typeof SITE_IMAGES, url: string) => {
@@ -125,7 +126,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const resetData = () => {
-    localStorage.removeItem('scalea_site_data');
+    siteStorage.removeItem('scalea_site_data');
     setData({
       version: SITE_DATA_VERSION,
       siteImages: SITE_IMAGES,

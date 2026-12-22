@@ -1,3 +1,4 @@
+import { withConsent, writePolicies } from './privacy.mjs';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 const script = '<script defer src="/conversion-tracking.js"></script>';
@@ -8,6 +9,7 @@ function install(dir) {
     else if (file.endsWith('.html')) {
       let html = readFileSync(file, 'utf8');
       if (!html.includes('</head>')) throw new Error(`Missing head: ${file}`);
+      html = withConsent(html);
       if (!html.includes('src="/conversion-tracking.js"')) {
         html = html.replace('</head>', `${script}</head>`);
       }
@@ -18,4 +20,5 @@ function install(dir) {
     }
   }
 }
+writePolicies();
 install('dist');

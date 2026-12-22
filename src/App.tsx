@@ -61,23 +61,13 @@ const App: React.FC = () => {
 
     const handleRouteInteraction = (event: Event) => {
       const origin = event.target as HTMLElement | null;
-      const interactive = origin?.closest<HTMLElement>('[role="tab"], a[href*="google.com/maps"]');
+      const interactive = origin?.closest<HTMLElement>('[role="tab"]');
       if (!interactive || !routeSection.contains(interactive)) return;
 
       const tabs = Array.from(routeSection.querySelectorAll<HTMLElement>('[role="tab"]'));
-      const activeIndex = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-
-      if (interactive.getAttribute('role') === 'tab') {
-        const selectedIndex = tabs.indexOf(interactive);
-        trackEvent('route_tab_click', {
-          route: ROUTE_NAMES[selectedIndex] || 'unknown',
-          source: 'routes_section',
-        });
-        return;
-      }
-
-      trackEvent('route_map_open', {
-        route: ROUTE_NAMES[activeIndex] || 'beach',
+      // Map links already report the route and travel mode in FAQ.
+      trackEvent('route_tab_click', {
+        route: ROUTE_NAMES[tabs.indexOf(interactive)] || 'unknown',
         source: 'routes_section',
       });
     };

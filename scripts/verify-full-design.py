@@ -35,7 +35,7 @@ for path, doc in pages.items():
         elif u.fragment and u.path in pages and u.fragment not in pages[u.path].ids: errors.append((path,href,'missing fragment'))
 for lang, apt, winter in [('it','appartamento-scalea-vicino-mare','soggiorni-lunghi-scalea'),('pl','apartament-scalea-blisko-morza','zimowe-dluzsze-pobyty-scalea')]:
     for path, doc in pages.items():
-        if path.startswith('/'+lang+'/') and path.count('/')==3 and apt not in path and winter not in path:
+        if not path.endswith('/privacy/') and path.startswith('/'+lang+'/') and path.count('/')==3 and apt not in path and winter not in path:
             for href in [f'/{lang}/#about', f'/{lang}/{apt}/']:
                 if href not in doc.links: errors.append((path,href,'missing guide action'))
 print(f'{len(locations)} indexable pages, {len(pages)} HTML documents, {count} internal hrefs, {len(errors)} errors')

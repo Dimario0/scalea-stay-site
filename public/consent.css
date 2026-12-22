@@ -1,0 +1,61 @@
+#privacy-footer, #privacy-banner {
+  box-sizing: border-box;
+  font: 400 15px/1.45 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+#privacy-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 1.25rem 1rem 7rem;
+  text-align: center;
+  color: #e0e7ff;
+  background: #0f172a;
+}
+#privacy-footer a, #privacy-settings, #privacy-banner a {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: .75rem 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+#privacy-banner {
+  position: fixed;
+  inset: auto 0 max(12px, env(safe-area-inset-bottom));
+  width: min(32rem, 94vw);
+  margin: 0 auto;
+  max-height: 90dvh;
+  overflow: auto;
+  padding: clamp(16px, 5vw, 26px);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 10px 50px #02061755;
+  background: #fff;
+  color: #17233b;
+  text-align: left;
+}
+#privacy-banner::backdrop { background: #02061766 }
+#privacy-banner h2 { font: bold 1.4rem/1.2 Georgia, serif; margin: 0 }
+#privacy-banner p { font: inherit; margin: .7rem 0 0 }
+#privacy-banner a { display: inline-block; color: #3730a3 }
+#privacy-banner div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px }
+#privacy-banner button {
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 4px;
+  font: 600 15px/1.3 system-ui, sans-serif;
+  border-radius: 14px;
+  border: 1px solid #3730a3;
+  color: #fff;
+  background: #3730a3;
+  cursor: pointer;
+}
+#privacy-banner button:hover { background: #312e81 }
+#privacy-banner :focus-visible, #privacy-footer :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px }
