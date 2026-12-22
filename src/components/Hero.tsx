@@ -153,14 +153,14 @@ const Hero: React.FC = () => {
             </a>
           </div>
 
-          <div className="mt-5 xl:mt-8 [@media(orientation:landscape)_and_(max-height:850px)]:mt-3 [@media(orientation:landscape)_and_(max-height:700px)]:mt-2 grid grid-cols-2 sm:grid-cols-2 gap-3 [@media(orientation:landscape)_and_(max-height:700px)]:gap-2 w-full max-w-3xl">
+          <div className="mt-5 xl:mt-8 [@media(orientation:landscape)_and_(max-height:850px)]:mt-3 [@media(orientation:landscape)_and_(max-height:700px)]:mt-2 grid grid-cols-1 min-[440px]:grid-cols-2 gap-2 sm:gap-3 [@media(orientation:landscape)_and_(max-height:700px)]:gap-2 w-full max-w-3xl">
             {trustItems.map((item) => (
               <div
-                key={item.label}
+                data-hero-fact="" key={item.label}
                 className="flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-slate-950/35 px-2 py-2 [@media(orientation:landscape)_and_(max-height:850px)]:py-2 text-white/90 backdrop-blur-lg shadow-lg"
               >
                 <span className="text-lg" aria-hidden="true">{item.icon}</span>
-                <span className="text-[11px] sm:text-xs [@media(orientation:landscape)_and_(max-height:700px)]:text-[10px] font-black uppercase tracking-[0.12em] leading-tight">
+                <span className="whitespace-nowrap text-[11px] sm:text-xs [@media(orientation:landscape)_and_(max-height:700px)]:text-[10px] font-black uppercase tracking-[0.12em] leading-tight">
                   {item.label}
                 </span>
               </div>
