@@ -17,37 +17,37 @@ const COPY: Record<string, HeroCopy> = {
     badge: 'Scalea • Calabria • Italia',
     title: 'Современные апартаменты у моря в Скалее',
     primaryCta: 'Посмотреть апартаменты',
-    facts: ['Interspar · 3 мин', 'Вокзал · 550 м (7 мин пешком)'],
+    facts: ['Interspar · 3 мин', 'Вокзал · 7 мин'],
   },
   en: {
     badge: 'Scalea • Calabria • Italia',
     title: 'Modern holiday apartment by the sea in Scalea',
     primaryCta: 'View the apartment',
-    facts: ['Interspar · 3 min', 'Station · 550 m (7 min on foot)'],
+    facts: ['Interspar · 3 min', 'Station · 7 min'],
   },
   it: {
     badge: 'Scalea • Calabria • Italia',
     title: "Casa vacanze al mare a Scalea",
     primaryCta: 'Scopri l’appartamento',
-    facts: ['Interspar · 3 min', 'Stazione · 550 m (7 min a piedi)'],
+    facts: ['Interspar · 3 min', 'Stazione · 7 min'],
   },
   de: {
     badge: 'Scalea • Calabria • Italia',
     title: 'Moderne Ferienwohnung am Meer in Scalea',
     primaryCta: 'Ferienwohnung ansehen',
-    facts: ['Interspar · 3 Min.', 'Bahnhof · 550 m (7 Min. zu Fuß)'],
+    facts: ['Interspar · 3 Min.', 'Bahnhof · 7 Min.'],
   },
   cs: {
     badge: 'Scalea • Calabria • Italia',
     title: 'Moderní apartmán u moře ve Scalee',
     primaryCta: 'Prohlédnout apartmán',
-    facts: ['Interspar · 3 min', 'Nádraží · 550 m (7 min pěšky)'],
+    facts: ['Interspar · 3 min', 'Nádraží · 7 min'],
   },
   pl: {
     badge: 'Scalea • Calabria • Italia',
     title: 'Nowoczesny apartament blisko morza w Scalei',
     primaryCta: 'Zobacz apartament',
-    facts: ['Interspar · 3 min', 'Dworzec · 550 m (7 min pieszo)'],
+    facts: ['Interspar · 3 min', 'Dworzec · 7 min'],
   },
 };
 

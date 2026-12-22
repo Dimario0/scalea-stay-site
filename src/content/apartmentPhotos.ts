@@ -44,12 +44,12 @@ const descriptions = new Map<string, Record<StayLanguage, PhotoText>>([
     pl: ['Stolik na tarasie', 'Dwa fotele przy okrągłym stoliku z rośliną w doniczce'],
   }],
   ['/images/scaleastay-bathroom-details.jpg', {
-    ru: ['Ящик под раковиной', 'В открытом ящике лежат фен и рулоны туалетной бумаги'],
-    en: ['Drawer under the basin', 'Hair dryer and toilet rolls in an open drawer'],
-    it: ['Cassetto sotto il lavabo', 'Asciugacapelli e rotoli di carta igienica nel cassetto aperto'],
-    de: ['Schublade unter dem Waschbecken', 'Föhn und Toilettenpapierrollen in der offenen Schublade'],
-    cs: ['Zásuvka pod umyvadlem', 'Fén a role toaletního papíru v otevřené zásuvce'],
-    pl: ['Szuflada pod umywalką', 'Suszarka do włosów i rolki papieru toaletowego w otwartej szufladzie'],
+    ru: ['Фен в ванной', 'В открытом ящике лежат фен и рулоны туалетной бумаги'],
+    en: ['Hair dryer in the bathroom', 'Hair dryer and toilet rolls in an open drawer'],
+    it: ['Asciugacapelli in bagno', 'Asciugacapelli e rotoli di carta igienica nel cassetto aperto'],
+    de: ['Föhn im Bad', 'Föhn und Toilettenpapierrollen in der offenen Schublade'],
+    cs: ['Fén v koupelně', 'Fén a role toaletního papíru v otevřené zásuvce'],
+    pl: ['Suszarka do włosów w łazience', 'Suszarka do włosów i rolki papieru toaletowego w otwartej szufladzie'],
   }],
   ['/images/scaleastay-kitchen-details.jpg', {
     ru: ['Посуда на кухне', 'Тарелки, чашки и стаканы в открытом шкафу над мойкой'],
