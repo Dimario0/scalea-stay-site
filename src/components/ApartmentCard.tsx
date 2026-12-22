@@ -1,3 +1,4 @@
+import { apartmentPhoto } from '../content/apartmentPhotos';
 import React, { useState } from 'react';
 import { Apartment } from '../types';
 import { APARTMENT_COPY, getApartmentPageLink } from '../content/apartment';
@@ -21,6 +22,8 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
 
   const validImages = apartment.images.filter(img => typeof img === 'string' && img.trim() !== "");
   const displayImages = validImages.length > 0 ? validImages : ["https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=85"];
+
+  const photos = displayImages.map(src => apartmentPhoto(src, language, t('navApartments')));
 
   const nextImg = () => setCurrentImg(p => (p < displayImages.length - 1 ? p + 1 : 0));
   const prevImg = () => setCurrentImg(p => (p > 0 ? p - 1 : displayImages.length - 1));
@@ -56,39 +59,44 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
 
   return (
     <div className="group bg-white rounded-[40px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.12)] transition-all duration-700 flex flex-col lg:flex-col border border-slate-100 mb-12">
-      <div className="relative w-full aspect-video overflow-hidden bg-slate-100 max-w-full" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
-        <div className="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${currentImg * 100}%)` }}>
-          {displayImages.map((img, idx) => (
-            <img
-              key={idx}
-              src={img}
-              className="w-full h-full object-cover flex-shrink-0"
-              alt={`ScaleaStay - Scalea, Italy - ${t('navApartments')} photo ${idx + 1}`}
-              loading={idx === currentImg || idx === (currentImg + 1) % displayImages.length || idx === (currentImg + displayImages.length - 1) % displayImages.length ? 'eager' : 'lazy'}
-              decoding="async"
-              referrerPolicy="no-referrer"
-            />
-          ))}
-        </div>
+      <figure>
+        <div className="relative w-full aspect-video overflow-hidden bg-slate-100 max-w-full" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
+          <div className="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ transform: `translateX(-${currentImg * 100}%)` }}>
+            {photos.map(({ src, alt }, idx) => (
+              <img
+                key={idx}
+                src={src}
+                className="w-full h-full object-cover flex-shrink-0"
+                alt={alt}
+                loading={idx === currentImg || idx === (currentImg + 1) % displayImages.length || idx === (currentImg + displayImages.length - 1) % displayImages.length ? 'eager' : 'lazy'}
+                decoding="async"
+                referrerPolicy="no-referrer"
+              />
+            ))}
+          </div>
 
-        <div className="absolute top-6 left-6 right-6 flex justify-between items-start gap-2 pointer-events-none">
-          <button type="button" onClick={openBeachRoute} className="pointer-events-auto bg-indigo-600/90 backdrop-blur-md px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white shadow-lg hover:bg-indigo-500 transition-colors active:scale-95">
-            {t('beachRouteLabel')} <span aria-hidden="true">→</span>
-          </button>
-          <output aria-live="polite" className="shrink-0 rounded-xl bg-slate-950/75 px-3 py-2 text-xs font-bold text-white backdrop-blur-md">{currentImg + 1} / {displayImages.length}</output>
-        </div>
+          <div className="absolute top-6 left-6 right-6 flex justify-between items-start gap-2 pointer-events-none">
+            <button type="button" onClick={openBeachRoute} className="pointer-events-auto bg-indigo-600/90 backdrop-blur-md px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white shadow-lg hover:bg-indigo-500 transition-colors active:scale-95">
+              {t('beachRouteLabel')} <span aria-hidden="true">→</span>
+            </button>
+            <output aria-live="polite" className="shrink-0 rounded-xl bg-slate-950/75 px-3 py-2 text-xs font-bold text-white backdrop-blur-md">{currentImg + 1} / {displayImages.length}</output>
+          </div>
 
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5 pointer-events-none">
-          {displayImages.map((_, idx) => (
-            <div key={idx} className={`h-1 rounded-full transition-all duration-500 ${currentImg === idx ? 'w-8 bg-white' : 'w-2 bg-white/40'}`} />
-          ))}
-        </div>
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5 pointer-events-none">
+            {displayImages.map((_, idx) => (
+              <div key={idx} className={`h-1 rounded-full transition-all duration-500 ${currentImg === idx ? 'w-8 bg-white' : 'w-2 bg-white/40'}`} />
+            ))}
+          </div>
 
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 flex justify-between items-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity duration-500">
-          <button type="button" onClick={prevImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('previousPhoto')}>←</button>
-          <button type="button" onClick={nextImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('nextPhoto')}>→</button>
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-4 flex justify-between items-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity duration-500">
+            <button type="button" onClick={prevImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('previousPhoto')}>←</button>
+            <button type="button" onClick={nextImg} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur shadow-lg flex items-center justify-center text-slate-900 hover:bg-white transition-all active:scale-90" aria-label={t('nextPhoto')}>→</button>
+          </div>
         </div>
-      </div>
+        <figcaption className="px-5 pt-4 text-center text-sm font-medium text-slate-700" aria-live="polite">
+          {photos[currentImg]?.caption}
+        </figcaption>
+      </figure>
 
       <div className="p-5 sm:p-8 lg:p-8 w-full flex flex-col justify-center">
         <p data-sleeping-arrangement className="text-slate-800 text-base font-semibold leading-relaxed mb-5">{getLongStayCopy(language).apartmentSummary}</p>

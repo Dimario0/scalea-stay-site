@@ -35,7 +35,7 @@ const ApartmentGallery: React.FC<{ images: string[]; language: ApartmentPageLang
       <a key={`${index}-${photo.src}`} href={photo.src} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"
         aria-label={`${copy.openPhoto}: ${photo.caption}`} onClick={event => openPhoto(index, event)}
         className={`group relative block overflow-hidden rounded-2xl bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-400 ${className}`}>
-        <img src={photo.src} alt={photo.caption} loading={eager ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+        <img src={photo.src} alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-3 pb-3 pt-8 text-xs font-bold text-white">{photo.caption}</span>
       </a>
     );
@@ -83,7 +83,7 @@ const ApartmentGallery: React.FC<{ images: string[]; language: ApartmentPageLang
             <button type="button" autoFocus aria-label={copy.close} onClick={() => dialog.current?.close()}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X className="h-5 w-5" /></button>
           </div>
-          <img src={currentPhoto.src} alt={currentPhoto.caption} className="mx-auto max-h-[60dvh] w-full object-contain" decoding="async" />
+          <img src={currentPhoto.src} alt={currentPhoto.alt} className="mx-auto max-h-[60dvh] w-full object-contain" decoding="async" />
           <p id="apartment-gallery-caption" className="mt-4 text-center text-sm text-slate-200">{currentPhoto.caption}</p>
           <div className="mt-4 flex items-center justify-between gap-3">
             <button type="button" aria-label={copy.previous} onClick={() => move(-1)} className="flex h-12 w-14 items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-5 w-5" /></button>

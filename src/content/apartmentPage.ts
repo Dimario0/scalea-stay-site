@@ -1,3 +1,4 @@
+import { apartmentPhoto } from './apartmentPhotos';
 import { APARTMENT_IMAGES } from './apartmentImages.mjs';
 
 export type ApartmentPageLanguage = 'it' | 'pl';
@@ -20,7 +21,6 @@ export const APARTMENT_PAGE_COPY = {
     previous: 'Foto precedente',
     next: 'Foto successiva',
     genericPhoto: 'Appartamento ScaleaStay',
-    photoLabels: ['Soggiorno con cucina', 'Soggiorno', 'Camera da letto', 'Bagno', 'Terrazza privata', 'Dettagli del bagno', 'Cucina e stoviglie'],
     datesCta: 'Chiedi disponibilità e prezzo',
   },
   pl: {
@@ -34,7 +34,6 @@ export const APARTMENT_PAGE_COPY = {
     previous: 'Poprzednie zdjęcie',
     next: 'Następne zdjęcie',
     genericPhoto: 'Apartament ScaleaStay',
-    photoLabels: ['Salon z kuchnią', 'Salon', 'Sypialnia', 'Łazienka', 'Prywatny taras', 'Wyposażenie łazienki', 'Kuchnia i naczynia'],
     datesCta: 'Zapytaj o dostępność i cenę',
   },
 };
@@ -42,8 +41,5 @@ export const APARTMENT_PAGE_COPY = {
 export function getApartmentPhotos(images: string[], language: ApartmentPageLanguage) {
   const valid = images.filter(src => typeof src === 'string' && src.trim());
   const copy = APARTMENT_PAGE_COPY[language];
-  return (valid.length ? valid : APARTMENT_IMAGES).map(src => ({
-    src,
-    caption: copy.photoLabels[APARTMENT_IMAGES.indexOf(src)] || copy.genericPhoto,
-  }));
+  return (valid.length ? valid : APARTMENT_IMAGES).map(src => apartmentPhoto(src, language, copy.genericPhoto));
 }

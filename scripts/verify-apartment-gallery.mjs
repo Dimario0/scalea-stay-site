@@ -38,3 +38,11 @@ for (const route of ['it/appartamento-scalea-vicino-mare', 'pl/apartament-scalea
   assert.equal((html.match(/<dialog\b/g) || []).length, 1, `${route}: keep one gallery dialog`);
 }
 console.log('PASS: IT/PL pages contain all seven photo links, consistent sleeping facts and one form with a mobile anchor');
+
+for (const language of ['ru', 'en', 'it', 'de', 'cs', 'pl']) {
+  const html = readFileSync(new URL(`../dist/${language}/index.html`, import.meta.url), 'utf8');
+  const cover = html.match(/<figure><img src="([^"]+)" alt="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption>/);
+  assert.equal(cover?.[1], APARTMENT_IMAGES[0], `${language}: missing cover image`);
+  assert.notEqual(cover[2], cover[3], `${language}: cover alt must describe more than the caption`);
+}
+console.log('Verified localized cover descriptions in six languages');

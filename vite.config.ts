@@ -13,6 +13,7 @@ import { LocalFactsContent } from './src/components/LocalFacts';
 import { LocalGuideContent } from './src/components/LocalGuide';
 import { STATION_TO_HOME_WALKING_URL, STATION_WALK } from './src/content/arrival';
 import ApartmentWalkingLinks from './src/components/ApartmentWalkingLinks';
+import { apartmentPhoto } from './src/content/apartmentPhotos';
 import { APARTMENT_PAGE_COPY, IT_SEASIDE_INTRO } from './src/content/apartmentPage';
 import tailwindcss from '@tailwindcss/vite';
 import { excursionGuide } from './src/content/excursionGuide';
@@ -438,12 +439,13 @@ const buildConfirmedStaySchema = (language: LanguageCode) => JSON.stringify({
 // Read the same copy as the interactive page so crawlers and guests see the same facts.
 const buildApartmentShell = (language: LanguageCode, includeGallery = false) => {
   const copy = getLongStayCopy(language);
+  const cover = apartmentPhoto(APARTMENTS[0].images[0], language);
   const apartmentPageLink = includeGallery ? null : getApartmentPageLink(language);
   const winterLabel = !includeGallery && language === 'it' ? ITALIAN_HOME.winterLink : getLongStayRoute(language).rentalLink;
   const facts = [...APARTMENT_COPY[language].facts, copy.wifi, copy.heating];
   return `<section id="apartments" style="padding:48px 24px;background:#fff;color:#0f172a"><div style="max-width:960px;margin:auto">
     <h2>${escapeHtml(translate(language, 'ourApartments'))}</h2>
-    <h3>ScaleaStay</h3>${!includeGallery ? `<img src="${escapeHtml(APARTMENTS[0].images[0])}" alt="ScaleaStay" loading="lazy" style="max-width:100%;height:auto;border-radius:20px" />` : ""}${!includeGallery ? `<p>${escapeHtml(copy.apartmentSummary)}</p>` : ""}
+    <h3>ScaleaStay</h3>${!includeGallery ? `<figure><img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt)}" loading="lazy" style="max-width:100%;height:auto;border-radius:20px" /><figcaption>${escapeHtml(cover.caption)}</figcaption></figure>` : ""}${!includeGallery ? `<p>${escapeHtml(copy.apartmentSummary)}</p>` : ""}
     <p>Via Giuseppe Saragat 11 · 87029 Scalea (CS), Italia · CIN: IT078138C2VN4E3MCD</p>
     <ul>${facts.map(fact => `<li>${escapeHtml(fact)}</li>`).join('')}</ul>
     ${includeGallery && (language === 'it' || language === 'pl') ? `
