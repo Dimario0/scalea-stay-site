@@ -64,7 +64,7 @@ const LOCAL_COPY: Record<string, LocalCopy> = {
     publicTransport: 'Общественный транспорт',
     byCar: 'На автомобиле',
     airlinkInfo: 'Официальная информация Airlink',
-    airportNote: 'Аэропорт находится примерно в 120 км от Скалее. Расписание проверяйте на дату поездки.',
+    airportNote: 'Аэропорт находится примерно в 120 км от Скалеи. Расписание проверяйте на дату поездки.',
     airportStepsTitle: 'Как добраться без автомобиля',
     airportStep1: 'Автобус Lamezia Airlink до станции Lamezia Terme Centrale.',
     airportStep2: 'Поезд Trenitalia до Scalea–Santa Domenica Talao.',

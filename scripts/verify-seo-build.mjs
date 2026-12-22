@@ -170,8 +170,18 @@ for (const p of pages) {
   for (const pattern of stalePatterns) if (pattern.test(html)) fail(`${p.file}: stale public copy matched ${pattern}`);
 }
 
-const root = path.join(DIST,'index.html');
-if (!existsSync(root) || !/meta name="robots" content="noindex,follow"/i.test(readFileSync(root,'utf8'))) fail('root index must remain noindex,follow');
+const routing = JSON.parse(readFileSync('wrangler.jsonc', 'utf8')).assets;
+if (routing.not_found_handling !== '404-page' || !existsSync('dist/404.html')) fail('missing Cloudflare 404 page');
+if (existsSync('dist/index.html') || !/^\/\s+\/ru\/\s+30[18]$/.test(readFileSync('dist/_redirects', 'utf8').trim())) fail('expected permanent redirect to /ru/');
+const descriptions = new Set();
+for (const route of ['ru/marshruty-i-pompei', 'en/day-trips-and-pompeii', 'it/escursioni-e-pompei',
+  'de/ausfluege-und-pompeji', 'cs/vylety-a-pompeje', 'pl/wycieczki-i-pompeje']) {
+  const html = readFileSync(`dist/${route}/index.html`, 'utf8');
+  const tags = html.match(/<meta\s+name="description"[^>]*>/gi) || [];
+  const content = tags[0]?.match(/content="([^"]+)"/)?.[1]?.trim();
+  if (tags.length !== 1 || !content || descriptions.has(content)) fail(`${route}: expected one unique description`);
+  descriptions.add(content);
+}
 const sitemapPath = path.join(DIST,'sitemap.xml');
 if (!existsSync(sitemapPath)) fail('missing sitemap.xml');
 else {

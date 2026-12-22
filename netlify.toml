@@ -76,10 +76,3 @@
   to = "/pl/:splat/index.html"
   status = 200
   force = true
-
-# Remaining client-side routes fall back to the SPA.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false

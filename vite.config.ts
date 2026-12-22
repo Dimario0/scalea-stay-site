@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -697,7 +697,8 @@ const seoBuildCleanup = (eventsPreview: boolean): Plugin => ({
     mkdirSync(outputDirectory, { recursive: true });
 
     const builtHtml = readFileSync(rootIndexPath, 'utf8');
-    writeFileSync(rootIndexPath, localizeHtml(builtHtml, 'ru', false), 'utf8');
+    // The root is a permanent HTTP redirect in public/_redirects.
+    unlinkSync(rootIndexPath);
 
     LANGUAGES.forEach((language) => {
       const guideDirectory = outputDirectoryFor(outputDirectory, excursionGuide(language).path);
