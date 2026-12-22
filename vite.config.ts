@@ -11,7 +11,7 @@ import MobileStayInquiry from './src/components/MobileStayInquiry';
 import SeasonalRates from './src/components/SeasonalRates';
 import { LocalFactsContent } from './src/components/LocalFacts';
 import { LocalGuideContent } from './src/components/LocalGuide';
-import { STATION_TO_HOME_WALKING_URL } from './src/content/arrival';
+import { STATION_TO_HOME_WALKING_URL, STATION_WALK } from './src/content/arrival';
 import ApartmentWalkingLinks from './src/components/ApartmentWalkingLinks';
 import { APARTMENT_PAGE_COPY, IT_SEASIDE_INTRO } from './src/content/apartmentPage';
 import tailwindcss from '@tailwindcss/vite';
@@ -153,7 +153,7 @@ const COMMERCIAL_PAGES: CommercialPage[] = [
     language: 'it',
     path: '/it/appartamento-scalea-vicino-mare/',
     title: 'Appartamento a Scalea vicino al mare | ScaleaStay',
-    description: 'Appartamento a Scalea fino a 4 ospiti: spiaggia a circa 500 m, 5–8 minuti a piedi, Wi-Fi, cucina, terrazza e parcheggio. Chiedi disponibilità e prezzo su WhatsApp.',
+    description: 'Appartamento a Scalea fino a 4 ospiti: spiaggia a circa 500 m, 5–8 minuti a piedi, Wi-Fi, cucina, terrazza e parcheggio. Stazione a 550 m (7 min a piedi). Chiedi disponibilità e prezzo su WhatsApp.',
     heroTitle: IT_SEASIDE_INTRO.title,
     heroSubtitle: IT_SEASIDE_INTRO.sleeping,
     cta: 'Verifica le date su WhatsApp',
@@ -162,7 +162,7 @@ const COMMERCIAL_PAGES: CommercialPage[] = [
     language: 'pl',
     path: '/pl/apartament-scalea-blisko-morza/',
     title: 'Apartament w Scalei blisko morza | ScaleaStay',
-    description: 'Apartament w Scalei do 4 gości: plaża około 500 m, 5–8 minut pieszo, Wi-Fi, kuchnia, taras i parking. Zapytaj o wolny termin i cenę przez WhatsApp.',
+    description: 'Apartament w Scalei do 4 gości: plaża około 500 m, 5–8 minut pieszo, Wi-Fi, kuchnia, taras i parking. Dworzec 550 m (7 min pieszo). Zapytaj o wolny termin i cenę przez WhatsApp.',
     heroTitle: 'Apartament w Scalei blisko morza',
     heroSubtitle: 'ScaleaStay to nowoczesny apartament w wygodnej części Scalei. Plaża, Interspar, dworzec i centrum są dostępne pieszo.',
     cta: 'Sprawdź terminy na WhatsApp',
@@ -195,20 +195,20 @@ const GUIDE_PAGES: GuidePage[] = [
     topic: 'no-car',
     path: '/it/scalea-senza-auto/',
     title: 'Scalea senza auto: cosa raggiungere a piedi | ScaleaStay',
-    description: 'Vacanza a Scalea senza usare sempre l’auto: da ScaleaStay spiaggia a circa 500 m (5–8 minuti a piedi), Interspar 230 m, stazione 550 m e centro storico 950 m.',
+    description: 'Vacanza a Scalea senza usare sempre l’auto: da ScaleaStay spiaggia a circa 500 m (5–8 minuti a piedi), Interspar 230 m, stazione 550 m (7 min a piedi) e centro storico 950 m.',
     heroTitle: 'Vacanza a Scalea senza auto: cosa puoi raggiungere a piedi',
     heroSubtitle: 'Da ScaleaStay molte cose utili per la vacanza sono raggiungibili a piedi: mare, supermercato, stazione, centro storico e luoghi per una passeggiata serale.',
-    summary: 'Spiaggia circa 500 m / 5–8 min · Interspar 230 m / ~3 min · stazione 550 m / ~7 min · centro storico 950 m / ~13 min.',
+    summary: 'Spiaggia circa 500 m / 5–8 min · Interspar 230 m / ~3 min · stazione 550 m / 7 min a piedi · centro storico 950 m / ~13 min.',
   },
   {
     language: 'pl',
     topic: 'no-car',
     path: '/pl/scalea-bez-samochodu/',
     title: 'Scalea bez samochodu: co jest blisko pieszo | ScaleaStay',
-    description: 'Wakacje w Scalei bez ciągłego korzystania z auta: od ScaleaStay plaża około 500 m (5–8 minut pieszo), Interspar 230 m, dworzec 550 m i stare miasto 950 m.',
+    description: 'Wakacje w Scalei bez ciągłego korzystania z auta: od ScaleaStay plaża około 500 m (5–8 minut pieszo), Interspar 230 m, dworzec 550 m (7 min pieszo) i stare miasto 950 m.',
     heroTitle: 'Scalea bez samochodu: co jest w zasięgu spaceru',
     heroSubtitle: 'Od ScaleaStay wiele rzeczy potrzebnych podczas urlopu jest dostępnych pieszo: morze, supermarket, dworzec, stare miasto i miejsca na wieczorny spacer.',
-    summary: 'Plaża około 500 m / 5–8 min · Interspar 230 m / ~3 min · dworzec 550 m / ~7 min · stare miasto 950 m / ~13 min.',
+    summary: 'Plaża około 500 m / 5–8 min · Interspar 230 m / ~3 min · dworzec 550 m / 7 min pieszo · stare miasto 950 m / ~13 min.',
   },
 ];
 
@@ -432,6 +432,7 @@ const buildConfirmedStaySchema = (language: LanguageCode) => JSON.stringify({
     addressLocality: 'Scalea', addressRegion: 'Calabria', postalCode: '87029', addressCountry: 'IT',
   },
   amenityFeature: CONFIRMED_AMENITIES,
+  additionalProperty: [{ '@type': 'PropertyValue', name: 'Scalea–Santa Domenica Talao', value: STATION_WALK[language].metric }],
 });
 
 // Read the same copy as the interactive page so crawlers and guests see the same facts.
@@ -494,7 +495,7 @@ const buildPrerenderShell = (language: LanguageCode, eventsPreview = false) => {
         ${renderToStaticMarkup(createElement(LocalFactsContent, { language }))}
         <div id="about">${renderToStaticMarkup(createElement(LocalGuideContent, { language }))}</div>
         ${buildFaqShell(language)}
-        <section id="routes" style="padding:32px 24px;background:#f8fafc;color:#0f172a"><h2>${escapeHtml(content.routesLabel)}</h2><p>Via Giuseppe Saragat 11 · Scalea</p><p><a href="${escapeHtml(STATION_TO_HOME_WALKING_URL)}" target="_blank" rel="noopener noreferrer">Google Maps · Scalea–Santa Domenica Talao → ScaleaStay</a></p></section>
+        <section id="routes" style="padding:32px 24px;background:#f8fafc;color:#0f172a"><h2>${escapeHtml(content.routesLabel)}</h2><p>Via Giuseppe Saragat 11 · Scalea</p><p><a href="${escapeHtml(STATION_TO_HOME_WALKING_URL)}" target="_blank" rel="noopener noreferrer">Google Maps · Scalea–Santa Domenica Talao → ScaleaStay · ${escapeHtml(STATION_WALK[language].metric)}</a></p></section>
         <section id="contact" style="padding:48px 24px;text-align:center">
           <h2>${escapeHtml(translate(language, 'navContact'))}</h2>
           <p>${escapeHtml(getLongStayCopy(language).contactIntro)}</p>
