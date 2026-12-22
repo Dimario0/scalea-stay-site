@@ -172,20 +172,18 @@
         );
       }
     
-      function isLanguageSwitch(signal, href) {
-        var current = window.location.pathname;
-        var target = href || "";
-    
-        return (
-          (
-            /\/(en|cs|it|ru|de|pl)(\/|$)/.test(target) ||
-            /\/(en|cs|it|ru|de|pl)(\/|$)/.test(signal) ||
-            /\b(en|cs|it|ru|de|pl)\b/.test(signal)
-          ) &&
-          target.indexOf(current) === -1
-        );
+      function isLanguageSwitch(href) {
+        // React reports its own selector. Only count real links to another locale here.
+        if (!href) return false;
+        try {
+          var target = new URL(href, window.location.href);
+          var locale = target.pathname.split("/")[1];
+          return target.origin === window.location.origin &&
+            ["en", "cs", "it", "ru", "de", "pl"].includes(locale) &&
+            locale !== document.documentElement.lang;
+        } catch (_) { return false; }
       }
-    
+
       document.addEventListener("click", function (event) {
         var clickable = getClickable(event.target);
         if (!clickable || clickable.hasAttribute("data-analytics-manual")) return;
@@ -206,7 +204,7 @@
           return;
         }
     
-        if (isLanguageSwitch(signal, href)) {
+        if (isLanguageSwitch(href)) {
           sendEvent("language_switch", {
             link_url: href,
             link_text: text,

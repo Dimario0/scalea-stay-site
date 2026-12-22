@@ -161,3 +161,14 @@ test('an anchor on the commercial page is not an apartment transition, while an 
   h.click(destination);
   assert.equal(h.calls.filter(c => c[1] === 'apartment_link_click').length, 1);
 });
+
+test('language selector owns its event, static locale links are counted once', () => {
+  const h = harness();
+  h.activate({ tag: 'button', text: 'Italiano IT' });
+  h.activate({ tag: 'button', text: 'English EN' });
+  h.click('/it/privacy/');
+  h.click('https://example.com/en/');
+  assert.equal(h.calls.length, 0);
+  h.click('/en/');
+  assert.deepEqual(h.calls.map(row => row[1]), ['language_switch']);
+});
