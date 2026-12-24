@@ -302,18 +302,18 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
                   </h3>
                 </div>
 
-                <dl className="grid sm:grid-cols-3 gap-2">
+                <ul className="grid sm:grid-cols-3 gap-2">
                   {copy.guestChoice.primaryDistances.map((item, idx) => {
                     const Icon = PRIMARY_DISTANCE_ICONS[idx];
                     return (
-                      <div
+                      <li
                         key={item.title}
                         className="flex items-start gap-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 px-4 py-3.5"
                       >
                         <div className="w-9 h-9 rounded-xl bg-white text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
                           <Icon className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <div className="min-w-0">
+                        <dl className="min-w-0">
                           <dt className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                             {item.title}
                           </dt>
@@ -325,11 +325,11 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
                               {item.description}
                             </dd>
                           )}
-                        </div>
-                      </div>
+                        </dl>
+                      </li>
                     );
                   })}
-                </dl>
+                </ul>
               </div>
             </div>
 
@@ -357,29 +357,31 @@ export const LocalFactsContent: React.FC<{ language: string }> = ({ language }) 
           </>
         ) : (
           <>
-            <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {copy.facts.map((fact, index) => {
                 const Icon = ICONS[index];
                 return (
-                  <div key={fact.title} className="rounded-[28px] border border-slate-100 bg-white p-6 shadow-sm">
+                  <li key={fact.title} className="rounded-[28px] border border-slate-100 bg-white p-6 shadow-sm">
                     <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <dt className="font-black uppercase tracking-tight text-slate-900 mb-2">
-                      {fact.title}
-                    </dt>
-                    <dd className="text-sm font-black text-indigo-600 leading-relaxed">
-                      {fact.metric}
-                    </dd>
-                    {fact.description && (
-                      <dd className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-500">
-                        {fact.description}
+                    <dl>
+                      <dt className="font-black uppercase tracking-tight text-slate-900 mb-2">
+                        {fact.title}
+                      </dt>
+                      <dd className="text-sm font-black text-indigo-600 leading-relaxed">
+                        {fact.metric}
                       </dd>
-                    )}
-                  </div>
+                      {fact.description && (
+                        <dd className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-500">
+                          {fact.description}
+                        </dd>
+                      )}
+                    </dl>
+                  </li>
                 );
               })}
-            </dl>
+            </ul>
 
             <div className="mt-6 rounded-[28px] border border-slate-100 bg-slate-50/70 p-5 sm:p-6">
               <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">

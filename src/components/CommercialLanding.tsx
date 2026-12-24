@@ -219,7 +219,7 @@ const CommercialLanding: React.FC = () => {
 
             <ApartmentGallery key={supportedLanguage} images={apartment?.images || []} language={supportedLanguage} />
               <div className="mt-6 rounded-2xl bg-slate-50 p-5" data-sleeping-arrangement>
-                <h3 className="mb-3 text-lg text-slate-950">{apartmentPageCopy.sleepingTitle}</h3>
+                <h2 className="sleeping-title mb-3 text-lg text-slate-950">{apartmentPageCopy.sleepingTitle}</h2>
                 <p className="text-sm leading-relaxed text-slate-700">{apartmentPageCopy.bedroom}</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-700">{apartmentPageCopy.livingRoom}</p>
               </div>

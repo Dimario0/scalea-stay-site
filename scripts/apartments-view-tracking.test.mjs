@@ -39,7 +39,7 @@ function harness(initialNodes = [], { withObserver = true } = {}) {
   }
   const document = {
     documentElement: { lang: 'en', clientHeight: 715 },
-    addEventListener() {},
+    addEventListener(name, fn) { if (name === 'click') state.click = fn; },
     querySelectorAll(selector) { state.selectors.push(selector); return state.nodes.slice(); },
   };
   const context = vm.createContext({
@@ -124,4 +124,25 @@ test('fallback without IntersectionObserver ignores detached sections', () => {
   detached.getBoundingClientRect = () => ({ top: 10, bottom: 600, height: 590 });
   const h = harness([detached], { withObserver: false });
   assert.equal(h.events('apartments_section_view').length, 0);
+});
+
+test('contact menu scroll, direct phone and manual link are distinct actions', () => {
+  const { state, events } = harness();
+  function click(href, manual = false) {
+    state.click({ target: {
+      matches: s => s === 'a', closest: () => null,
+      getAttribute: name => name === 'href' ? href : '',
+      hasAttribute: name => manual && name === 'data-analytics-manual',
+      innerText: 'Contact',
+    } });
+  }
+  click('#contact');
+  click('https://scaleastay.com/en#contact');
+  click('https://example.org/#contact');
+  click('tel:+420000000000', true);
+  assert.equal(events('contact_section_open').length, 2);
+  assert.equal(events('contact_click').length, 0);
+  click('tel:+420000000000');
+  click('mailto:test@example.org');
+  assert.deepEqual(events('contact_click').map(e => e.contact_type), ['phone', 'email']);
 });

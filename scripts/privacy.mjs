@@ -154,9 +154,9 @@ export function withConsent(html) {
   const t = labels[lang];
   const link = `<a data-privacy href="/${lang}/privacy/">${t.title}</a>`;
   return html.replace(/<meta charset=[^>]+>/i, '$&<link rel="stylesheet" href="/consent.css"><script defer src="/consent.js"></script>')
-    .replace('</body>', `<footer id="privacy-footer">${link}
+    .replace('</body>', `<div id="privacy-footer" role="region" aria-labelledby="privacy-settings">${link}
 <button type="button" id="privacy-settings" hidden aria-haspopup="dialog">${t.settings}</button>
-<span role="status" id="privacy-error"></span></footer>
+<span role="status" id="privacy-error"></span></div>
 <dialog id="privacy-banner" aria-labelledby="privacy-title" aria-describedby="privacy-detail">
 <h2 id="privacy-title">${t.heading}</h2>
 <p id="privacy-detail">${t.message}</p>${link}

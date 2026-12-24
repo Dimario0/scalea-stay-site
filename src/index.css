@@ -13,7 +13,7 @@
     text-transform: none !important;
   }
 
-  h3 {
+  h3, h2.sleeping-title {
     font-weight: 600 !important;
   }
 
@@ -146,4 +146,12 @@
 }
 @media (max-width: 359px) {
   .site-nav-actions > div > button > svg:first-child { display: none; }
+}
+
+/* Keep the default palette. Respect the visitor's increased contrast setting. */
+@media (prefers-contrast: more) {
+  #weather .text-slate-400, .bg-slate-50 .text-slate-400 { color: #334155 }
+  #weather .opacity-80 { opacity: 1 }
+  #contact .text-slate-500 { color: #cbd5e1 }
+  a.bg-emerald-500.text-white { background-color: #065f46 }
 }

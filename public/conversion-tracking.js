@@ -68,10 +68,12 @@
   function reportFormReady() {
     var page = window.location.pathname.replace(/\/+$/, '') + '/';
     var form = document.querySelector('form[data-stay-inquiry][data-stay-inquiry-tracking="1"]');
-    if (formReadyPages.has(page) || !form) return;
+    if (typeof window.gtag !== 'function' || formReadyPages.has(page) || !form) return;
     formReadyPages.add(page);
     window.gtag?.('event', 'guide_stay_inquiry_ready', parameters(form.getAttribute('data-analytics-source') || 'guide_stay_inquiry', 'form'));
   }
+  // Check only the current form after consent. Never replay previous interactions.
+  document.addEventListener('scaleastay:analytics-enabled', reportFormReady);
   document.addEventListener('scaleastay:stay-inquiry-ready', reportFormReady);
   reportFormReady();
 

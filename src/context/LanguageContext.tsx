@@ -46,7 +46,7 @@ const SEO_BY_LANGUAGE: Record<string, SeoEntry> = {
     locale: 'cs_CZ',
   },
   pl: {
-    title: 'Apartament w Scalei blisko morza | ScaleaStay',
+    title: 'Wakacje w Scalei nad morzem, Kalabria | ScaleaStay',
     description: 'ScaleaStay w Scalei w Kalabrii: nowoczesny apartament z klimatyzacją, parkingiem i wyposażoną kuchnią. Plaża jest około 500 m dalej, zwykle 5–8 minut pieszo. Sprawdź wolne terminy bezpośrednio.',
     locale: 'pl_PL',
   },

@@ -21,7 +21,7 @@ export function renderGuideStayInquiry(language, whatsapp) {
   return `<section class="stay-inquiry" id="guide-stay-inquiry" lang="${language}" aria-labelledby="stay-inquiry-title">
     <div class="stay-inquiry-inner">
       <img src="/images/scaleastay-bedroom-ready.jpg" alt="ScaleaStay" width="800" height="600" loading="lazy">
-      <div class="stay-inquiry-copy"><h2 id="stay-inquiry-title">${c.title}</h2><p>${c.text}</p><p id="stay-inquiry-terms">${c.terms}</p>
+      <div class="stay-inquiry-copy"><h2 id="stay-inquiry-title">${c.title}</h2><p>${c.text}</p><p id="stay-inquiry-terms">${c.terms} · CIN: IT078138C2VN4E3MCD</p>
         <form data-stay-inquiry data-language="${language}" aria-describedby="stay-inquiry-terms">
           <div class="stay-inquiry-fields">
             <label>${c.arrival}<input name="arrival" type="date" required></label>
@@ -50,4 +50,7 @@ export const guideStayInquiryStyles = `<style>
 .stay-inquiry-fallback{font-size:13px;font-weight:500}
 .stay-inquiry input:focus-visible,.stay-inquiry select:focus-visible,.stay-inquiry button:focus-visible,.stay-inquiry a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
 @media(max-width:700px){.stay-inquiry-inner{grid-template-columns:1fr;gap:20px}.stay-inquiry img{max-height:230px;aspect-ratio:4/3}.stay-inquiry-fields{grid-template-columns:1fr 1fr}.stay-inquiry-fields label:last-child{grid-column:1/-1}}
+@media (prefers-contrast: more) {
+  footer.footer, body > footer { color: #cbd5e1 }
+}
 </style>`;

@@ -465,7 +465,7 @@ const GuideLanding: React.FC = () => {
             <div className="rounded-3xl bg-indigo-600 p-6">
               <MapPin className="w-6 h-6 mb-5" />
               <h2 className="text-2xl font-black tracking-tight mb-3">ScaleaStay</h2>
-              <p className="text-indigo-100 text-sm leading-relaxed mb-6">Via Giuseppe Saragat 11 · Scalea · Calabria</p>
+              <p className="text-indigo-100 text-sm leading-relaxed mb-6">Via Giuseppe Saragat 11 · Scalea · Calabria · CIN: IT078138C2VN4E3MCD</p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href={page.commercialPath} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-black text-sm text-indigo-700">
                   {supportedLanguage === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} <ArrowRight className="w-4 h-4" />
