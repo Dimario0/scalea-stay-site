@@ -16,6 +16,7 @@ const PAGE_SPECS = [
   { route: '/it/', expectedLanguage: 'it', indexable: true },
   { route: '/de/', expectedLanguage: 'de', indexable: true },
   { route: '/cs/', expectedLanguage: 'cs', indexable: true },
+  { route: '/pl/', expectedLanguage: 'pl', indexable: true },
 ];
 
 const getArgument = (name, fallback) => {
@@ -318,7 +319,8 @@ const classifyResults = (pages) => {
         page: label,
       });
     }
-    if (!page.indexable && !robots.includes('noindex')) {
+    // After language selection the rendered page is indexable. Check the original entry HTML.
+    if (!page.indexable && raw && !raw.robots.toLowerCase().includes('noindex')) {
       addFinding(taskMap, {
         type: 'ROOT_INDEXING_POLICY',
         priority: 'MEDIUM',

@@ -7,6 +7,8 @@ function install(dir) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) install(file);
     else if (file.endsWith('.html')) {
+      // A visit to / should only count on the final language page.
+      if (file === path.join('dist', 'index.html')) continue;
       let html = readFileSync(file, 'utf8');
       if (!html.includes('</head>')) throw new Error(`Missing head: ${file}`);
       html = withConsent(html);

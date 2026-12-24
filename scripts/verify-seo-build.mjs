@@ -172,7 +172,10 @@ for (const p of pages) {
 
 const routing = JSON.parse(readFileSync('wrangler.jsonc', 'utf8')).assets;
 if (routing.not_found_handling !== '404-page' || !existsSync('dist/404.html')) fail('missing Cloudflare 404 page');
-if (existsSync('dist/index.html') || !/^\/\s+\/ru\/\s+30[18]$/.test(readFileSync('dist/_redirects', 'utf8').trim())) fail('expected permanent redirect to /ru/');
+const entry = readFileSync(path.join(DIST, 'index.html'), 'utf8');
+if (!entry.includes('content="noindex,follow"')) fail('language entry must stay out of the index');
+const redirects = path.join(DIST, '_redirects');
+if (existsSync(redirects) && /^\s*\/\s+\S+/m.test(readFileSync(redirects, 'utf8'))) fail('root must allow language selection');
 const descriptions = new Set();
 for (const route of ['ru/marshruty-i-pompei', 'en/day-trips-and-pompeii', 'it/escursioni-e-pompei',
   'de/ausfluege-und-pompeji', 'cs/vylety-a-pompeje', 'pl/wycieczki-i-pompeje']) {

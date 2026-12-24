@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -685,10 +685,13 @@ const buildEventsHtml = (sourceHtml: string) => {
 
 const outputDirectoryFor = (dist: string, pagePath: string) => path.join(dist, pagePath.replace(/^\//, '').replace(/\/$/, ''));
 
+const languageEntry = () => readFileSync(path.join(__dirname, 'src/language-entry.html'), 'utf8');
+
 const seoBuildCleanup = (eventsPreview: boolean): Plugin => ({
   name: 'scaleastay-seo-build-cleanup',
   enforce: 'pre',
-  transformIndexHtml(html) {
+  transformIndexHtml(html, context) {
+    if (context.server && context.originalUrl?.split('?')[0] === '/') return languageEntry();
     return legacyStructuredDataPatterns.reduce((cleanHtml, pattern) => cleanHtml.replace(pattern, '\n'), html);
   },
   writeBundle() {
@@ -697,8 +700,8 @@ const seoBuildCleanup = (eventsPreview: boolean): Plugin => ({
     mkdirSync(outputDirectory, { recursive: true });
 
     const builtHtml = readFileSync(rootIndexPath, 'utf8');
-    // The root is a permanent HTTP redirect in public/_redirects.
-    unlinkSync(rootIndexPath);
+    // Only the bare domain selects a language. Localized URLs keep their own static HTML.
+    writeFileSync(rootIndexPath, languageEntry(), 'utf8');
 
     LANGUAGES.forEach((language) => {
       const guideDirectory = outputDirectoryFor(outputDirectory, excursionGuide(language).path);

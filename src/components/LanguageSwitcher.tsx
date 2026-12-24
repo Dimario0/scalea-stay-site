@@ -5,6 +5,7 @@ import { Globe, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { LANGUAGES } from '../languages';
 import { trackEvent } from '../analytics';
+import { siteStorage } from '../context/storage';
 
 export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled }) => {
   const { language, setLanguage, currentLanguage } = useLanguage();
@@ -21,6 +22,8 @@ export const LanguageSwitcher: React.FC<{ scrolled?: boolean }> = ({ scrolled })
   const chooseLanguage = (code: string) => {
     if (closing.current) return;
     closeMenu();
+    // Only an explicit choice should override the browser on future visits to /.
+    siteStorage.setItem('scalea_preferred_language', code);
     if (code === language) return;
     trackEvent('language_switch', {
       from_language: language,
