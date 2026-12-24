@@ -12,7 +12,7 @@ const { outputText } = ts.transpileModule(readFileSync('src/components/LanguageS
 
 // Keep the actual button callbacks alive during the dropdown's exit animation.
 function menu(language) {
-  const events = [], navigations = [];
+  const events = [], navigations = [], preferences = [];
   const languages = ['ru', 'en', 'de'].map(code => ({ code, displayCode: code }));
   const mocks = {
     react: { useState: () => [true, () => {}], useRef: current => ({ current }), useEffect() {} },
@@ -21,6 +21,7 @@ function menu(language) {
       setLanguage: code => navigations.push(code),
     }) },
     '../languages': { LANGUAGES: languages },
+    '../context/storage': { siteStorage: { setItem: (...args) => preferences.push(args) } },
     '../analytics': { trackEvent: (...args) => events.push(args) },
   };
   const component = {};
@@ -34,12 +35,13 @@ function menu(language) {
     return node.type === 'button' ? [node] : buttons(node.props.children);
   }
   const options = buttons(tree);
-  return { events, navigations, click: code => options.find(button => button.key === code).props.onClick() };
+  return { events, navigations, preferences, click: code => options.find(button => button.key === code).props.onClick() };
 }
 
 test('choosing the current locale neither navigates nor records a switch', () => {
   const m = menu('ru');
   m.click('ru');
+  assert.deepEqual(m.preferences, [['scalea_preferred_language', 'ru']]);
   assert.deepEqual(m.events, []);
   assert.deepEqual(m.navigations, []);
 });
@@ -51,4 +53,5 @@ test('rapid activations in one menu cause exactly one transition and event', () 
   m.click('ru');
   assert.deepEqual(m.events, [['language_switch', { from_language: 'en', to_language: 'de', page_path: '/en/' }]]);
   assert.deepEqual(m.navigations, ['de']);
+  assert.deepEqual(m.preferences, [['scalea_preferred_language', 'de']]);
 });

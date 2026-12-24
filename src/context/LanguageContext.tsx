@@ -1,4 +1,3 @@
-import { siteStorage } from './storage';
 import React, { createContext, useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ALL_TRANSLATIONS, translate } from '../content/translations';
@@ -87,29 +86,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const pathLang = location.pathname.split('/')[1];
   const language = ALL_TRANSLATIONS[pathLang] ? pathLang : 'ru';
 
-  useEffect(() => {
-    if (!ALL_TRANSLATIONS[pathLang]) {
-      const saved = siteStorage.getItem('scalea_language');
-      const browserLang = navigator.language.split('-')[0];
-
-      let targetLang = 'ru';
-      if (saved && ALL_TRANSLATIONS[saved]) {
-        targetLang = saved;
-      } else if (ALL_TRANSLATIONS[browserLang]) {
-        targetLang = browserLang;
-      }
-
-      const restOfPath = location.pathname === '/' ? '' : location.pathname;
-      navigate(`/${targetLang}${restOfPath}${location.search}${location.hash}`, { replace: true });
-    } else {
-      siteStorage.setItem('scalea_language', pathLang);
-    }
-  }, [pathLang, location.pathname, location.search, location.hash, navigate]);
-
   const setLanguage = (lang: string) => {
     if (!ALL_TRANSLATIONS[lang] || lang === language) return;
-
-    siteStorage.setItem('scalea_language', lang);
 
     if (isCommercialPath(location.pathname)) {
       const commercialTarget = COMMERCIAL_PATHS[lang];

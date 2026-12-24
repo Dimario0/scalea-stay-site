@@ -7,6 +7,12 @@ function verify(dir) {
     if (entry.isDirectory()) verify(file);
     else if (file.endsWith('.html')) {
       const html = readFileSync(file, 'utf8');
+      if (file === path.join('dist', 'index.html')) {
+        if (/conversion-tracking\.js|consent\.js|googletagmanager|google-analytics|\bgtag\s*\(/i.test(html)) {
+          throw new Error('The language selector must not start analytics');
+        }
+        continue;
+      }
       const consent = html.match(/src="\/consent.js"/g) || [];
       if (consent.length !== 1 || html.includes('googletagmanager.com') ||
           html.indexOf('/consent.js') > html.indexOf('/conversion-tracking.js') ||
