@@ -104,7 +104,7 @@ const LOCALIZED_SEO: Record<LanguageCode, LocalizedSeo> = {
     locale: 'cs_CZ',
   },
   pl: {
-    title: 'Apartament w Scalei blisko morza | ScaleaStay',
+    title: 'Wakacje w Scalei nad morzem, Kalabria | ScaleaStay',
     description: 'ScaleaStay w Scalei w Kalabrii: nowoczesny apartament z klimatyzacją, parkingiem i wyposażoną kuchnią. Plaża jest około 500 m dalej, zwykle 5–8 minut pieszo. Sprawdź wolne terminy bezpośrednio.',
     locale: 'pl_PL',
   },
@@ -217,20 +217,6 @@ const legacyStructuredDataPatterns = [
   /\s*<!-- Structured Data: VacationRental -->[\s\S]*?<\/script>\s*/i,
   /\s*<!-- Structured Data: FAQ -->[\s\S]*?<\/script>\s*/i,
 ];
-
-const robotsText = `User-agent: OAI-SearchBot
-Allow: /
-
-# Owner-authorized exception for Gemini grounding and Google model training.
-User-agent: Google-Extended
-Allow: /
-Content-Signal: ai-input=yes, ai-train=yes
-
-User-agent: *
-Allow: /
-
-Sitemap: ${SITE_ORIGIN}/sitemap.xml
-`;
 
 const escapeHtml = (value: string) => value
   .replaceAll('&', '&amp;')
@@ -535,7 +521,7 @@ const buildGuidePrerenderShell = (page: GuidePage) => `    <div id="root" data-p
             <p><a href="/${page.language}/#about" style="color:#c7d2fe">${page.language === "it" ? "← Torna a Scalea" : "← Wróć do Scalei"}</a></p><p style="margin:0 0 24px;color:#a5b4fc;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;">ScaleaStay · Guide · Scalea, Calabria</p>
             <h1 style="margin:0 0 28px;max-width:920px;color:#fff;font:900 clamp(2.5rem,7vw,5.5rem)/.96 system-ui,sans-serif;letter-spacing:-.045em;text-wrap:balance;">${escapeHtml(page.heroTitle)}</h1>
             <p style="max-width:800px;margin:0 0 28px;color:#cbd5e1;font:500 clamp(1rem,2vw,1.3rem)/1.6 system-ui,sans-serif;">${escapeHtml(page.heroSubtitle)}</p>
-            <p style="max-width:820px;margin:0;color:#fff;font:800 1rem/1.7 system-ui,sans-serif;">${escapeHtml(page.summary)}</p><p><a href="${page.language === "it" ? "/it/appartamento-scalea-vicino-mare/" : "/pl/apartament-scalea-blisko-morza/"}" style="color:#c7d2fe">${page.language === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} →</a></p>
+            <p style="max-width:820px;margin:0;color:#fff;font:800 1rem/1.7 system-ui,sans-serif;">${escapeHtml(page.summary)}</p><p><a href="${page.language === "it" ? "/it/appartamento-scalea-vicino-mare/" : "/pl/apartament-scalea-blisko-morza/"}" style="color:#c7d2fe">${page.language === "it" ? "Scopri l’appartamento" : "Zobacz apartament"} →</a> · CIN: IT078138C2VN4E3MCD</p>
           </div>
         </article>
       </main>
@@ -655,7 +641,7 @@ const buildLongStayHtml = (sourceHtml: string, language: LanguageCode) => {
   html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1.0">');
   html = html.replace(/<link rel="preload" as="image"[^>]*>/, `<link rel="preload" as="image" href="${escapeHtml(APARTMENTS[0].images[0])}">`);
   for (const tag of ['og:image', 'twitter:image']) {
-    html = replaceOrInsertHeadTag(html, new RegExp(`<meta property="${tag}" content="[^"]*">`, 'i'), `<meta property="${tag}" content="${escapeHtml(APARTMENTS[0].images[0])}">`);
+    html = replaceOrInsertHeadTag(html, new RegExp(`<meta property="${tag}" content="[^"]*">`, 'i'), `<meta property="${tag}" content="${escapeHtml(new URL(APARTMENTS[0].images[0], SITE_ORIGIN).href)}">`);
   }
   html = html.replace('</head>', `<meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:site_name" content="ScaleaStay"><meta property="og:locale" content="${LOCALIZED_SEO[language].locale}">
@@ -736,7 +722,7 @@ const seoBuildCleanup = (eventsPreview: boolean): Plugin => ({
       writeFileSync(path.join(pageDirectory, 'index.html'), localizeGuideHtml(builtHtml, page), 'utf8');
     });
 
-    writeFileSync(path.join(outputDirectory, 'robots.txt'), robotsText, 'utf8');
+    // Vite copies public/robots.txt verbatim. Keep a single source of crawler policy.
     writeFileSync(path.join(outputDirectory, 'sitemap.xml'), sitemapXml, 'utf8');
   },
 });

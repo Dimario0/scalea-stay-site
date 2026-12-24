@@ -55,6 +55,7 @@
     };
     window.gtag('js', new Date());
     window.gtag('config', measurement);
+    document.dispatchEvent(new CustomEvent('scaleastay:analytics-enabled'));
     if (production) {
       loader = document.createElement('script');
       loader.async = true;

@@ -6,7 +6,7 @@ const references = [
   {
     name: 'La Rondinella Osteria Pop',
     url: 'https://www.la-rondinella.it/osteria-pop/',
-    menu: { it: rondinellaMenuUrl, pl: 'https://larondinella.1menu.it/' },
+    menu: { it: rondinellaMenuUrl, pl: rondinellaMenuUrl },
     it: 'Il sito indica Piazza Spinelli, ai piedi del centro storico. Il menù digitale pubblica proposte à la carte e un percorso degustazione: verifica con il locale cosa è disponibile per la tua serata.',
     pl: 'Strona lokalu wskazuje Piazza Spinelli u podnóża starego miasta. Menu online zawiera dania à la carte i menu degustacyjne; potwierdź z lokalem dostępność na wybrany wieczór.',
     type: 'official',

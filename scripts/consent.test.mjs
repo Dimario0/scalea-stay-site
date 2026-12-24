@@ -22,8 +22,9 @@ function page(hostname, value, blocked = false) {
     getElementById(id) { return nodes[id] ??= { hidden: true, textContent: '{"ru":{}}',
       showModal() { this.open = true; }, close() { this.open = false; } }; },
     querySelectorAll: () => [],
+    dispatchEvent({type}) { events[type] = (events[type] || 0) + 1; },
   };
-  const context = vm.createContext({ window, document, localStorage,
+  const context = vm.createContext({ window, document, localStorage, CustomEvent,
     location: { hostname, pathname: '/ru/', reload: () => reloads++ },
     MutationObserver: class { observe() {} },
   });
@@ -42,12 +43,14 @@ test('only explicit consent on a production host can load GA, once', () => {
     p.click('reject');
     assert.equal(p.localStorage.getItem(), 'no');
     assert.equal(p.loads.length, 0);
+    assert.equal(p.events['scaleastay:analytics-enabled'], undefined);
     p.click('settings');
     p.click('accept');
     p.runAgain();
     p.click('settings');
     p.click('accept');
     assert.equal(p.loads.length, ['scaleastay.com','www.scaleastay.com'].includes(host) ? 1 : 0);
+    assert.equal(p.events['scaleastay:analytics-enabled'], 1);
     assert.deepEqual(Array.from(p.window.dataLayer, row => row[0]), ['js','config']);
     p.window.gtag('event','after');
     assert.equal(p.window.dataLayer.length, 3);

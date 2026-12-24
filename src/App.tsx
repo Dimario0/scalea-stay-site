@@ -191,7 +191,7 @@ const App: React.FC = () => {
       <BackToTop />
       <AdminPanel />
 
-      <div className="bg-slate-900 text-white/60 py-4 px-4 text-center border-t border-white/5">
+      <footer className="bg-slate-900 text-white/60 py-4 px-4 text-center border-t border-white/5">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3">
           <p className="text-[10px] font-bold uppercase tracking-widest">
             {t('designCreditTitle')}
@@ -205,7 +205,7 @@ const App: React.FC = () => {
             {t('designCreditBtn')}
           </a>
         </div>
-      </div>
+      </footer>
     </div>
   );
 };

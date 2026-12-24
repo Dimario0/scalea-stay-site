@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChatMessage } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { trackEvent } from '../analytics';
+import { travelAnswer } from '../content/concierge';
 import { getLongStayCopy } from '../content/longStay';
 
 const getLocalResponse = async (input: string, lang: string): Promise<string> => {
@@ -11,12 +12,12 @@ const getLocalResponse = async (input: string, lang: string): Promise<string> =>
 
   const lowerInput = input.toLowerCase();
 
-  const isSea = /(море|пляж|купат|sea|beach|swim|coast|mare|spiaggia|bagn|meer|strand|schwimm|moř|pláž|koup|morze|plaż|kąp)/i.test(lowerInput);
+  const isSea = /(мор[яюе]|пляж|купат|\bsea\b|beach|swim|coast|\bmare\b|spiagg|meer|strand|schwimm|moř|pláž|morz[aeu]|plaż)/i.test(lowerInput);
   const isShop = /(магазин|супермаркет|продукт|ед[ау]|interspar|покуш|shop|grocery|food|negozi|supermercat|cib|spes|geschäft|essen|einkauf|obchod|jíd|nákup|sklep|zakup|jedzeni|spożyw)/i.test(lowerInput);
-  const isParking = /(парковк|машин|паркинг|park|car|garage|parcheggi|auto|macchin|wagen|aut|vůz|samoch|parking)/i.test(lowerInput);
-  const isAC = /(кондиционер|жарк|ac|air|cool|klima|aria|klimatyz)/i.test(lowerInput);
+  const isParking = /(парковк|машин|паркинг|\bpark|\bcar\b|garage|parcheggi|\bauto\b|macchin|wagen|vůz|samoch)/i.test(lowerInput);
+  const isAC = /(кондиционер|жарк|\ba\/?c\b|\bair[ -]?con|\bcooling\b|klima|aria condizionata|condizionator)/i.test(lowerInput);
   const isWiFi = /(wi[-‑– ]?fi|wifi|интернет|вайфай|вай-фай|internet|wlan)/i.test(lowerInput);
-  const isBooking = /(цен|бронь|бронирова|дат[аы]|свободн|available|price|book|cost|reserv|prezz|prenot|disponibil|tariff|preis|datum|termin|verfügbar|cen|voln|dostupn|kolik|cena|rezerw|termin|dostępn|woln)/i.test(lowerInput);
+  const isBooking = /(цен|сколько стоит|стоимост|бронь|бронирова|дат[аы]|свободн|availab|price|book|\bcost|reserv|prezz|prenot|disponibil|tariff|preis|kostet|datum|termin|verfügbar|\bcen[ayěęu]?(?!\p{L})|voln|dostupn|kolik stojí|ile kosztuje|rezerw|dostępn|woln)/iu.test(lowerInput);
 
   if (isWiFi) {
     const asksAboutSpeed = /(скорост|быстр|стабил|работ|виде|speed|fast|stabl|work|video|veloc|lavor|schnell|geschwindigkeit|arbeit|rychl|prác|prędko|szybk|prac)/i.test(lowerInput);
@@ -31,7 +32,10 @@ const getLocalResponse = async (input: string, lang: string): Promise<string> =>
     return `${answer} https://wa.me/420774620060`;
   }
 
-  if (isBooking) {
+  const travel = travelAnswer(lowerInput, lang);
+  if (travel) return travel;
+
+  if (isBooking && !isAC && !isParking) {
     switch (lang) {
       case 'ru': return "Я не вижу календарь в реальном времени. Напишите владельцу в WhatsApp — он быстро проверит свободные даты и условия бронирования. https://wa.me/420774620060";
       case 'en': return "I cannot see the live calendar. Message the owner on WhatsApp to quickly check availability and booking conditions. https://wa.me/420774620060";

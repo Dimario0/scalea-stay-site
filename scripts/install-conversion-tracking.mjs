@@ -12,6 +12,9 @@ function install(dir) {
       let html = readFileSync(file, 'utf8');
       if (!html.includes('</head>')) throw new Error(`Missing head: ${file}`);
       html = withConsent(html);
+      if (/<a\b[^>]*\shreflang=/i.test(html) && !html.includes('src="/language-preference.js"')) {
+        html = html.replace('</head>', '<script defer src="/language-preference.js"></script></head>');
+      }
       if (!html.includes('src="/conversion-tracking.js"')) {
         html = html.replace('</head>', `${script}</head>`);
       }

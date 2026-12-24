@@ -68,7 +68,7 @@ const ApartmentCard: React.FC<Props> = ({ apartment, onSelectBeach }) => {
                 src={src}
                 className="w-full h-full object-cover flex-shrink-0"
                 alt={alt}
-                loading={idx === currentImg || idx === (currentImg + 1) % displayImages.length || idx === (currentImg + displayImages.length - 1) % displayImages.length ? 'eager' : 'lazy'}
+                loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
               />

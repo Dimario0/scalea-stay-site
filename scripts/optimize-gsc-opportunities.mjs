@@ -254,6 +254,9 @@ const html = `<!doctype html>
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     .card{min-height:275px;padding:30px;border-radius:28px;background:#f8fafc;border:1px solid #e2e8f0;box-shadow:0 12px 35px rgba(15,23,42,.04)}
     .num{font-size:12px;font-weight:900;letter-spacing:.22em;color:#6366f1}
+    @media (prefers-contrast: more) {
+      .section-head .kicker, article .num { color: #3730a3 }
+    }
     .card h2{font-size:23px;line-height:1.12;letter-spacing:-.025em;margin:18px 0 13px;color:#0f172a}
     .card p{margin:0;color:#64748b;font-size:15px;line-height:1.72;font-weight:500}
     .note{margin-top:22px;padding:23px 26px;border-radius:24px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:14px;line-height:1.7;font-weight:700}
@@ -333,7 +336,7 @@ ${guideStayInquiryStyles}${foodGuideReferenceStyles}<script defer src="/stay-inq
         <span style="color:white">Scalea<span>Stay</span></span>
       </a>
       <div class="nav-actions">
-        <a class="lang" href="/pl/gdzie-zjesc-scalea/">PL</a>
+        <a class="lang" lang="pl" hreflang="pl" href="/pl/gdzie-zjesc-scalea/">PL</a>
         <a class="nav-cta" href="${whatsapp}" rel="noopener">WhatsApp</a>
       </div>
     </div>

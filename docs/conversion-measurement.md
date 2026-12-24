@@ -2,6 +2,11 @@
 
 ## Events after this change
 
+- `contact_section_open` records navigation to the contact section of the current page. Exclude it from contact totals.
+- `contact_click` records the phone or email link. The floating phone button retains its own `floating_phone_button` type. Historical counts may include menu scrolling. A phone click cannot confirm that a call connected.
+- `guide_stay_inquiry_ready` records a working form once per page when analytics are allowed, including when consent comes after the form loaded. No earlier actions are replayed. A ready form says nothing about views or submissions.
+
+
 - `whatsapp_click`: one event per link activation, including React pages, static guides and long-stay pages. Records page, language, placement (`source`) and `tracking_version: 2`. It is an outbound click, not a sent message, unique person, confirmed inquiry or booking.
 - `apartment_link_click`: an internal transition toward apartment information. Use page and source to assess whether guide readers show interest in accommodation. Not a lead.
 - `booking_link_click` records activation of a link to the ScaleaStay property on Booking.com or Airbnb. The destination contains the canonical property URL. The event measures the click, and a completed reservation requires separate confirmation.

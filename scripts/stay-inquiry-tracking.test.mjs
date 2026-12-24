@@ -7,7 +7,7 @@ const tracker = readFileSync('public/conversion-tracking.js', 'utf8');
 const inquiry = readFileSync('public/stay-inquiry.js', 'utf8');
 const FORM_CLICK = 'guide_stay_inquiry_whatsapp_click';
 
-function harness(language = 'it', formFirst = true, { source = 'guide_stay_inquiry', path = '/it/spiagge-scalea/', mounted = true, monthly = false, includeTracker = true, openResult = null } = {}) {
+function harness(language = 'it', formFirst = true, { source = 'guide_stay_inquiry', path = '/it/spiagge-scalea/', mounted = true, consent = true, monthly = false, includeTracker = true, openResult = null } = {}) {
   const calls = [], handlers = new Map(), submitted = [];
   const field = value => ({ value, validationMessage: '', addEventListener() {},
     setCustomValidity(message) { this.validationMessage = message; } });
@@ -33,6 +33,7 @@ function harness(language = 'it', formFirst = true, { source = 'guide_stay_inqui
   const window = { location: { href: 'https://scaleastay.com' + path,
     origin: 'https://scaleastay.com', pathname: path }, gtag: (...args) => calls.push(args),
     open(url, target, features) { navigations.push({ url, target, features }); return openResult; } };
+  if (!consent) delete window.gtag;
   const document = {
     documentElement: { lang: language },
     querySelectorAll: () => active ? [form] : [],
@@ -214,4 +215,17 @@ test('form tracking notification ignores unrelated targets, uninitialized forms 
   unknown.submit();
   assert.equal(unknown.navigations.length, 1, 'an unknown tracking source must not prevent WhatsApp navigation');
   assert.equal(unknown.calls.length, beforeSubmit);
+});
+
+test('delayed analytics consent measures the current form once, without replaying prior clicks', () => {
+  for (const formFirst of [true, false]) {
+    const { context, calls, direct } = harness('it', formFirst, { consent: false });
+    direct();
+    assert.equal(calls.length, 0);
+    context.window.gtag = (...args) => calls.push(args);
+    for (const type of ['scaleastay:analytics-enabled', 'scaleastay:stay-inquiry-ready', 'scaleastay:analytics-enabled']) {
+      context.document.dispatchEvent({ type });
+    }
+    assert.deepEqual(calls.map(c => c[1]), ['guide_stay_inquiry_ready']);
+  }
 });
