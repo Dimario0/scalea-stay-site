@@ -24,6 +24,7 @@ export interface Review {
 export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
+  showWhatsApp?: boolean;
 }
 
 export interface DayForecast {
