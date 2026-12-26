@@ -67,7 +67,14 @@ const FAQ_COPY: Record<string, {
   },
 };
 
-export const getFaqItems = (language: string) => {
+type FaqItem = {
+  id?: string;
+  q: string;
+  a: string;
+  link?: { href: string; label: string };
+};
+
+export const getFaqItems = (language: string): FaqItem[] => {
   const copy = FAQ_COPY[language] || FAQ_COPY.ru;
   const t = (key: string) => translate(language, key);
   return [
@@ -84,10 +91,16 @@ export const getFaqItems = (language: string) => {
 };
 
 // Commercial pages have no Routes section; keep their location answer self-contained.
-const COMMERCIAL_TRAVEL_FAQ = {
+const COMMERCIAL_TRAVEL_FAQ: Record<'it' | 'pl', FaqItem[]> = {
   it: [
     { q: 'Quanto dista la spiaggia?', a: 'La spiaggia più vicina è a circa 500 m, normalmente 5–8 minuti a piedi. ScaleaStay si trova in Via Giuseppe Saragat 11, Scalea.' },
     { q: 'Si può arrivare in treno?', a: 'Sì. La stazione Scalea–Santa Domenica Talao dista 550 m (7 minuti a piedi).' },
+    {
+      id: 'faq-senza-auto',
+      q: 'Si può soggiornare in quattro a Scalea senza auto?',
+      a: 'Sì. ScaleaStay può ospitare fino a 4 persone. La spiaggia dista circa 500 m (5–8 minuti a piedi), la stazione 550 m e il supermercato Interspar 230 m.',
+      link: { href: '/it/scalea-senza-auto/', label: 'Scopri Scalea senza auto' },
+    },
   ],
   pl: [
     { q: 'Jak daleko jest do plaży?', a: 'Najbliższa plaża znajduje się około 500 m od apartamentu — zwykle 5–8 minut pieszo. ScaleaStay mieści się przy Via Giuseppe Saragat 11 w Scalei.' },
@@ -96,11 +109,11 @@ const COMMERCIAL_TRAVEL_FAQ = {
 };
 
 export const getCommercialFaqItems = (language: 'it' | 'pl') => {
-  const [beach, train] = COMMERCIAL_TRAVEL_FAQ[language];
+  const [beach, ...travelQuestions] = COMMERCIAL_TRAVEL_FAQ[language];
   const sleeping = APARTMENT_PAGE_COPY[language];
   return [...getFaqItems(language).map(item => {
     if (item.q === translate(language, 'faqQ1')) return beach;
     if (item.q === translate(language, 'faqQ7')) return { ...item, a: `${item.a} ${sleeping.bedroom} ${sleeping.livingRoom}` };
     return item;
-  }), train];
+  }), ...travelQuestions];
 };

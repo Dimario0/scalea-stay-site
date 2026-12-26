@@ -101,13 +101,26 @@ for (const p of pages) {
     const schemaSource = html.match(/<script id="prerender-faq-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     try {
       const faq = JSON.parse(schemaSource || 'null');
-      if (!faq || faq.inLanguage !== p.lang || faq.mainEntity?.length !== (commercial ? 12 : 11) || faq.url !== `${p.canonical}#faq`) {
+      const italianApartment = commercial && p.lang === 'it';
+      const expectedCount = italianApartment ? 13 : commercial ? 12 : 11;
+      if (!faq || faq.inLanguage !== p.lang || faq.mainEntity?.length !== expectedCount || faq.url !== `${p.canonical}#faq`) {
         fail(`${p.file}: missing or incomplete localized FAQ schema`);
       } else {
         const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
         for (const item of faq.mainEntity) {
           if (!body.includes(`<summary data-faq-question style="cursor:pointer;font-weight:700">${escape(item.name)}</summary>`) || !body.includes(`<p>${escape(item.acceptedAnswer.text)}</p>`)) {
             fail(`${p.file}: FAQ schema and initial visible content disagree: ${item.name}`);
+          }
+        }
+        const question = 'Si può soggiornare in quattro a Scalea senza auto?';
+        const answers = faq.mainEntity.filter(item => item.name === question);
+        if (answers.length !== (italianApartment ? 1 : 0)) {
+          fail(`${p.file}: the Italian car-free FAQ must appear only on the Italian apartment page`);
+        }
+        if (italianApartment) {
+          const card = body.match(/<details\b[^>]*>[\s\S]*?<\/details>/g)?.find(block => block.includes(question));
+          if (!card?.includes('id="faq-senza-auto"') || !card.includes('<a href="/it/scalea-senza-auto/">Scopri Scalea senza auto')) {
+            fail(`${p.file}: missing walking guide link in the car-free FAQ`);
           }
         }
       }

@@ -446,7 +446,11 @@ const buildApartmentShell = (language: LanguageCode, includeGallery = false) => 
 
 const buildFaqShell = (language: LanguageCode, items = getFaqItems(language)) => `<section id="faq" style="padding:48px 24px;background:#fff;color:#0f172a"><div style="max-width:960px;margin:auto">
   <h2>${escapeHtml(translate(language, 'faqTitle'))}</h2>
-  ${items.map(({ q, a }) => `<details style="padding:16px 0;border-bottom:1px solid #e2e8f0"><summary data-faq-question style="cursor:pointer;font-weight:700">${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
+  ${items.map(({ id, q, a, link }) => {
+    const anchor = id ? ` id="${escapeHtml(id)}"` : '';
+    const guide = link ? `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)} <span aria-hidden="true">→</span></a>` : '';
+    return `<details${anchor} style="padding:16px 0;border-bottom:1px solid #e2e8f0"><summary data-faq-question style="cursor:pointer;font-weight:700">${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p>${guide}</details>`;
+  }).join('')}
 </div></section>`;
 
 const buildFaqSchema = (language: LanguageCode, pagePath = `/${language}/`, items = getFaqItems(language)) => JSON.stringify({
