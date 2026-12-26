@@ -1,7 +1,6 @@
 import React from 'react';
 import { translate } from '../content/translations';
 import { CONTACT_INFO } from '../constants';
-import { getLongStayCopy } from '../content/longStay';
 import { MONTHLY_RATES, RATE_YEAR, getRatesCopy, groupMonthlyRates, formatRatePeriod } from '../content/seasonalRates';
 import { getLongStayRoute } from '../content/longStayRoutes';
 
@@ -31,7 +30,7 @@ const SeasonalRates: React.FC<{ language: string }> = ({ language }) => {
             ))}
           </tbody>
         </table>
-        <a className="rates-contact" href={CONTACT_INFO.whatsappLink(getLongStayCopy(language).inquiry)} target="_blank" rel="noopener noreferrer" data-analytics-source="rates_2027_question">{copy.contact} <span aria-hidden="true">→</span></a>
+        <a className="rates-contact" href={CONTACT_INFO.whatsappLink(copy.inquiry)} target="_blank" rel="noopener noreferrer" data-analytics-source="rates_2027_question">{copy.contact} <span aria-hidden="true">→</span></a>
         <p className="rates-winter"><a href={getLongStayRoute(language).path}>{copy.winterNote} →</a> · <a href="#faq">{translate(language, "navFaq")} →</a></p>
       </div>
     </section>

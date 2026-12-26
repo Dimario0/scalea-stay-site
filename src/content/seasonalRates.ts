@@ -36,8 +36,30 @@ export type RatesCopy = {
   closedTitle: string;
   closedText: string;
   contact: string;
+  inquiry: string;
   winterNote: string;
 };
+
+function ratesInquiry(
+  greeting: string,
+  intro: string,
+  [arrival, departure, guests]: [string, string, string],
+  question: string,
+  thanks: string,
+): string {
+  return [
+    `${greeting} 👋`,
+    intro,
+    '',
+    `📅 ${arrival}:`,
+    `📅 ${departure}:`,
+    `👥 ${guests}:`,
+    '',
+    question,
+    '',
+    thanks,
+  ].join('\n');
+}
 
 const COPY: Record<string, RatesCopy> = {
   ru: {
@@ -49,6 +71,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'Свободные даты нужно подтвердить',
     closedText: 'Онлайн-бронирование пока недоступно. Уточните свободные даты и стоимость вашего проживания у владельца в WhatsApp. Запрос не является подтверждённой бронью.',
     contact: 'Уточнить даты в WhatsApp',
+    inquiry: ratesInquiry(
+      'Здравствуйте!',
+      'Меня заинтересовали апартаменты ScaleaStay на сайте scaleastay.com.',
+      ['Заезд', 'Выезд', 'Количество гостей'],
+      'Подскажите, пожалуйста, свободны ли эти даты и какова окончательная стоимость за весь период проживания?',
+      'Спасибо!',
+    ),
     winterNote: 'Зимняя аренда: подробные условия',
   },
   en: {
@@ -60,6 +89,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'Please confirm available dates',
     closedText: 'Online booking is not available yet. Contact the owner on WhatsApp to confirm availability and the price for your stay. An enquiry is not a confirmed reservation.',
     contact: 'Ask about dates on WhatsApp',
+    inquiry: ratesInquiry(
+      'Hello!',
+      'I’m interested in the ScaleaStay apartment I saw on scaleastay.com.',
+      ['Check-in', 'Check-out', 'Number of guests'],
+      'Could you please confirm whether the apartment is available for these dates and what the total price would be for the entire stay?',
+      'Thank you!',
+    ),
     winterNote: 'Winter monthly rental: terms',
   },
   it: {
@@ -71,6 +107,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'La disponibilità va confermata',
     closedText: 'La prenotazione online non è ancora disponibile. Chiedi al proprietario su WhatsApp la disponibilità e il prezzo del tuo soggiorno. Una richiesta non è una prenotazione confermata.',
     contact: 'Chiedi disponibilità su WhatsApp',
+    inquiry: ratesInquiry(
+      'Buongiorno!',
+      'Mi interessa l’appartamento ScaleaStay che ho visto su scaleastay.com.',
+      ['Arrivo', 'Partenza', 'Numero di ospiti'],
+      'Potreste dirmi se l’appartamento è disponibile per queste date e qual è il prezzo finale per l’intero soggiorno?',
+      'Grazie!',
+    ),
     winterNote: 'Affitto mensile invernale: condizioni',
   },
   de: {
@@ -82,6 +125,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'Bitte verfügbare Termine bestätigen lassen',
     closedText: 'Onlinebuchungen sind noch nicht möglich. Fragen Sie den Eigentümer per WhatsApp nach Verfügbarkeit und Preis für Ihren Aufenthalt. Eine Anfrage ist keine bestätigte Reservierung.',
     contact: 'Termine per WhatsApp anfragen',
+    inquiry: ratesInquiry(
+      'Guten Tag!',
+      'Ich interessiere mich für die Ferienwohnung ScaleaStay auf scaleastay.com.',
+      ['Anreise', 'Abreise', 'Anzahl der Gäste'],
+      'Könnten Sie mir bitte sagen, ob die Wohnung in diesem Zeitraum frei ist und wie hoch der Endpreis für den gesamten Aufenthalt wäre?',
+      'Vielen Dank!',
+    ),
     winterNote: 'Wintermiete: Bedingungen',
   },
   cs: {
@@ -93,6 +143,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'Dostupnost termínu je třeba potvrdit',
     closedText: 'Online rezervace zatím nejsou dostupné. Dostupnost a cenu pobytu si ověřte u majitele přes WhatsApp. Poptávka není potvrzenou rezervací.',
     contact: 'Ověřit termín přes WhatsApp',
+    inquiry: ratesInquiry(
+      'Dobrý den!',
+      'Na webu scaleastay.com mě zaujal apartmán ScaleaStay.',
+      ['Příjezd', 'Odjezd', 'Počet hostů'],
+      'Můžete mi prosím napsat, zda je apartmán v tomto termínu volný a jaká by byla konečná cena za celý pobyt?',
+      'Děkuji!',
+    ),
     winterNote: 'Zimní měsíční pronájem: podmínky',
   },
   pl: {
@@ -104,6 +161,13 @@ const COPY: Record<string, RatesCopy> = {
     closedTitle: 'Dostępność terminu wymaga potwierdzenia',
     closedText: 'Rezerwacja online nie jest jeszcze dostępna. Potwierdź dostępność i cenę pobytu u właściciela przez WhatsApp. Zapytanie nie jest potwierdzoną rezerwacją.',
     contact: 'Zapytaj o termin przez WhatsApp',
+    inquiry: ratesInquiry(
+      'Dzień dobry!',
+      'Na stronie scaleastay.com zainteresował mnie apartament ScaleaStay.',
+      ['Data przyjazdu', 'Data wyjazdu', 'Liczba gości'],
+      'Czy apartament jest dostępny w tym terminie? Jaka byłaby ostateczna cena za cały pobyt?',
+      'Dziękuję!',
+    ),
     winterNote: 'Zimowy wynajem miesięczny: warunki',
   },
 };

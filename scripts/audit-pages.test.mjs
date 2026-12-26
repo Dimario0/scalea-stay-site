@@ -9,6 +9,34 @@ const listed = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)
   .map(([, url]) => new URL(url).pathname).filter(path => path !== '/');
 const paths = [...new Set([...listed, ...languages.map(lang => '/' + lang + '/privacy/')])];
 
+test('only the rates button carries the localized three-field WhatsApp inquiry', () => {
+  const fields = {
+    ru: ['Заезд', 'Выезд', 'Количество гостей'],
+    en: ['Check-in', 'Check-out', 'Number of guests'],
+    it: ['Arrivo', 'Partenza', 'Numero di ospiti'],
+    de: ['Anreise', 'Abreise', 'Anzahl der Gäste'],
+    cs: ['Příjezd', 'Odjezd', 'Počet hostů'],
+    pl: ['Data przyjazdu', 'Data wyjazdu', 'Liczba gości'],
+  };
+  const pages = [...languages.map(lang => `/${lang}/`), '/it/appartamento-scalea-vicino-mare/', '/pl/apartament-scalea-blisko-morza/'];
+  for (const path of pages) {
+    const [arrival, departure, guests] = fields[path.split('/')[1]];
+    const links = read(path).match(/<a\b[^>]*href="https:\/\/wa\.me\/[^>]*>/g) ?? [];
+    const buttons = links.filter(link => link.includes('data-analytics-source="rates_2027_question"'));
+    assert.equal(buttons.length, 1, path);
+    const url = new URL(buttons[0].match(/href="([^"]+)"/)[1]);
+    assert.equal(url.pathname, '/420774620060', path);
+    const parts = url.searchParams.get('text').split('\n\n');
+    assert.equal(parts.length, 4, path);
+    assert.match(parts[0], /👋\n/, path);
+    assert.ok(parts[0].includes('ScaleaStay') && parts[0].includes('scaleastay.com'), path);
+    assert.equal(parts[1], `📅 ${arrival}:\n📅 ${departure}:\n👥 ${guests}:`, path);
+    assert.match(parts[2], /\?$/, path);
+    assert.ok(parts[3].trim(), path);
+    assert.equal(links.filter(link => link.includes(url.search)).length, 1, path);
+  }
+});
+
 test('the six locales allow zoom and offer explicit language controls on standalone pages', () => {
   const versions = new Set(), staticPages = [];
   for (const path of paths) {
