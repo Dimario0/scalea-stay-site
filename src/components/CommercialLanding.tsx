@@ -328,9 +328,18 @@ const CommercialLanding: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-black tracking-tighter text-center mb-8">{copy.faqTitle}</h2>
             <div className="space-y-3">
               {faqItems.map((item) => (
-                <div key={item.q} className="rounded-2xl border border-slate-100 p-5 sm:p-6">
-                  <h3 className="font-black text-slate-950 mb-2">{item.q}</h3>
+                <div key={item.q} id={item.id} className="rounded-2xl border border-slate-100 p-5 sm:p-6">
+                  <h3 className={`font-black text-slate-950 mb-2${item.link ? ' hyphens-none text-balance' : ''}`}>{item.q}</h3>
                   <p className="text-slate-600 leading-relaxed">{item.a}</p>
+                  {item.link && (
+                    <a
+                      href={item.link.href}
+                      className="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-indigo-700 hover:text-indigo-900 focus-visible:outline-offset-4"
+                    >
+                      <span className="underline underline-offset-4">{item.link.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
