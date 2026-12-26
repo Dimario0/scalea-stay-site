@@ -48,12 +48,12 @@ function ratesInquiry(
   thanks: string,
 ): string {
   return [
-    `${greeting} 👋`,
+    greeting,
     intro,
     '',
-    `📅 ${arrival}:`,
-    `📅 ${departure}:`,
-    `👥 ${guests}:`,
+    `${arrival}:`,
+    `${departure}:`,
+    `${guests}:`,
     '',
     question,
     '',
