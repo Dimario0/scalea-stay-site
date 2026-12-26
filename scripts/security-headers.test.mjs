@@ -10,10 +10,10 @@ test('all paths enforce framing and script restrictions in the published header 
   assert.match(headers, /script-src-attr 'none';/);
   assert.match(headers, /script-src 'self' /);
   assert.doesNotMatch(headers, /unsafe-|report-only|data:|blob:|\*\./i);
-  const production = process.env.CONTEXT === 'production';
-  assert.equal(headers.includes('https://www.googletagmanager.com/gtag/js'), production);
   const hashes = new Set();
   const pages = readdirSync('dist', { recursive: true }).filter(path => path.endsWith('.html'));
+  const production = (process.env.CONTEXT || 'production') === 'production' && !pages.includes('it/eventi-scalea/index.html');
+  assert.equal(headers.includes('https://www.googletagmanager.com/gtag/js'), production);
   for (const file of pages) {
     const used = checkPage(readFileSync('dist/' + file, 'utf8'), file);
     for (const hash of used) hashes.add("'sha256-" + hash + "'");
@@ -30,10 +30,18 @@ test('all paths enforce framing and script restrictions in the published header 
 
 test('only the production consent loader needs the Google script entry', () => {
   const url = 'https://www.googletagmanager.com/gtag/js';
-  for (const context of ['deploy-preview', 'branch-deploy', 'production']) {
+  for (const context of ['deploy-preview', 'branch-deploy', 'dev', 'production']) {
     const policy = securityHeaders(new Set(), context);
     assert.equal(policy.includes(url), context === 'production');
     assert.doesNotMatch(policy.replace(url, ''), /https?:|unsafe-/);
+  }
+});
+
+test('plain npm run build preserves the production script policy without Netlify variables', () => {
+  const hashes = new Set();
+  for (const context of [undefined, '']) {
+    assert.equal(securityHeaders(hashes, context), securityHeaders(hashes, 'production'));
+    assert.equal(securityHeaders(hashes, context, true), securityHeaders(hashes, 'deploy-preview'));
   }
 });
 
