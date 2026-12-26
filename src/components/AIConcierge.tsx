@@ -1,12 +1,17 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ChatMessage } from '../types';
+import { CONTACT_INFO } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 import { trackEvent } from '../analytics';
 import { travelAnswer } from '../content/concierge';
 import { getLongStayCopy } from '../content/longStay';
 
-const getLocalResponse = async (input: string, lang: string): Promise<string> => {
+// Links never come from the chat transcript. The reply only requests a contact button.
+const ownerWhatsApp = `https://wa.me/${CONTACT_INFO.phone}`;
+const withContact = (content: string) => ({ content, showWhatsApp: true });
+
+const getLocalResponse = async (input: string, lang: string): Promise<string | ReturnType<typeof withContact>> => {
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 800));
 
@@ -22,14 +27,14 @@ const getLocalResponse = async (input: string, lang: string): Promise<string> =>
   if (isWiFi) {
     const asksAboutSpeed = /(скорост|быстр|стабил|работ|виде|speed|fast|stabl|work|video|veloc|lavor|schnell|geschwindigkeit|arbeit|rychl|prác|prędko|szybk|prac)/i.test(lowerInput);
     const answer = asksAboutSpeed ? getLongStayCopy(lang).speedAnswer : getLongStayCopy(lang).faq[0].a;
-    return `${answer} https://wa.me/420774620060`;
+    return withContact(answer);
   }
 
   const isHeating = /(отоплен|обогрев|heating|riscaldament|heizung|topen|vytáp|ogrzew)/i.test(lowerInput);
   const isLongStay = /(несезон|зимов|месяц|длительн|off.?season|long.?stay|month|mensil|mese|mesi|fuori stagione|monat|langzeit|neben.?saison|mimo sez|měsíc|dlouhodob|miesiąc|miesięcz|długotermin|poza sezon)/i.test(lowerInput);
   if (isHeating || isLongStay) {
     const answer = getLongStayCopy(lang).faq[isHeating ? 1 : 2].a;
-    return `${answer} https://wa.me/420774620060`;
+    return withContact(answer);
   }
 
   const travel = travelAnswer(lowerInput, lang);
@@ -37,13 +42,13 @@ const getLocalResponse = async (input: string, lang: string): Promise<string> =>
 
   if (isBooking && !isAC && !isParking) {
     switch (lang) {
-      case 'ru': return "Я не вижу календарь в реальном времени. Напишите владельцу в WhatsApp — он быстро проверит свободные даты и условия бронирования. https://wa.me/420774620060";
-      case 'en': return "I cannot see the live calendar. Message the owner on WhatsApp to quickly check availability and booking conditions. https://wa.me/420774620060";
-      case 'it': return "Non vedo il calendario in tempo reale. Scrivi al proprietario su WhatsApp per verificare rapidamente disponibilità e condizioni di prenotazione. https://wa.me/420774620060";
-      case 'de': return "Ich kann den Kalender nicht in Echtzeit sehen. Schreiben Sie dem Eigentümer auf WhatsApp, um freie Termine und Buchungsbedingungen schnell zu prüfen. https://wa.me/420774620060";
-      case 'cs': return "Nevidím kalendář v reálném čase. Napište majiteli na WhatsApp a rychle ověříte dostupnost a podmínky rezervace. https://wa.me/420774620060";
-      case 'pl': return "Nie widzę kalendarza w czasie rzeczywistym. Napisz do właściciela na WhatsAppie — szybko sprawdzi wolne terminy i warunki rezerwacji. https://wa.me/420774620060";
-      default: return "I cannot see the live calendar. Message the owner on WhatsApp to quickly check availability and booking conditions. https://wa.me/420774620060";
+      case 'ru': return withContact("Я не вижу календарь в реальном времени. Напишите владельцу в WhatsApp — он быстро проверит свободные даты и условия бронирования.");
+      case 'en': return withContact("I cannot see the live calendar. Message the owner on WhatsApp to quickly check availability and booking conditions.");
+      case 'it': return withContact("Non vedo il calendario in tempo reale. Scrivi al proprietario su WhatsApp per verificare rapidamente disponibilità e condizioni di prenotazione.");
+      case 'de': return withContact("Ich kann den Kalender nicht in Echtzeit sehen. Schreiben Sie dem Eigentümer auf WhatsApp, um freie Termine und Buchungsbedingungen schnell zu prüfen.");
+      case 'cs': return withContact("Nevidím kalendář v reálném čase. Napište majiteli na WhatsApp a rychle ověříte dostupnost a podmínky rezervace.");
+      case 'pl': return withContact("Nie widzę kalendarza w czasie rzeczywistym. Napisz do właściciela na WhatsAppie — szybko sprawdzi wolne terminy i warunki rezerwacji.");
+      default: return withContact("I cannot see the live calendar. Message the owner on WhatsApp to quickly check availability and booking conditions.");
     }
   }
 
@@ -96,13 +101,13 @@ const getLocalResponse = async (input: string, lang: string): Promise<string> =>
   }
 
   switch (lang) {
-    case 'ru': return "Я могу подсказать про расположение, море, парковку, Interspar и отдых в Скалее. Для свободных дат и бронирования лучше написать владельцу в WhatsApp. https://wa.me/420774620060";
-    case 'en': return "I can help with information about the location, the sea, parking, Interspar, and holidays in Scalea. For available dates and booking, please write to the owner on WhatsApp. https://wa.me/420774620060";
-    case 'it': return "Posso aiutarti con informazioni sulla posizione, il mare, il parcheggio, l'Interspar e le vacanze a Scalea. Per le date disponibili e le prenotazioni, scrivi al proprietario su WhatsApp. https://wa.me/420774620060";
-    case 'de': return "Ich kann bei Informationen über Lage, Meer, Parkplätze, Interspar und Urlaub in Scalea helfen. Für verfügbare Daten und Buchungen schreiben Sie bitte dem Eigentümer auf WhatsApp. https://wa.me/420774620060";
-    case 'cs': return "Mohu vám poradit ohledně polohy, moře, parkování, Intersparu a dovolené ve Scalei. Pro volné termíny a rezervace napište majiteli na WhatsApp. https://wa.me/420774620060";
-    case 'pl': return "Mogę pomóc w informacjach o lokalizacji, plaży, parkingu, Intersparze i pobycie w Scalei. W sprawie wolnych terminów i rezerwacji najlepiej napisać do właściciela na WhatsAppie. https://wa.me/420774620060";
-    default: return "I can help with information about the location, the sea, parking, Interspar, and holidays in Scalea. For available dates and booking, please write to the owner on WhatsApp. https://wa.me/420774620060";
+    case 'ru': return withContact("Я могу подсказать про расположение, море, парковку, Interspar и отдых в Скалее. Для свободных дат и бронирования лучше написать владельцу в WhatsApp.");
+    case 'en': return withContact("I can help with information about the location, the sea, parking, Interspar, and holidays in Scalea. For available dates and booking, please write to the owner on WhatsApp.");
+    case 'it': return withContact("Posso aiutarti con informazioni sulla posizione, il mare, il parcheggio, l'Interspar e le vacanze a Scalea. Per le date disponibili e le prenotazioni, scrivi al proprietario su WhatsApp.");
+    case 'de': return withContact("Ich kann bei Informationen über Lage, Meer, Parkplätze, Interspar und Urlaub in Scalea helfen. Für verfügbare Daten und Buchungen schreiben Sie bitte dem Eigentümer auf WhatsApp.");
+    case 'cs': return withContact("Mohu vám poradit ohledně polohy, moře, parkování, Intersparu a dovolené ve Scalei. Pro volné termíny a rezervace napište majiteli na WhatsApp.");
+    case 'pl': return withContact("Mogę pomóc w informacjach o lokalizacji, plaży, parkingu, Intersparze i pobycie w Scalei. W sprawie wolnych terminów i rezerwacji najlepiej napisać do właściciela na WhatsAppie.");
+    default: return withContact("I can help with information about the location, the sea, parking, Interspar, and holidays in Scalea. For available dates and booking, please write to the owner on WhatsApp.");
   }
 };
 
@@ -118,7 +123,7 @@ const AIConcierge: React.FC = () => {
   const historyRef = useRef<HTMLDivElement>(null);
   const whatsappClickTrackedRef = useRef(false);
 
-  const handleConciergeWhatsAppClick = (url: string) => {
+  const handleConciergeWhatsAppClick = () => {
     if (!whatsappClickTrackedRef.current) {
       trackEvent('ai_concierge_to_whatsapp', {
         page_path: window.location.pathname,
@@ -132,7 +137,7 @@ const AIConcierge: React.FC = () => {
     }
 
     setTimeout(() => {
-      window.location.href = url;
+      window.location.href = ownerWhatsApp;
     }, 300);
   };
 
@@ -173,7 +178,8 @@ const AIConcierge: React.FC = () => {
     const response = await getLocalResponse(currentInput, language);
     
     setIsTyping(false);
-    setMessages(prev => [...prev, { role: 'assistant', content: response }]);
+    const reply = typeof response === 'string' ? { content: response } : response;
+    setMessages(prev => [...prev, { role: 'assistant', ...reply }]);
   };
 
   const getWhatsAppButtonText = () => {
@@ -188,48 +194,24 @@ const AIConcierge: React.FC = () => {
     }
   };
 
-  const renderMessageContent = (content: string, isUser: boolean) => {
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const parts = content.split(urlRegex);
-    
-    return parts.map((part, i) => {
-      if (part.match(urlRegex)) {
-        if (part.includes('wa.me') || part.includes('whatsapp')) {
-          return (
-            <a 
-              key={i} 
-              href={part} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={`mt-3 flex items-center justify-center space-x-2 w-full text-center py-2.5 px-4 rounded-xl font-bold transition-all shadow-sm ${isUser ? 'bg-white text-indigo-600 hover:bg-indigo-50' : 'bg-emerald-500 text-white hover:bg-emerald-600'}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleConciergeWhatsAppClick(part);
-              }}
-              data-analytics-source="ai_concierge"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-              </svg>
-              <span>{getWhatsAppButtonText()}</span>
-            </a>
-          );
-        }
-        return (
-          <a 
-            key={i} 
-            href={part} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={`underline font-medium break-all ${isUser ? 'text-white hover:text-indigo-100' : 'text-indigo-600 hover:text-indigo-800'}`}
-          >
-            {part}
-          </a>
-        );
-      }
-      return <span key={i}>{part}</span>;
-    });
-  };
+  const renderContactButton = () => (
+    <a
+      href={ownerWhatsApp}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 flex items-center justify-center space-x-2 w-full text-center py-2.5 px-4 rounded-xl font-bold transition-all shadow-sm bg-emerald-500 text-white hover:bg-emerald-600"
+      onClick={(e) => {
+        e.preventDefault();
+        handleConciergeWhatsAppClick();
+      }}
+      data-analytics-source="ai_concierge"
+    >
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+      </svg>
+      <span>{getWhatsAppButtonText()}</span>
+    </a>
+  );
 
   return (
     <>
@@ -275,7 +257,8 @@ const AIConcierge: React.FC = () => {
                   ? 'bg-indigo-600 text-white rounded-tr-none shadow-md' 
                   : 'bg-white text-slate-700 shadow-sm border border-slate-100 rounded-tl-none'
               }`}>
-                {renderMessageContent(m.content, m.role === 'user')}
+                {m.content}
+                {m.role === 'assistant' && m.showWhatsApp && renderContactButton()}
               </div>
             </div>
           ))}

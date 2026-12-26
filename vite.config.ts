@@ -439,7 +439,7 @@ const buildApartmentShell = (language: LanguageCode, includeGallery = false) => 
       <div data-sleeping-arrangement><h3>${escapeHtml(APARTMENT_PAGE_COPY[language].sleepingTitle)}</h3><p>${escapeHtml(APARTMENT_PAGE_COPY[language].bedroom)}</p><p>${escapeHtml(APARTMENT_PAGE_COPY[language].livingRoom)}</p></div>
     ` : ""}
     ${apartmentPageLink ? `<p><a href="${apartmentPageLink.path}" data-analytics-source="apartment_card_details" style="display:inline-block;padding:16px 24px;border-radius:20px;background:#4f46e5;color:#fff;font-weight:800;text-decoration:none;">${escapeHtml(apartmentPageLink.label)} <span aria-hidden="true">→</span></a></p>` : ''}
-    <p><a href="${escapeHtml(CONTACT_INFO.whatsappLink(copy.inquiry))}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.availabilityCta)}</a></p>
+    <p><a data-whatsapp href="${escapeHtml(CONTACT_INFO.whatsappLink(copy.inquiry))}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.availabilityCta)}</a></p>
     ${includeGallery ? `<p><a href="${getLongStayRoute(language).path}">${escapeHtml(winterLabel)} →</a></p>` : ""}
   </div></section>`;
 };
