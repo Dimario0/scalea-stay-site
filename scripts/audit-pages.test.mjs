@@ -26,11 +26,13 @@ test('only the rates button carries the localized three-field WhatsApp inquiry',
     assert.equal(buttons.length, 1, path);
     const url = new URL(buttons[0].match(/href="([^"]+)"/)[1]);
     assert.equal(url.pathname, '/420774620060', path);
-    const parts = url.searchParams.get('text').split('\n\n');
+    const message = url.searchParams.get('text');
+    assert.doesNotMatch(message, /[\p{Extended_Pictographic}\uFE0F\uFFFD]/u, path);
+    const parts = message.split('\n\n');
     assert.equal(parts.length, 4, path);
-    assert.match(parts[0], /👋\n/, path);
+    assert.match(parts[0], /^[^\n]*\S\n\S[^\n]*$/, path);
     assert.ok(parts[0].includes('ScaleaStay') && parts[0].includes('scaleastay.com'), path);
-    assert.equal(parts[1], `📅 ${arrival}:\n📅 ${departure}:\n👥 ${guests}:`, path);
+    assert.equal(parts[1], `${arrival}:\n${departure}:\n${guests}:`, path);
     assert.match(parts[2], /\?$/, path);
     assert.ok(parts[3].trim(), path);
     assert.equal(links.filter(link => link.includes(url.search)).length, 1, path);
