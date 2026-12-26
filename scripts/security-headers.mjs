@@ -44,9 +44,13 @@ export function checkPage(html, file) {
   }
 }
 
-export function securityHeaders(hashes, context) {
+export function securityHeaders(hashes, context, eventsPreview = false) {
   const scripts = ["'self'"];
-  if (context === 'production') scripts.push('https://www.googletagmanager.com/gtag/js');
+  // A plain production build can run outside Netlify, without CONTEXT.
+  // consent.js still requires the live hostname and explicit consent before loading GA4.
+  if (!eventsPreview && (!context || context === 'production')) {
+    scripts.push('https://www.googletagmanager.com/gtag/js');
+  }
   for (const hash of approved.keys()) {
     if (hashes.has(hash)) scripts.push("'sha256-" + hash + "'");
   }
@@ -72,7 +76,8 @@ function writeHeaders() {
   for (const [hash, name] of approved) {
     if (name !== 'events calendar' && !hashes.has(hash)) throw new Error('Missing reviewed block: ' + name);
   }
-  writeFileSync('dist/_headers', securityHeaders(hashes, process.env.CONTEXT));
+  const eventsPreview = pages.includes('it/eventi-scalea/index.html');
+  writeFileSync('dist/_headers', securityHeaders(hashes, process.env.CONTEXT, eventsPreview));
   console.log('CSP VERIFY PASS: ' + pages.length + ' HTML pages, ' + hashes.size + ' approved inline scripts');
 }
 
