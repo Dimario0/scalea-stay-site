@@ -36,10 +36,9 @@ for (const route of ['it/appartamento-scalea-vicino-mare', 'pl/apartament-scalea
     throw new Error(`${route}: missing apartment date form or terrace photo`);
   }
 }
-if (readFileSync('public/conversion-tracking.js', 'utf8') !== readFileSync('dist/conversion-tracking.js', 'utf8')) {
-  throw new Error('Built conversion tracker differs from source');
-}
-if (readFileSync('public/stay-inquiry.js', 'utf8') !== readFileSync('dist/stay-inquiry.js', 'utf8')) {
-  throw new Error('Built stay inquiry handler differs from source');
+for (const file of ['consent.js', 'conversion-tracking.js', 'stay-inquiry.js']) {
+  if (!readFileSync('public/' + file).equals(readFileSync('dist/' + file))) {
+    throw new Error('Built ' + file + ' differs from source');
+  }
 }
 console.log(`CONVERSION TRACKING VERIFY PASS: ${pages} HTML pages`);

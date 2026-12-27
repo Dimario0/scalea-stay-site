@@ -1,0 +1,35 @@
+name: Consent and browser protection
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [production, preview]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build without hosting variables
+        if: matrix.target == 'production'
+        run: env -u CONTEXT -u VITE_EVENTS_PREVIEW npm run build
+      - name: Build deploy preview
+        if: matrix.target == 'preview'
+        run: CONTEXT=deploy-preview npm run build
+      - run: node scripts/verify-consent-browser.mjs ${{ matrix.target }}
