@@ -31,3 +31,13 @@ No automatic revenue or confirmed-booking event is emitted. Do not put guest nam
 `npm run build` runs conversion regression tests, installs one shared tracker on every generated HTML page, verifies coverage and source/build equality, and runs existing SEO/events checks. `npm run lint` checks types.
 
 Use intercepted Google analytics requests or a stub `gtag` when testing clicks in a browser, so QA does not add real production events. Check a home page, a standalone guide and a winter landing. A second intentional activation should produce a second event; do not deduplicate different user actions with a time window.
+
+## Seasonal rates on the six homes and the Italian and Polish apartment pages
+
+After analytics consent, opening or switching to a season sends one `season_open` event with
+`source=rates_2027`, normalized page path, language and `season=spring|summer|autumn|winter`.
+Closing a card, scrolling, mounting or granting consent does not replay a view. Reopening counts again.
+The existing `whatsapp_click` with `source=rates_2027_question` carries the visible card's season,
+or `general` on the common button. Missing values are unknown, never general. No new click event or
+prefilled text is sent. The GA4 event dimension is `customEvent:season`. Do not infer openings from
+`price_section_view`, which also covers legacy apartment section views. Counts are actions, not people.
