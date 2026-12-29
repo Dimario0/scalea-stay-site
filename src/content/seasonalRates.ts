@@ -2,6 +2,9 @@ export const RATE_YEAR = 2027;
 
 export const MONTHLY_RATES = [60, 60, 60, 60, 70, 85, 110, 140, 95, 65, 60, 60] as const;
 
+// November to March, for at least one month; utilities are paid separately.
+export const WINTER_MONTH_RATE = 450;
+
 export type RatePeriod = { firstMonth: number; lastMonth: number; price: number };
 
 // Merge consecutive months only; the source array remains the authority for prices.
@@ -29,12 +32,8 @@ export function formatRatePeriod(period: RatePeriod, language: string, year = RA
 
 export type RatesCopy = {
   nav: string;
-  title: string;
-  intro: string;
   month: string;
   night: string;
-  closedTitle: string;
-  closedText: string;
   contact: string;
   inquiry: string;
   winterNote: string;
@@ -64,13 +63,9 @@ function ratesInquiry(
 const COPY: Record<string, RatesCopy> = {
   ru: {
     nav: 'Цены 2027',
-    title: 'Прямые тарифы на 2027 год',
-    intro: "Цена за ночь за всю квартиру для 1–4 гостей. Уборка и электричество включены. Постельное бельё и полотенца предоставляем.",
     month: 'Месяц',
     night: 'За ночь',
-    closedTitle: 'Свободные даты нужно подтвердить',
-    closedText: 'Онлайн-бронирование пока недоступно. Уточните свободные даты и стоимость вашего проживания у владельца в WhatsApp. Запрос не является подтверждённой бронью.',
-    contact: 'Уточнить даты в WhatsApp',
+    contact: 'Узнать цену в WhatsApp',
     inquiry: ratesInquiry(
       'Здравствуйте!',
       'Меня заинтересовали апартаменты ScaleaStay на сайте scaleastay.com.',
@@ -82,13 +77,9 @@ const COPY: Record<string, RatesCopy> = {
   },
   en: {
     nav: '2027 rates',
-    title: '2027 direct-booking rates',
-    intro: "Nightly price for the whole apartment for 1–4 guests. Cleaning and electricity are included. Bed linen and towels are provided.",
     month: 'Month',
     night: 'Per night',
-    closedTitle: 'Please confirm available dates',
-    closedText: 'Online booking is not available yet. Contact the owner on WhatsApp to confirm availability and the price for your stay. An enquiry is not a confirmed reservation.',
-    contact: 'Ask about dates on WhatsApp',
+    contact: 'Ask for the price on WhatsApp',
     inquiry: ratesInquiry(
       'Hello!',
       'I’m interested in the ScaleaStay apartment I saw on scaleastay.com.',
@@ -100,13 +91,9 @@ const COPY: Record<string, RatesCopy> = {
   },
   it: {
     nav: 'Tariffe 2027',
-    title: 'Tariffe dirette per il 2027',
-    intro: "Prezzo a notte per l’intero appartamento, da 1 a 4 ospiti. Pulizia ed elettricità sono incluse. Forniamo lenzuola e asciugamani.",
     month: 'Mese',
     night: 'A notte',
-    closedTitle: 'La disponibilità va confermata',
-    closedText: 'La prenotazione online non è ancora disponibile. Chiedi al proprietario su WhatsApp la disponibilità e il prezzo del tuo soggiorno. Una richiesta non è una prenotazione confermata.',
-    contact: 'Chiedi disponibilità su WhatsApp',
+    contact: 'Chiedi il prezzo su WhatsApp',
     inquiry: ratesInquiry(
       'Buongiorno!',
       'Mi interessa l’appartamento ScaleaStay che ho visto su scaleastay.com.',
@@ -118,13 +105,9 @@ const COPY: Record<string, RatesCopy> = {
   },
   de: {
     nav: 'Preise 2027',
-    title: 'Preise bei Direktbuchung 2027',
-    intro: "Preis pro Nacht für die gesamte Wohnung für 1–4 Gäste. Reinigung und Strom sind inbegriffen. Bettwäsche und Handtücher werden bereitgestellt.",
     month: 'Monat',
     night: 'Pro Nacht',
-    closedTitle: 'Bitte verfügbare Termine bestätigen lassen',
-    closedText: 'Onlinebuchungen sind noch nicht möglich. Fragen Sie den Eigentümer per WhatsApp nach Verfügbarkeit und Preis für Ihren Aufenthalt. Eine Anfrage ist keine bestätigte Reservierung.',
-    contact: 'Termine per WhatsApp anfragen',
+    contact: 'Preis per WhatsApp anfragen',
     inquiry: ratesInquiry(
       'Guten Tag!',
       'Ich interessiere mich für die Ferienwohnung ScaleaStay auf scaleastay.com.',
@@ -136,13 +119,9 @@ const COPY: Record<string, RatesCopy> = {
   },
   cs: {
     nav: 'Ceny 2027',
-    title: 'Ceny při přímé rezervaci v roce 2027',
-    intro: "Cena za noc za celý apartmán pro 1–4 hosty. Úklid a elektřina jsou v ceně. Ložní prádlo a ručníky jsou k dispozici.",
     month: 'Měsíc',
     night: 'Za noc',
-    closedTitle: 'Dostupnost termínu je třeba potvrdit',
-    closedText: 'Online rezervace zatím nejsou dostupné. Dostupnost a cenu pobytu si ověřte u majitele přes WhatsApp. Poptávka není potvrzenou rezervací.',
-    contact: 'Ověřit termín přes WhatsApp',
+    contact: 'Zjistit cenu přes WhatsApp',
     inquiry: ratesInquiry(
       'Dobrý den!',
       'Na webu scaleastay.com mě zaujal apartmán ScaleaStay.',
@@ -154,13 +133,9 @@ const COPY: Record<string, RatesCopy> = {
   },
   pl: {
     nav: 'Ceny 2027',
-    title: 'Ceny przy rezerwacji bezpośredniej na 2027 rok',
-    intro: "Cena za noc za cały apartament dla 1–4 osób. Sprzątanie i prąd są wliczone w cenę. Pościel i ręczniki są zapewnione.",
     month: 'Miesiąc',
     night: 'Za noc',
-    closedTitle: 'Dostępność terminu wymaga potwierdzenia',
-    closedText: 'Rezerwacja online nie jest jeszcze dostępna. Potwierdź dostępność i cenę pobytu u właściciela przez WhatsApp. Zapytanie nie jest potwierdzoną rezerwacją.',
-    contact: 'Zapytaj o termin przez WhatsApp',
+    contact: 'Zapytaj o cenę przez WhatsApp',
     inquiry: ratesInquiry(
       'Dzień dobry!',
       'Na stronie scaleastay.com zainteresował mnie apartament ScaleaStay.',
