@@ -1,5 +1,6 @@
 import React, { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
+import { trackEvent } from '../analytics';
 import { translate } from '../content/translations';
 import { CONTACT_INFO } from '../constants';
 import { MONTHLY_RATES, RATE_YEAR, WINTER_MONTH_RATE, getRatesCopy, groupMonthlyRates, formatRatePeriod } from '../content/seasonalRates';
@@ -34,12 +35,21 @@ const SeasonalRates: React.FC<{ language: string }> = ({ language }) => {
 
   const toggle = (id: SeasonId, card: HTMLElement) => {
     pressed.current = { card, top: card.getBoundingClientRect().top };
-    setOpen(current => (current === id ? null : id));
+    const next = open === id ? null : id;
+    setOpen(next);
+    // Only the user's opening action counts. Closing and re-rendering do not.
+    if (next) trackEvent('season_open', {
+      season: next,
+      source: 'rates_2027',
+      page_path: window.location.pathname.replace(/\/+$/, '') + '/',
+      language,
+    });
   };
 
   // Exactly one WhatsApp button at a time: under the cards, or inside the open season.
   const ask = (
-    <a className="rates-contact" href={CONTACT_INFO.whatsappLink(rates.inquiry)} target="_blank" rel="noopener noreferrer" data-analytics-source="rates_2027_question">
+    <a className="rates-contact" href={CONTACT_INFO.whatsappLink(rates.inquiry)} target="_blank" rel="noopener noreferrer"
+      data-analytics-source="rates_2027_question" data-analytics-season={open ?? 'general'}>
       {rates.contact}<ArrowRight aria-hidden="true" />
     </a>
   );

@@ -24,6 +24,7 @@ test('only the rates button carries the localized three-field WhatsApp inquiry',
     const links = read(path).match(/<a\b[^>]*href="https:\/\/wa\.me\/[^>]*>/g) ?? [];
     const buttons = links.filter(link => link.includes('data-analytics-source="rates_2027_question"'));
     assert.equal(buttons.length, 1, path);
+    assert.match(buttons[0], /data-analytics-season="general"/, path);
     const url = new URL(buttons[0].match(/href="([^"]+)"/)[1]);
     assert.equal(url.pathname, '/420774620060', path);
     const message = url.searchParams.get('text');

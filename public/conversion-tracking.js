@@ -105,6 +105,11 @@
     var source = link.getAttribute('data-analytics-source') || link.getAttribute('data-source') ||
       (section && (section.id || section.tagName.toLowerCase())) || 'page';
     var params = parameters(source, whatsapp ? 'whatsapp' : url.pathname + url.hash);
+    if (whatsapp && source === 'rates_2027_question') {
+      // Reuse the existing click. Only the explicit common button means "general".
+      var season = link.getAttribute('data-analytics-season');
+      if (['spring', 'summer', 'autumn', 'winter', 'general'].includes(season)) params.season = season;
+    }
     window.gtag?.('event', whatsapp ? 'whatsapp_click' : 'apartment_link_click', params);
   }, true);
 })();

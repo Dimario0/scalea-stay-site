@@ -85,6 +85,23 @@ test('apartment links are measured separately from outbound contact', () => {
   assert.equal(h.calls.filter(x => x[1] === 'apartment_link_click').length, 2);
   assert.equal(h.calls.filter(x => x[1] === 'whatsapp_click').length, 0);
 });
+test('one existing WhatsApp click carries only a valid season from the rates button', () => {
+  const h = harness();
+  vm.runInContext(code, h.context);
+  const href = 'https://wa.me/420774620060?text=private-message';
+  for (const season of ['spring', 'summer', 'autumn', 'winter', 'general', null, 'arbitrary text']) {
+    h.click(href, { 'data-analytics-source': 'rates_2027_question', 'data-analytics-season': season });
+    const [, name, params] = h.calls.at(-1);
+    assert.equal(name, 'whatsapp_click');
+    assert.equal(params.source, 'rates_2027_question');
+    assert.equal(params.destination, 'whatsapp');
+    assert.equal(params.season, !season || season === 'arbitrary text' ? undefined : season);
+  }
+  h.click(href, { 'data-analytics-source': 'hero', 'data-analytics-season': 'spring' });
+  assert.equal(h.calls.at(-1)[2].season, undefined);
+  assert.equal(h.calls.length, 8);
+  assert.doesNotMatch(JSON.stringify(h.calls), /private-message|arbitrary text/);
+});
 test('manual telephone handling is not repeated by the legacy listener', () => {
   const h = harness(); h.click('tel:+420774620060', { 'data-analytics-manual': 'true' });
   assert.equal(h.calls.length, 0);
