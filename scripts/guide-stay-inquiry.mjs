@@ -22,7 +22,7 @@ export function renderGuideStayInquiry(language, whatsapp) {
     <div class="stay-inquiry-inner">
       <img src="/images/scaleastay-bedroom-ready.jpg" alt="ScaleaStay" width="800" height="600" loading="lazy">
       <div class="stay-inquiry-copy"><h2 id="stay-inquiry-title">${c.title}</h2><p>${c.text}</p><p id="stay-inquiry-terms">${c.terms} · CIN: IT078138C2VN4E3MCD</p>
-        <form data-stay-inquiry data-language="${language}" aria-describedby="stay-inquiry-terms">
+        <form data-stay-inquiry hidden inert data-language="${language}" aria-describedby="stay-inquiry-terms">
           <div class="stay-inquiry-fields">
             <label>${c.arrival}<input name="arrival" type="date" required></label>
             <label>${c.departure}<input name="departure" type="date" required></label>

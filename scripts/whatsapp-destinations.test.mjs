@@ -49,6 +49,15 @@ test('WhatsApp guard rejects a changed recipient, host, missing link or extra pa
 });
 
 const inquiry = new Script(readFileSync('dist/stay-inquiry.js', 'utf8'));
+function checkFallback(document, route) {
+  for (const form of document.querySelectorAll('form[data-stay-inquiry]')) {
+    assert.ok(form.hidden && form.hasAttribute('inert'), route + ': form exposed before initialization');
+    const direct = form.closest('section')?.querySelector('a[href^="https://wa.me/"]');
+    assert.ok(direct && !direct.closest('form, [hidden], [inert]'), route + ': missing direct fallback');
+    checkDestination(direct.getAttribute('href'), route + ' fallback');
+  }
+}
+
 function checkForms(page, route) {
   const { window } = page;
   const forms = [...window.document.querySelectorAll('form[data-stay-inquiry]')];
@@ -59,6 +68,7 @@ function checkForms(page, route) {
   inquiry.runInContext(page.getInternalVMContext());
   const year = new Date().getFullYear() + 1;
   for (const form of forms) {
+    assert.ok(!form.hidden && !form.hasAttribute('inert'), route + ': form unavailable after initialization');
     form.elements.arrival.value = year + '-11-01';
     form.elements.departure.value = year + '-12-01';
     form.elements.guests.value = '2';
@@ -124,10 +134,12 @@ test('WhatsApp destinations in final HTML, mounted React, forms and chat', async
       const home = /^\/[a-z]{2}\/$/.test(route);
       const entry = document.querySelector('script[type="module"][src]')?.getAttribute('src');
       const count = checkLinks(document, route + ' HTML');
+      checkFallback(document, route + ' HTML');
       staticLinks += count;
       if (home) assert.ok(entry && count >= 4, route + ': missing home links or app');
       if (entry) {
         await renderApp(page, entry, route);
+        checkFallback(document, route + ' React');
         const mounted = checkLinks(document, route + ' React');
         assert.ok(mounted >= (home ? 6 : 2), route + ': missing React contact links');
         mountedLinks += mounted;

@@ -52,7 +52,10 @@
         window.open('https://wa.me/420774620060?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
         form.dispatchEvent(new CustomEvent('scaleastay:stay-inquiry-whatsapp', { bubbles: true }));
       });
-      // The updated handler is installed; this is not a visible-form or contact event.
+      // Only expose the fields once the submit handler can prevent a native GET.
+      // The direct WhatsApp link stays outside the form, even if this script fails.
+      form.removeAttribute('inert');
+      form.removeAttribute('hidden');
       form.dataset.stayInquiryTracking = '1';
       document.dispatchEvent(new CustomEvent('scaleastay:stay-inquiry-ready'));
     }

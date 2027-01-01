@@ -14,6 +14,11 @@ function harness(language = 'it', formFirst = true, { source = 'guide_stay_inqui
   let active = mounted;
   const links = [], navigations = [], createdAnchors = [], formEvents = [];
   const form = {
+    hidden: true, inert: true,
+    removeAttribute(name) {
+      assert.equal(submitted.length, 1, 'install the submit handler before revealing the form');
+      this[name] = false;
+    },
     dataset: { language, ...(monthly ? { minimumStay: 'month', invalidMinimum: 'minimum-month', invalidSeason: 'winter-season', inquiryMessage: 'Winter {arrival} to {departure}, {guests} guests' } : {}) }, elements: { arrival: field('2026-10-20'), departure: field('2026-10-27'), guests: field('4') },
     getAttribute(name) { return name === 'data-analytics-source' ? source : null; },
     addEventListener(type, fn) { if (type === 'submit') submitted.push(fn); },
@@ -63,6 +68,18 @@ function harness(language = 'it', formFirst = true, { source = 'guide_stay_inqui
       link.click();
     } };
 }
+
+test('only an initialized form is interactive, independent of consent and tracker availability', () => {
+  const h = harness('it', true, { mounted: false, consent: false, includeTracker: false });
+  assert.equal(h.form.hidden, true);
+  assert.equal(h.form.inert, true);
+  h.mount();
+  assert.equal(h.form.hidden, false);
+  assert.equal(h.form.inert, false);
+  assert.equal(h.form.dataset.stayInquiryTracking, '1');
+  assert.equal(h.navigations.length, 0);
+  assert.equal(h.calls.length, 0);
+});
 
 test('valid Italian and Polish forms emit one total and one subset, without dates or message text', () => {
   for (const lang of ['it', 'pl']) {

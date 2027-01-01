@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { loadEnv } from 'vite';
 
 // Reviewed executable blocks only. Never grant trust by hashing arbitrary generated HTML.
 const approved = new Map([
@@ -44,18 +45,19 @@ export function checkPage(html, file) {
   }
 }
 
-export function securityHeaders(hashes, context, eventsPreview = false) {
+export function securityHeaders(hashes, context, manualPreview = false) {
   const scripts = ["'self'"];
   // A plain production build can run outside Netlify, without CONTEXT.
   // consent.js still requires the live hostname and explicit consent before loading GA4.
-  if (!eventsPreview && (!context || context === 'production')) {
+  if (context === 'production' || (!context && !manualPreview)) {
     scripts.push('https://www.googletagmanager.com/gtag/js');
   }
   for (const hash of approved.keys()) {
     if (hashes.has(hash)) scripts.push("'sha256-" + hash + "'");
   }
   const policy = [
-    "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'",
+    // Inquiries use a direct WhatsApp link or a JS handler. Never submit fields as a URL.
+    "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
     "script-src-attr 'none'", "worker-src 'self'", 'script-src ' + scripts.join(' '),
   ].join('; ');
   return [
@@ -63,6 +65,8 @@ export function securityHeaders(hashes, context, eventsPreview = false) {
     '  Content-Security-Policy: ' + policy,
     '  X-Frame-Options: DENY',
     '  X-Content-Type-Options: nosniff',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
     '',
   ].join('\n');
 }
@@ -76,8 +80,10 @@ function writeHeaders() {
   for (const [hash, name] of approved) {
     if (name !== 'events calendar' && !hashes.has(hash)) throw new Error('Missing reviewed block: ' + name);
   }
-  const eventsPreview = pages.includes('it/eventi-scalea/index.html');
-  writeFileSync('dist/_headers', securityHeaders(hashes, process.env.CONTEXT, eventsPreview));
+  // A local preview can be selected explicitly in Vite's environment. Page content,
+  // including a future public events calendar, must never determine the GA policy.
+  const manualPreview = loadEnv('production', '.', 'VITE_EVENTS_PREVIEW').VITE_EVENTS_PREVIEW === 'true';
+  writeFileSync('dist/_headers', securityHeaders(hashes, process.env.CONTEXT, manualPreview));
   console.log('CSP VERIFY PASS: ' + pages.length + ' HTML pages, ' + hashes.size + ' approved inline scripts');
 }
 
